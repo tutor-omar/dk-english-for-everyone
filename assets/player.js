@@ -414,9 +414,9 @@ function cropHTML(s){
   const hh=String(s.h||'').replace(/[\u0660-\u0669]/g,d=>String(d.charCodeAt(0)-0x0660));
   const mm=hh.match(/(\d+\.\d+)/); if(!mm) return '';
   const c=cropFor(mm[1]); if(!c) return '';
-  const imgs=c.imgs||[c.img], ws=c.w||[0];
+  const imgs=c.imgs||[c.img], ws=c.w||[0], hs=c.hs||[];
   let im='';
-  for(let i=0;i<imgs.length;i++){ im+='<button type="button" class="pl-cropbtn" aria-label="افتح الصورة بالحجم الكامل"><img class="pl-crop" src="'+imgs[i]+'" alt="صفحة الكتاب — القسم '+mm[1]+'"'+(ws[i]?(' width="'+ws[i]+'" height="'+c.h+'"'):'')+' loading="lazy"></button>'; }
+  for(let i=0;i<imgs.length;i++){ im+='<button type="button" class="pl-cropbtn" aria-label="افتح الصورة بالحجم الكامل"><img class="pl-crop" src="'+imgs[i]+'" alt="صفحة الكتاب — القسم '+mm[1]+'"'+(ws[i]?(' width="'+ws[i]+'" height="'+(hs[i]||c.h)+'"'):'')+' loading="lazy"></button>'; }
   return '<figure class="pl-cropfig">'+im+
     '<figcaption><a href="#" class="pl-croplink" data-page="'+c.page+'">الصفحة كاملة</a></figcaption></figure>';
 }
