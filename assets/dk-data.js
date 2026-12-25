@@ -23,7 +23,9 @@ window.DK = {
     { n: 13, title: "The present simple", lessons: [ { id: "dk-13", title: "The present simple", pages: [46,47,48,49] } ] },
     { n: 14, title: "Describing your week", lessons: [ { id: "dk-14", title: "Describing your week", pages: [50,51,52,53] } ] },
     { n: 15, title: "Negatives with to be", lessons: [ { id: "dk-15", title: "Negatives with to be", pages: [54,55,56,57] } ] },
-    { n: 16, soon: true, title: "باقي الوحدات (١٦–٤٨)" }
+    { n: 16, title: "More negatives", lessons: [ { id: "dk-16", title: "More negatives", pages: [58,59,60,61] } ] },
+    { n: 17, title: "Simple questions", lessons: [ { id: "dk-17", title: "Simple questions", pages: [62,63,64,65] } ] },
+    { n: 18, soon: true, title: "باقي الوحدات (١٨–٤٨)" }
   ],
   papers: []
 };
