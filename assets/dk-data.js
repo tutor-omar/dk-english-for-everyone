@@ -32,7 +32,9 @@ window.DK = {
     { n: 22, title: "\u2066Using \u201ca\u201d and \u201cthe\u201d\u2069", lessons: [ { id: "dk-22", title: "\u2066Using \u201ca\u201d and \u201cthe\u201d\u2069", pages: [80,81,82,83] } ] },
     { n: 23, title: "Orders and directions", lessons: [ { id: "dk-23", title: "Orders and directions", pages: [84,85,86,87] } ] },
     { n: 24, title: "Joining sentences", lessons: [ { id: "dk-24", title: "Joining sentences", pages: [88,89,90,91] } ] },
-    { n: 25, soon: true, title: "باقي الوحدات (٢٥–٤٨)" }
+    { n: 25, title: "Describing places", lessons: [ { id: "dk-25", title: "Describing places", pages: [92,93,94,95,96,97] } ] },
+    { n: 26, title: "Giving reasons", lessons: [ { id: "dk-26", title: "Giving reasons", pages: [98,99] } ] },
+    { n: 27, soon: true, title: "باقي الوحدات (٢٧–٤٨)" }
   ],
   papers: []
 };
