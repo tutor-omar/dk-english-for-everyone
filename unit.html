@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>وحدة | DK English for Everyone · Level 1</title>
-<link rel="stylesheet" href="assets/dk-theme.css?v=100">
+<link rel="stylesheet" href="assets/dk-theme.css?v=175">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="assets/dk-skins.css?v=175">
 </head>
 <body data-page="unit">
 <header class="dk-top" id="dk-top"></header>
@@ -14,28 +15,46 @@
   <section class="dk-sec">
     <h2 id="u-title">الوحدة</h2>
     <p class="sub" id="u-sub"></p>
+    <div class="dk-learn" id="u-learn" style="display:none"></div>
     <div id="u-list" class="dk-grid"></div>
+    <div class="dk-pn" id="u-pn"></div>
   </section>
 </main>
 <footer class="dk-foot">DK English for Everyone · Level 1</footer>
-<script src="assets/dk-data.js?v=100"></script>
-<script src="assets/dk-ui.js?v=100"></script>
+<script src="assets/dk-data.js?v=175"></script>
+<script src="assets/dk-unit-learn.js?v=175?v=BUILD"></script>
+<script src="assets/dk-ui.js?v=175"></script>
 <script>
 dkNav("units");
 var n=parseInt((location.search.match(/[?&]u=(\d+)/)||[])[1]||"1",10);
-var u=(DK.units||[]).filter(function(x){return x.n===n;})[0];
+var units=(DK.units||[]);
+var u=units.filter(function(x){return x.n===n;})[0];
+function strip(h){var d=document.createElement("div");d.innerHTML=String(h||"");return (d.textContent||"").replace(/\s+/g," ").trim();}
 if(!u){document.getElementById("u-title").textContent="الوحدة مش موجودة";}
 else{
+  document.title="الوحدة "+dkNum(u.n)+(u.title?" · "+u.title:"")+" | DK English for Everyone";
   document.getElementById("u-title").textContent="الوحدة "+dkNum(u.n)+(u.title?" · "+u.title:"");
-  document.getElementById("u-sub").textContent=u.placeholder?"الشكل جاهز — العنوان والدروس بييجوا من وكيل المحتوى.":"";
+  document.getElementById("u-sub").textContent="";
+  var learn=(window.DK_UNIT_LEARN||{})[u.n]||"";
+  if(!learn && u.placeholder) learn="الشكل جاهز — العنوان والدروس بييجوا من وكيل المحتوى.";
+  var lh=document.getElementById("u-learn");
+  if(lh){ if(learn){ lh.style.display=""; lh.innerHTML='<b>هتتعلم إيه</b>'+learn; } else { lh.style.display="none"; } }
   var host=document.getElementById("u-list");
   (u.lessons||[]).forEach(function(l,i){
     var a=document.createElement("a");a.className="dk-card"+(l.title?"":" is-soon");
     a.href="lesson.html?id="+encodeURIComponent(l.id);
-    a.innerHTML='<h3><span class="num">'+(i+1)+'</span>'+(l.title||"درس "+(i+1))+'</h3><p>'+(l.title?"افتح الدرس":"المحتوى لسه"+"")+'</p>';
+    var pg=(l.pages&&l.pages.length)?("صفحات الكتاب "+dkNum(l.pages[0])+(l.pages[1]?"–"+dkNum(l.pages[1]):"")):"";
+    a.innerHTML='<h3><span class="num">'+dkNum(i+1)+'</span>'+(l.title||"درس "+dkNum(i+1))+'</h3><p>'+(l.title?"افتح الدرس":"المحتوى لسه")+(pg?" · "+pg:"")+'</p>';
     host.appendChild(a);
   });
+  var live=units.filter(function(x){return !x.soon;}).map(function(x){return x.n;});
+  var i=live.indexOf(u.n), pv=live[i-1], nx=live[i+1];
+  var p=document.getElementById("u-pn");
+  if(p){ p.innerHTML=
+    (pv?'<a href="unit.html?u='+pv+'">→ الوحدة '+dkNum(pv)+'</a>':'<a class="off">→ قبلها</a>')+
+    (nx?'<a href="unit.html?u='+nx+'">الوحدة '+dkNum(nx)+' ←</a>':'<a class="off">بعدها ←</a>'); }
 }
 </script>
+<script src="assets/dk-skins.js?v=175" defer></script>
 </body>
 </html>

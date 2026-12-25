@@ -1,0 +1,34 @@
+[
+ {
+  "word": "go home",
+  "ar": "أروح البيت",
+  "file": "go-home.png",
+  "unit": 12,
+  "audio_id": "u12-1-gohome-uk",
+  "kind": "obj"
+ },
+ {
+  "word": "day",
+  "ar": "نهار",
+  "file": "day.png",
+  "unit": 12,
+  "audio_id": "u12-2-day-uk",
+  "kind": "sym"
+ },
+ {
+  "word": "morning",
+  "ar": "الصبح",
+  "file": "morning.png",
+  "unit": 12,
+  "audio_id": "u12-2-morning-uk",
+  "kind": "sym"
+ },
+ {
+  "word": "afternoon",
+  "ar": "بعد الضهر",
+  "file": "afternoon.png",
+  "unit": 12,
+  "audio_id": "u12-2-afternoon-uk",
+  "kind": "sym"
+ }
+]

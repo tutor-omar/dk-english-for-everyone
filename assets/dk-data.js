@@ -36,7 +36,10 @@ window.DK = {
     { n: 26, title: "Giving reasons", lessons: [ { id: "dk-26", title: "Giving reasons", pages: [98,99] } ] },
     { n: 27, title: "Around the house", lessons: [ { id: "dk-27", title: "Around the house", pages: [100,101] } ] },
     { n: 28, title: "The things I have", lessons: [ { id: "dk-28", title: "The things I have", pages: [102,103,104,105] } ] },
-    { n: 29, soon: true, title: "باقي الوحدات (٢٩–٤٨)" }
+    { n: 29, title: "What do you have?", lessons: [ { id: "dk-29", title: "What do you have?", pages: [106,107,108,109] } ] },
+    { n: 30, title: "Vocabulary: food and drink", lessons: [ { id: "dk-30", title: "Food and drink", pages: [110,111] } ] },
+    { n: 31, title: "Counting", lessons: [ { id: "dk-31", title: "Counting", pages: [112,113,114,115] } ] },
+    { n: 32, soon: true, title: "باقي الوحدات (٣٢–٤٨)" }
   ],
   papers: []
 };

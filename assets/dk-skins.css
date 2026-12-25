@@ -1,0 +1,114 @@
+/* DK — skins (theme + font switcher). Loaded last on every page.
+   Palettes are the three Omar approved, hex-for-hex from the palette sheet.
+   Every text pair passes WCAG AA (>=4.5:1); the numbers are in the report. */
+
+/* ---------- 1 · ألبوم العيلة : ورق دافئ · بيت العيلة كمتخف صغير ---------- */
+html[data-skin="album"]{
+  --dk-bg:#FFF4E8; --dk-card:#FFFFFF; --dk-ink:#2A1A2E; --dk-ink-2:#5C4453; --dk-line:#EAD9C4;
+  --dk-blue:#5B2A86; --dk-blue-d:#4A1F72; --dk-blue-l:#F0E7FA;
+  --dk-amber:#F5A524; --dk-amber-l:#FBF0DC;
+  --dk-ok:#17795E; --dk-ok-d:#10604A; --dk-ok-bg:#E4F2EC; --dk-ok-ink:#0F5B45;
+  --dk-no:#C93E22; --dk-no-d:#A0301A; --dk-no-bg:#FBEAE4; --dk-no-ink:#8E2A15;
+  --dk-on-blue:#FFFFFF; --dk-muted:#F1E6D8;
+  --shadow:0 8px 22px rgba(91,42,134,.12);
+  --dwg-bg:#FFF4E8; --dwg-ink:#2A1A2E; --dwg-ink2:#5C4453; --dwg-blue:#5B2A86; --dwg-blue-d:#4A1F72; --dwg-blue-l:#F0E7FA; --dwg-line:#EAD9C4;
+}
+
+/* ---------- 2 · خط الليل : رحلة · القطريقبي فيه ٦ محطات ---------- */
+html[data-skin="night"]{
+  --dk-bg:#0A1622; --dk-card:#12293C; --dk-ink:#E8F1F8; --dk-ink-2:#9FB6C9; --dk-line:#22384C;
+  --dk-blue:#FFC24B; --dk-blue-d:#FFD37A; --dk-blue-l:#1B3040;
+  --dk-amber:#C6F24E; --dk-amber-l:#1E2E3E;
+  --dk-ok:#38D6A8; --dk-ok-d:#1F8F6E; --dk-ok-bg:#0E2A22; --dk-ok-ink:#7BF0C8;
+  --dk-no:#FF6B5B; --dk-no-d:#C24B44; --dk-no-bg:#2A1418; --dk-no-ink:#FFD9D4;
+  --dk-on-blue:#0A1622; --dk-muted:#1B2A3A;
+  --shadow:0 10px 26px rgba(0,0,0,.45);
+  --dwg-bg:#0A1622; --dwg-ink:#E8F1F8; --dwg-ink2:#9FB6C9; --dwg-blue:#FFC24B; --dwg-blue-d:#FFD37A; --dwg-blue-l:#1B3040; --dwg-line:#22384C;
+}
+html[data-skin="night"] body{background:var(--dk-bg);color:var(--dk-ink)}
+html[data-skin="night"] .pl-card,
+html[data-skin="night"] .pl-opt,
+html[data-skin="night"] .pl-btn2,
+html[data-skin="night"] .dk-card,
+html[data-skin="night"] .pl-end,
+html[data-skin="night"] .pl-fb{background:var(--dk-card)!important;color:var(--dk-ink)!important;border-color:var(--dk-line)!important}
+html[data-skin="night"] .pl-opt.right{background:var(--dk-ok-bg)!important;color:var(--dk-ok-ink)!important;border-color:var(--dk-ok)!important}
+html[data-skin="night"] .pl-opt.wrong{background:var(--dk-no-bg)!important;color:var(--dk-no-ink)!important;border-color:var(--dk-no)!important}
+html[data-skin="night"] .pl-fb.ok{background:var(--dk-ok-bg)!important;color:var(--dk-ok-ink)!important}
+html[data-skin="night"] .pl-fb.no{background:var(--dk-no-bg)!important;color:var(--dk-no-ink)!important}
+html[data-skin="night"] .pl-next,
+html[data-skin="night"] .pl-play{color:var(--dk-on-blue)!important}
+html[data-skin="night"] .pl-top .pl-count{background:var(--dk-muted)!important;color:var(--dk-ink)!important}
+html[data-skin="night"] .pl-seg{background:var(--dk-line)!important}
+html[data-skin="night"] .pl-hint,
+html[data-skin="night"] .pl-sec-sub,
+html[data-skin="night"] .pl-sub{color:var(--dk-ink-2)!important}
+html[data-skin="night"] img.crop,
+html[data-skin="night"] .pl-crop img{filter:brightness(.92) contrast(1.02)}
+
+
+/* night: header / topbar / search / settings panel surfaces */
+html[data-skin="night"] .topbar,
+html[data-skin="night"] .dk-top,
+html[data-skin="night"] .lvstrip{background:var(--dk-bg)!important;border-color:var(--dk-line)!important}
+html[data-skin="night"] .topbar .wrap,
+html[data-skin="night"] .topbar .logo,
+html[data-skin="night"] .topbar .logo *,
+html[data-skin="night"] .topbar .stats{color:var(--dk-ink)!important}
+html[data-skin="night"] .topbar a,
+html[data-skin="night"] .topbar nav a{color:var(--dk-ink-2)!important}
+html[data-skin="night"] .topbar a.on,
+html[data-skin="night"] .topbar .pill.on{background:var(--dk-blue)!important;color:var(--dk-on-blue)!important}
+html[data-skin="night"] .topbar .pill,
+html[data-skin="night"] .topbar button,
+html[data-skin="night"] #zpanel button{background:var(--dk-card)!important;color:var(--dk-ink)!important;border-color:var(--dk-line)!important}
+html[data-skin="night"] .topbar input,
+html[data-skin="night"] .topbar .search,
+html[data-skin="night"] #search{background:var(--dk-card)!important;color:var(--dk-ink)!important;border-color:var(--dk-line)!important}
+html[data-skin="night"] #zpanel{background:var(--dk-bg)!important}
+html[data-skin="night"] .dk-parts .dk-pc,
+html[data-skin="night"] .parts a,
+html[data-skin="night"] .parts span{background:var(--dk-card)!important;color:var(--dk-ink)!important;border-color:var(--dk-line)!important}
+html[data-skin="night"] .parts a[aria-current="page"]{background:var(--dk-blue)!important;color:var(--dk-on-blue)!important}
+html[data-skin="night"] .pl-audio .pl-play,
+html[data-skin="night"] .pl-speed,
+html[data-skin="night"] .pl-sbtn{background:var(--dk-card)!important;color:var(--dk-ink)!important;border-color:var(--dk-line)!important}
+
+/* ---------- 3 · لوحة كوميك : حدود حبر · الطالب شخصية في الحكاية ---------- */
+html[data-skin="comic"]{
+  --dk-bg:#FFFBF2; --dk-card:#FFFFFF; --dk-ink:#141414; --dk-ink-2:#3A3742; --dk-line:#141414;
+  --dk-blue:#2456E8; --dk-blue-d:#1B3FBF; --dk-blue-l:#E7EDFF;
+  --dk-amber:#FFC531; --dk-amber-l:#FFF4CC;
+  --dk-ok:#00A06B; --dk-ok-d:#007A52; --dk-ok-bg:#E1F6EE; --dk-ok-ink:#00603F;
+  --dk-no:#FF3D77; --dk-no-d:#D62A5F; --dk-no-bg:#FFE7EE; --dk-no-ink:#8F1035;
+  --dk-on-blue:#FFFFFF; --dk-muted:#F2EFE2;
+  --shadow:5px 5px 0 #141414;
+  --dwg-bg:#FFFBF2; --dwg-ink:#141414; --dwg-ink2:#3A3742; --dwg-blue:#2456E8; --dwg-blue-d:#1B3FBF; --dwg-blue-l:#E7EDFF; --dwg-line:#141414;
+}
+html[data-skin="comic"] .pl-card,
+html[data-skin="comic"] .pl-opt,
+html[data-skin="comic"] .pl-btn2,
+html[data-skin="comic"] .dk-card,
+html[data-skin="comic"] .pl-end{
+  border:3px solid #141414!important; border-bottom-width:7px!important; border-radius:12px!important;
+  box-shadow:5px 5px 0 #141414!important;
+}
+html[data-skin="comic"] .pl-opt{font-weight:800!important}
+html[data-skin="comic"] .pl-q,
+html[data-skin="comic"] .pl-card h2{font-weight:900!important;letter-spacing:.2px}
+html[data-skin="comic"] .pl-opt.right{background:var(--dk-ok-bg)!important;border-color:#141414!important}
+html[data-skin="comic"] .pl-opt.wrong{background:var(--dk-no-bg)!important;border-color:#141414!important}
+html[data-skin="comic"] .pl-next,
+html[data-skin="comic"] .pl-play{box-shadow:4px 4px 0 #141414!important;border:3px solid #141414!important}
+
+/* ---------- switcher UI (lives inside the settings popover) ---------- */
+#zskin{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;flex:1 1 100%;padding:6px 0 2px}
+#zskin .zsl{font:inherit;font-weight:800;font-size:.86rem;color:var(--dk-ink-2,#44586B);opacity:.85;margin-inline-end:2px}
+#zskin button{display:inline-flex;align-items:center;gap:7px;font:inherit;font-weight:800;font-size:.88rem;
+  padding:7px 12px;border-radius:999px;cursor:pointer;border:2px solid var(--dk-line,#D6E2EC);
+  background:var(--dk-card,#fff);color:var(--dk-ink,#10202E);white-space:nowrap}
+#zskin button .sw{display:inline-flex;gap:3px}
+#zskin button .sw i{width:10px;height:10px;border-radius:50%;display:block}
+#zskin button[aria-pressed="true"]{border-color:var(--dk-blue,#0088D0);box-shadow:0 0 0 2px color-mix(in srgb,var(--dk-blue,#0088D0) 30%,transparent)}
+#zskin button:focus-visible{outline:3px solid var(--dk-blue,#0088D0);outline-offset:2px}
+html[data-skin="night"] #zskin button{background:var(--dk-card);color:var(--dk-ink)}

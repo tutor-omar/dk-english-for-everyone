@@ -1,0 +1,553 @@
+/*! DK English for Everyone — لعبة الدرس (dk-word-game.css) v1.0
+ *  كل الألوان والخطوط من متغيّرات assets/dk-theme.css — مفيش بالِت من برّه.
+ *  التصميم الأول للموبايل ٣٩٠px: إيد واحدة، أزرار كبيرة، مفيش سكرول أفقي.
+ */
+.dwg,
+.dwg * { box-sizing: border-box; }
+html.dwg-lock { overflow: hidden; }
+
+.dwg {
+  --dwg-blue: var(--dk-blue, var(--dk-blue,#0088D0));
+  --dwg-blue-d: var(--dk-blue-d, var(--dk-blue-d,#0069A8));
+  --dwg-blue-l: var(--dk-blue-l, var(--dk-blue-l,#E3F0FA));
+  --dwg-ink: var(--dk-ink, #10202E);
+  --dwg-ink2: var(--dk-ink-2, #44586B);
+  --dwg-line: var(--dk-line, #D6E2EC);
+  --dwg-bg: var(--dk-bg, var(--dk-bg,#F3F6FB));
+  --dwg-radius: var(--radius, 18px);
+  --dwg-shadow: var(--shadow, 0 8px 24px rgba(0, 136, 208, .10));
+  --dwg-font: var(--font, 'Thmanyah Sans', 'Nunito', system-ui, sans-serif);
+  --dwg-font-en: var(--font-en, 'Nunito', 'Thmanyah Sans', sans-serif);
+
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  flex-direction: column;
+  background: var(--dwg-bg);
+  color: var(--dwg-ink);
+  font-family: var(--dwg-font);
+  font-size: 17px;
+  line-height: 1.7;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ------------------------------------------------------------------ الهيدر */
+.dwg-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px 10px;
+  background: #fff;
+  border-bottom: 1px solid var(--dwg-line);
+}
+.dwg-x {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--dwg-line);
+  background: #fff;
+  color: var(--dwg-ink2);
+  font: 900 16px/1 var(--dwg-font);
+  cursor: pointer;
+}
+.dwg-x:active { background: var(--dwg-blue-l); }
+.dwg-score small { font-size: 10.5px; font-weight: 700; opacity: .8; }
+.dwg-head-mid { flex: 1 1 auto; min-width: 0; }
+.dwg-count {
+  font: 800 13px/1.3 var(--dwg-font);
+  color: var(--dwg-ink2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dwg-count .dwg-c1 { color: var(--dwg-blue-d); font-weight: 900; }
+.dwg-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: #DCE7F0;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.dwg-bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background-color: var(--dwg-blue);
+  background-image: linear-gradient(90deg, var(--dwg-blue), var(--dk-amber,#40A8E0));
+  transition: width .3s ease;
+}
+.dwg-score {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  font: 900 14px/1 var(--dwg-font);
+  color: var(--dwg-blue-d);
+  background: var(--dwg-blue-l);
+  border-radius: 999px;
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ الجسم */
+.dwg-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 14px 10px;
+  min-height: 0;
+}
+
+.dwg-part {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.dwg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  background: var(--dwg-blue-l);
+  color: var(--dwg-blue-d);
+  border-radius: 999px;
+  padding: 4px 10px 4px 4px;
+  font: 800 12.5px/1.4 var(--dwg-font);
+}
+.dwg-chip-n {
+  background: var(--dwg-blue);
+  color: #fff;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-weight: 900;
+  font-size: 11.5px;
+  flex: 0 0 auto;
+}
+.dwg-chip-t {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 58vw;
+}
+.dwg-tag {
+  font: 800 12px/1.4 var(--dwg-font);
+  color: #0A6B4E;
+  background: #E4F5EC;
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.dwg-prompt {
+  font: 800 18px/1.6 var(--dwg-font);
+  color: var(--dwg-ink);
+  margin: 0 0 12px;
+  overflow-wrap: anywhere;
+}
+.dwg-prompt .dwg-q {
+  display: block;
+  font: 800 13.5px/1.5 var(--dwg-font);
+  color: var(--dwg-ink2);
+  margin-bottom: 6px;
+}
+.dwg-prompt-raw { font-weight: 700; }
+.dwg-prompt-raw > div { margin-bottom: 6px; }
+.dwg-prompt-raw .bi-qe {
+  font-family: var(--dwg-font-en);
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-size: 18px;
+  font-weight: 800;
+}
+.dwg-prompt-raw .bi-qa {
+  font-size: 14px;
+  color: var(--dwg-ink2);
+  unicode-bidi: plaintext;
+}
+.dwg [dir="ltr"] { unicode-bidi: isolate; }
+.dwg-fb-tx, .dwg-prompt-raw .bi-qa { unicode-bidi: plaintext; }
+
+.dwg-word {
+  display: block;
+  font: 900 30px/1.35 var(--dwg-font-en);
+  color: var(--dwg-blue-d);
+  text-align: center;
+  margin: 4px 0 2px;
+  overflow-wrap: anywhere;
+}
+.dwg-word-ar {
+  font-family: var(--dwg-font);
+  font-size: 25px;
+  color: var(--dwg-ink);
+  line-height: 1.5;
+}
+
+/* صورة السؤال */
+.dwg-imgbox {
+  background: #fff;
+  border: 1px solid var(--dwg-line);
+  border-radius: 20px;
+  padding: 10px;
+  box-shadow: var(--dwg-shadow);
+  display: grid;
+  place-items: center;
+  margin: 0 0 12px;
+}
+.dwg-imgbox img {
+  display: block;
+  max-width: 100%;
+  max-height: 33vh;
+  width: auto;
+  border-radius: 14px;
+  object-fit: contain;
+}
+
+/* زر الصوت */
+.dwg-play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 20px;
+  margin: 0 auto 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--dwg-blue);
+  color: #fff;
+  font: 800 15px/1 var(--dwg-font);
+  box-shadow: 0 3px 0 var(--dwg-blue-d);
+  cursor: pointer;
+  animation: dwg-breathe 2.2s ease-in-out infinite;
+}
+.dwg-play-ico { display: inline-flex; align-items: center; line-height: 1; }
+.dwg-play.ping { animation: dwg-ping .5s ease; }
+.dwg-play-sm {
+  min-height: 42px;
+  padding: 8px 14px;
+  font-size: 14px;
+  margin: 6px auto 0;
+  animation: none;
+}
+@keyframes dwg-breathe {
+  0%, 100% { box-shadow: 0 3px 0 var(--dwg-blue-d), 0 0 0 0 rgba(0, 136, 208, .28); }
+  50% { box-shadow: 0 3px 0 var(--dwg-blue-d), 0 0 0 8px rgba(0, 136, 208, 0); }
+}
+@keyframes dwg-ping {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+/* ------------------------------------------------------------------ الاختيارات */
+.dwg-opts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.dwg-opt {
+  min-width: 0;
+  min-height: 64px;
+  padding: 12px 10px;
+  border: 2px solid var(--dwg-line);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--dwg-ink);
+  font: 800 17px/1.45 var(--dwg-font);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  box-shadow: 0 2px 0 rgba(16, 32, 46, .05);
+  transition: transform .08s ease, background .15s ease, border-color .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.dwg-opt:active { transform: translateY(1px); }
+.dwg-opt:disabled { cursor: default; }
+.dwg-opt .dwg-en {
+  font-family: var(--dwg-font-en);
+  font-size: 18px;
+  font-weight: 800;
+  unicode-bidi: isolate;
+}
+.dwg-opt .dwg-ar { font-size: 16.5px; font-weight: 800; }
+.dwg-opt .bi-oe {
+  display: block;
+  font-family: var(--dwg-font-en);
+  font-size: 15.5px;
+  font-weight: 800;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+.dwg-opt .bi-oa {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--dwg-ink2);
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px dashed rgba(16, 32, 46, .14);
+  text-align: right;
+}
+.dwg-opt.ok {
+  background: #E7F7EF;
+  border-color: #0E9F6E;
+  color: #0A6B4E;
+  box-shadow: 0 3px 0 #0E9F6E;
+}
+.dwg-opt.bad {
+  background: #FDECEC;
+  border-color: var(--dk-no,#D9534F);
+  color: #9B2C2A;
+}
+.dwg-opt.ok .bi-oa, .dwg-opt.bad .bi-oa { color: inherit; opacity: .85; }
+
+/* اختيارات بالصور */
+.dwg-opts-img .dwg-opt-img {
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  min-height: 0;
+}
+.dwg-opt-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+  background: var(--dk-bg,#F3F6FB);
+}
+.dwg-opt-img .dwg-opt-w {
+  font: 800 12px/1.3 var(--dwg-font-en);
+  color: var(--dwg-ink2);
+  visibility: hidden;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dwg-opt-img.ok .dwg-opt-w, .dwg-opt-img.bad .dwg-opt-w { visibility: visible; color: inherit; }
+
+/* ------------------------------------------------------------------ الفيدباك */
+.dwg-fb {
+  display: none;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  font: 700 15.5px/1.65 var(--dwg-font);
+}
+.dwg-fb.on { display: flex; }
+.dwg-fb.good { background: #E7F7EF; border: 1px solid #A8E0C6; color: #0A6B4E; }
+.dwg-fb.bad { background: #FFF6E5; border: 1px solid #F3D9A4; color: #7A5310; }
+.dwg-fb-ico { font-size: 18px; line-height: 1.3; flex: 0 0 auto; }
+.dwg-fb-tx { min-width: 0; overflow-wrap: anywhere; }
+.dwg-fb-tx b { font-weight: 900; }
+.dwg-fb-tx .bi-oe, .dwg-fb-tx span[dir="ltr"] { font-family: var(--dwg-font-en); unicode-bidi: isolate; }
+
+/* ------------------------------------------------------------------ الفوت */
+.dwg-foot {
+  flex: 0 0 auto;
+  padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1px solid var(--dwg-line);
+}
+.dwg-main {
+  width: 100%;
+  min-height: 56px;
+  border: 0;
+  border-radius: var(--dwg-radius);
+  background: var(--dwg-blue);
+  color: #fff;
+  font: 900 19px/1.2 var(--dwg-font);
+  box-shadow: 0 5px 0 var(--dwg-blue-d);
+  cursor: pointer;
+  transition: transform .08s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.dwg-main:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 3px 0 var(--dwg-blue-d); }
+.dwg-main:disabled {
+  background: #B9D6EA;
+  box-shadow: 0 5px 0 #9CC0DA;
+  color: #F2F8FC;
+  cursor: default;
+}
+
+/* ------------------------------------------------------------------ كارت القلب */
+.dwg-flip {
+  perspective: 1200px;
+  cursor: pointer;
+  max-width: 440px;
+  width: 100%;
+  margin: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.dwg-flip-in {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform .55s cubic-bezier(.2, .7, .3, 1);
+  min-height: 296px;
+  height: min(52vh, 360px);
+}
+.dwg-flip.on .dwg-flip-in { transform: rotateY(180deg); }
+.dwg-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 22px;
+  border: 1px solid var(--dwg-line);
+  box-shadow: var(--dwg-shadow);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  overflow: hidden;
+}
+.dwg-back {
+  transform: rotateY(180deg);
+  background-color: var(--dk-blue-l,#EAF3FA);
+  background-image: linear-gradient(160deg, var(--dk-blue-l,#EAF3FA), #fff);
+}
+.dwg-front img {
+  display: block;
+  max-width: 100%;
+  max-height: 62%;
+  object-fit: contain;
+  border-radius: 16px;
+}
+.dwg-flip-ico { font-size: 56px; line-height: 1; }
+.dwg-flip-word {
+  font: 900 28px/1.3 var(--dwg-font-en);
+  color: var(--dwg-blue-d);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.dwg-flip-alt { font: 700 15px/1.4 var(--dwg-font-en); color: var(--dwg-ink2); }
+.dwg-flip-ar {
+  font: 800 22px/1.5 var(--dwg-font);
+  color: var(--dwg-ink);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------------ النتيجة */
+.dwg-res { text-align: center; padding: 14px 4px 8px; margin: auto 0; }
+.dwg-res-ico { font-size: 62px; line-height: 1; }
+.dwg-res-stars { font-size: 34px; letter-spacing: 4px; color: #D6E2EC; margin: 6px 0 0; direction: ltr; }
+.dwg-res-stars .on { color: #FFC845; text-shadow: 0 2px 0 #E0A400; }
+.dwg-res-score { font: 900 30px/1.3 var(--dwg-font); color: var(--dwg-ink); }
+.dwg-res-score span { color: var(--dwg-blue); }
+.dwg-res-msg { font: 700 16px/1.7 var(--dwg-font); color: var(--dwg-ink2); margin: 6px auto 16px; max-width: 34ch; }
+.dwg-res-rows { display: grid; gap: 8px; max-width: 420px; margin: 0 auto; }
+.dwg-res-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid var(--dwg-line);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font: 700 14.5px/1.4 var(--dwg-font);
+  color: var(--dwg-ink2);
+}
+.dwg-res-row b { color: var(--dwg-blue-d); font-weight: 900; }
+
+/* ------------------------------------------------------------------ كارت المدخل */
+.dwg-entry {
+  margin: 16px 0 6px;
+  padding: 16px;
+  border-radius: 20px;
+  border: 1.5px solid #B8D8F0;
+  background-color: #EAF6FF;
+  background-image: linear-gradient(160deg, #EAF6FF, #FFFFFF);
+  box-shadow: 0 6px 18px rgba(0, 136, 208, .12);
+}
+.dwg-entry-top { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.dwg-entry-ico {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  background: #fff;
+  border: 1px solid #CFE6F7;
+  border-radius: 14px;
+}
+.dwg-entry-t { font: 900 17px/1.3 var(--font, sans-serif); color: #10202E; }
+.dwg-entry-s { font: 700 13.5px/1.6 var(--font, sans-serif); color: #44586B; margin-top: 2px; }
+.dwg-entry-b {
+  width: 100%;
+  min-height: 50px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--dk-blue, var(--dk-blue,#0088D0));
+  color: #fff;
+  font: 900 17px/1.2 var(--font, sans-serif);
+  box-shadow: 0 4px 0 var(--dk-blue-d, var(--dk-blue-d,#0069A8));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.dwg-entry-b:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--dk-blue-d, var(--dk-blue-d,#0069A8)); }
+.dwg-entry-bn {
+  font: 800 12.5px/1 var(--font, sans-serif);
+  background: rgba(255, 255, 255, .22);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+/* ------------------------------------------------------------------ شاشات أوسع */
+@media (min-width: 600px) {
+  .dwg {
+    inset: 0;
+    padding: 3vh 0;
+    background: rgba(16, 32, 46, .45);
+    align-items: center;
+    justify-content: center;
+  }
+  .dwg-head, .dwg-body, .dwg-foot { width: 100%; max-width: 560px; background: #fff; }
+  .dwg-head { border-radius: 24px 24px 0 0; border-bottom: 1px solid var(--dwg-line); }
+  .dwg-body { background: var(--dwg-bg); }
+  .dwg-foot { border-radius: 0 0 24px 24px; }
+  .dwg-opts { gap: 12px; }
+  .dwg-imgbox img { max-height: 40vh; }
+}
+
+@media (max-width: 359px) {
+  .dwg-prompt { font-size: 16.5px; }
+  .dwg-word { font-size: 26px; }
+  .dwg-opt { font-size: 15.5px; min-height: 60px; }
+  .dwg-opt-img img { height: 64px; }
+  .dwg-main { font-size: 17.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dwg-play { animation: none; }
+  .dwg-flip-in { transition: none; }
+  .dwg-bar i { transition: none; }
+}

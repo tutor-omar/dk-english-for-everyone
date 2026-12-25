@@ -1,0 +1,259 @@
+[
+ {
+  "word": "wallet",
+  "ar": "محفظة",
+  "file": "wallet.png",
+  "unit": 7,
+  "audio_id": "u7-1-wallet-usuk",
+  "kind": "obj",
+  "note": "card reads wallet (US) / purse (UK) - one picture covers both"
+ },
+ {
+  "word": "coins",
+  "ar": "فكة/عملات",
+  "file": "coins.png",
+  "unit": 7,
+  "audio_id": "u7-1-coins-us",
+  "kind": "obj"
+ },
+ {
+  "word": "keys",
+  "ar": "مفاتيح",
+  "file": "keys.png",
+  "unit": 7,
+  "audio_id": "u7-1-coins-us",
+  "kind": "obj"
+ },
+ {
+  "word": "bottle of water",
+  "ar": "إزازة ماية",
+  "file": "bottle-of-water.png",
+  "unit": 7,
+  "audio_id": "u7-1-bottleofwater-us",
+  "kind": "obj"
+ },
+ {
+  "word": "apple",
+  "ar": "تفاحة",
+  "file": "apple.png",
+  "unit": 7,
+  "audio_id": "u7-1-bottleofwater-us",
+  "kind": "obj"
+ },
+ {
+  "word": "sandwich",
+  "ar": "ساندوتش",
+  "file": "sandwich.png",
+  "unit": 7,
+  "audio_id": "u7-1-bottleofwater-us",
+  "kind": "obj"
+ },
+ {
+  "word": "cell phone",
+  "ar": "موبايل",
+  "file": "cell-phone.png",
+  "unit": 7,
+  "audio_id": "u7-1-cellphone-usuk",
+  "kind": "obj"
+ },
+ {
+  "word": "camera",
+  "ar": "كاميرا",
+  "file": "camera.png",
+  "unit": 7,
+  "audio_id": "u7-1-camera-us",
+  "kind": "obj"
+ },
+ {
+  "word": "earphones",
+  "ar": "سماعات",
+  "file": "earphones.png",
+  "unit": 7,
+  "audio_id": "u7-1-camera-us",
+  "kind": "obj"
+ },
+ {
+  "word": "tablet",
+  "ar": "تابلت",
+  "file": "tablet.png",
+  "unit": 7,
+  "audio_id": "u7-1-tablet-us",
+  "kind": "obj"
+ },
+ {
+  "word": "laptop",
+  "ar": "لابتوب",
+  "file": "laptop.png",
+  "unit": 7,
+  "audio_id": "u7-1-tablet-us",
+  "kind": "obj"
+ },
+ {
+  "word": "pencil",
+  "ar": "قلم رصاص",
+  "file": "pencil.png",
+  "unit": 7,
+  "audio_id": "u7-1-pencil-us",
+  "kind": "obj"
+ },
+ {
+  "word": "pen",
+  "ar": "قلم",
+  "file": "pen.png",
+  "unit": 7,
+  "audio_id": "u7-1-pencil-us",
+  "kind": "obj"
+ },
+ {
+  "word": "notebook",
+  "ar": "كشكول",
+  "file": "notebook.png",
+  "unit": 7,
+  "audio_id": "u7-1-notebook-us",
+  "kind": "obj"
+ },
+ {
+  "word": "letter",
+  "ar": "جواب",
+  "file": "letter.png",
+  "unit": 7,
+  "audio_id": "u7-1-notebook-us",
+  "kind": "obj"
+ },
+ {
+  "word": "newspaper",
+  "ar": "جرنان",
+  "file": "newspaper.png",
+  "unit": 7,
+  "audio_id": "u7-1-newspaper-us",
+  "kind": "obj"
+ },
+ {
+  "word": "magazine",
+  "ar": "مجلة",
+  "file": "magazine.png",
+  "unit": 7,
+  "audio_id": "u7-1-newspaper-us",
+  "kind": "obj"
+ },
+ {
+  "word": "book",
+  "ar": "كتاب",
+  "file": "book.png",
+  "unit": 7,
+  "audio_id": "u7-1-book-us",
+  "kind": "obj"
+ },
+ {
+  "word": "novel",
+  "ar": "رواية",
+  "file": "novel.png",
+  "unit": 7,
+  "audio_id": "u7-1-book-us",
+  "kind": "obj"
+ },
+ {
+  "word": "dictionary",
+  "ar": "قاموس",
+  "file": "dictionary.png",
+  "unit": 7,
+  "audio_id": "u7-1-book-us",
+  "kind": "obj"
+ },
+ {
+  "word": "map",
+  "ar": "خريطة",
+  "file": "map.png",
+  "unit": 7,
+  "audio_id": "u7-1-map-us",
+  "kind": "obj"
+ },
+ {
+  "word": "mirror",
+  "ar": "مراية",
+  "file": "mirror.png",
+  "unit": 7,
+  "audio_id": "u7-1-map-us",
+  "kind": "obj"
+ },
+ {
+  "word": "toothbrush",
+  "ar": "فرشة سنان",
+  "file": "toothbrush.png",
+  "unit": 7,
+  "audio_id": "u7-1-toothbrush-us",
+  "kind": "obj"
+ },
+ {
+  "word": "umbrella",
+  "ar": "شمسية",
+  "file": "umbrella.png",
+  "unit": 7,
+  "audio_id": "u7-1-toothbrush-us",
+  "kind": "obj"
+ },
+ {
+  "word": "hairbrush",
+  "ar": "فرشة شعر",
+  "file": "hairbrush.png",
+  "unit": 7,
+  "audio_id": "u7-1-hairbrush-us",
+  "kind": "obj"
+ },
+ {
+  "word": "planner",
+  "ar": "أجندة",
+  "file": "planner.png",
+  "unit": 7,
+  "audio_id": "u7-1-hairbrush-us",
+  "kind": "obj"
+ },
+ {
+  "word": "glasses",
+  "ar": "نظارة",
+  "file": "glasses.png",
+  "unit": 7,
+  "audio_id": "u7-1-glasses-us",
+  "kind": "obj"
+ },
+ {
+  "word": "sunglasses",
+  "ar": "نظارة شمس",
+  "file": "sunglasses.png",
+  "unit": 7,
+  "audio_id": "u7-1-glasses-us",
+  "kind": "obj"
+ },
+ {
+  "word": "necklace",
+  "ar": "سلسلة",
+  "file": "necklace.png",
+  "unit": 7,
+  "audio_id": "u7-1-necklace-us",
+  "kind": "obj"
+ },
+ {
+  "word": "watch",
+  "ar": "ساعة إيد",
+  "file": "watch.png",
+  "unit": 7,
+  "audio_id": "u7-1-necklace-us",
+  "kind": "obj"
+ },
+ {
+  "word": "passport",
+  "ar": "جواز سفر",
+  "file": "passport.png",
+  "unit": 7,
+  "audio_id": "u7-1-passport-us",
+  "kind": "obj"
+ },
+ {
+  "word": "ID card",
+  "ar": "بطاقة هوية",
+  "file": "id-card.png",
+  "unit": 7,
+  "audio_id": "u7-1-passport-us",
+  "kind": "obj"
+ }
+]

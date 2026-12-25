@@ -1,0 +1,122 @@
+[
+ {
+  "word": "cat",
+  "ar": "قطة",
+  "file": "cat.png",
+  "unit": 4,
+  "audio_id": "u4-6-cat-us",
+  "kind": "obj"
+ },
+ {
+  "word": "dog",
+  "ar": "كلب",
+  "file": "dog.png",
+  "unit": 4,
+  "audio_id": "u4-6-dog-us",
+  "kind": "obj"
+ },
+ {
+  "word": "rabbit",
+  "ar": "أرنب",
+  "file": "rabbit.png",
+  "unit": 4,
+  "audio_id": "u4-6-rabbit-us",
+  "kind": "obj"
+ },
+ {
+  "word": "hamster",
+  "ar": "هامستر",
+  "file": "hamster.png",
+  "unit": 4,
+  "audio_id": "u4-6-hamster-us",
+  "kind": "obj"
+ },
+ {
+  "word": "guinea pig",
+  "ar": "خنزير غينيا",
+  "file": "guinea-pig.png",
+  "unit": 4,
+  "audio_id": "u4-6-guineapig-us",
+  "kind": "obj"
+ },
+ {
+  "word": "fish",
+  "ar": "سمك",
+  "file": "fish.png",
+  "unit": 4,
+  "audio_id": "u4-6-fish-us",
+  "kind": "obj"
+ },
+ {
+  "word": "parrot",
+  "ar": "بغبغان",
+  "file": "parrot.png",
+  "unit": 4,
+  "audio_id": "u4-6-parrot-us",
+  "kind": "obj"
+ },
+ {
+  "word": "tortoise",
+  "ar": "سلحفاة",
+  "file": "tortoise.png",
+  "unit": 4,
+  "audio_id": "u4-6-tortoise-us",
+  "kind": "obj"
+ },
+ {
+  "word": "snake",
+  "ar": "تعبان",
+  "file": "snake.png",
+  "unit": 4,
+  "audio_id": "u4-6-snake-us",
+  "kind": "obj"
+ },
+ {
+  "word": "donkey",
+  "ar": "حمار",
+  "file": "donkey.png",
+  "unit": 4,
+  "audio_id": "u4-6-donkey-us",
+  "kind": "obj"
+ },
+ {
+  "word": "pig",
+  "ar": "خنزير",
+  "file": "pig.png",
+  "unit": 4,
+  "audio_id": "u4-6-pig-us",
+  "kind": "obj"
+ },
+ {
+  "word": "chicken",
+  "ar": "فرخة",
+  "file": "chicken.png",
+  "unit": 4,
+  "audio_id": "u4-6-chicken-us",
+  "kind": "obj"
+ },
+ {
+  "word": "sheep",
+  "ar": "خروف",
+  "file": "sheep.png",
+  "unit": 4,
+  "audio_id": "u4-6-sheep-us",
+  "kind": "obj"
+ },
+ {
+  "word": "horse",
+  "ar": "حصان",
+  "file": "horse.png",
+  "unit": 4,
+  "audio_id": "u4-6-horse-us",
+  "kind": "obj"
+ },
+ {
+  "word": "cow",
+  "ar": "بقرة",
+  "file": "cow.png",
+  "unit": 4,
+  "audio_id": "u4-6-cow-us",
+  "kind": "obj"
+ }
+]

@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الامتحانات | DK English for Everyone · Level 1</title>
-<link rel="stylesheet" href="assets/player.css?v=100">
-<link rel="stylesheet" href="assets/dk-theme.css?v=100">
+<link rel="stylesheet" href="assets/player.css?v=175">
+<link rel="stylesheet" href="assets/dk-theme.css?v=175">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="assets/dk-skins.css?v=175">
 </head>
 <body data-page="exams">
 <header class="dk-top" id="dk-top"></header>
@@ -16,12 +17,12 @@
     <h2>الامتحانات</h2>
     <p class="sub">ورقة لكل وحدة، وورقة للكتاب كله — بنفس محرك الامتحانات بتاع عدب.</p>
     <div id="dk-papers" class="dk-grid"></div>
-    <div class="dk-note">مفيش أوراق لسه. وكيل المحتوى بيحط الأسئلة، والمحرك جاهز يستقبلها بنفس شكل بنك عدب.</div>
+    <div class="dk-soonbox"><div class="big">🕓</div><h3>الامتحانات — قريب</h3><p>مفيش أوراق لسه. وكيل المحتوى بيحط الأسئلة، والمحرك جاهز يستقبلها بنفس شكل بنك عدب. لحد ساعتها، ذاكر من الوحدات.</p><a class="dk-btn" href="units.html">روح للوحدات</a></div>
   </section>
 </main>
 <footer class="dk-foot">DK English for Everyone · Level 1</footer>
-<script src="assets/dk-data.js?v=100"></script>
-<script src="assets/dk-ui.js?v=100"></script>
+<script src="assets/dk-data.js?v=175"></script>
+<script src="assets/dk-ui.js?v=175"></script>
 <script>
 dkNav("exams");
 var host=document.getElementById("dk-papers");
@@ -30,5 +31,6 @@ var host=document.getElementById("dk-papers");
   a.innerHTML="<h3>"+p.title+"</h3><p>"+p.count+" سؤال · "+p.minutes+" دقيقة</p>";host.appendChild(a);
 });
 </script>
+<script src="assets/dk-skins.js?v=175" defer></script>
 </body>
 </html>

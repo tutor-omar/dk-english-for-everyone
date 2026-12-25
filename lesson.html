@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>درس | DK English for Everyone · Level 1</title>
-<link rel="stylesheet" href="assets/player.css?v=100">
-<link rel="stylesheet" href="assets/dk-theme.css?v=100">
-<link rel="stylesheet" href="assets/dk-typography.css?v=100">
+<link rel="stylesheet" href="assets/player.css?v=175">
+<link rel="stylesheet" href="assets/dk-theme.css?v=175">
+<link rel="stylesheet" href="assets/dk-typography.css?v=175">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="assets/dk-skins.css?v=175">
 </head>
 <body data-page="lesson">
 <header class="dk-top" id="dk-top"></header>
@@ -24,51 +25,61 @@
       <p>مكان الدرس واللاعب جاهزين. المحتوى (النص والصوت والأسئلة) بييجي من وكيل المحتوى، وبيتحط هنا بنفس شكل خطوات عدب.</p>
     </div>
   </div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px">
-    <a class="dk-btn ghost" href="units.html">كل الوحدات</a>
-    <a class="dk-btn ghost" href="index.html">الرئيسية</a>
+  <div class="dk-lnav" id="dk-lnav">
+    <a id="ln-prev" href="#" aria-disabled="true"><small>→ الدرس اللي قبله</small><span>—</span></a>
+    <a id="ln-all" class="mid" href="units.html"><span>كل دروس الكورس</span></a>
+    <a id="ln-next" href="#" aria-disabled="true"><small>الدرس اللي بعده ←</small><span>—</span></a>
   </div>
 </main>
 <footer class="dk-foot">DK English for Everyone · Level 1</footer>
-<script src="assets/dk-data.js?v=100"></script>
-<script src="assets/dk-audio.js?v=100"></script>
-<script src="assets/dk-lessons-u1.js?v=100"></script>
-<script src="assets/dk-lessons-u2.js?v=100"></script>
-<script src="assets/dk-lessons-u3.js?v=100"></script>
-<script src="assets/dk-lessons-u4.js?v=100"></script>
-<script src="assets/dk-lessons-u5.js?v=100"></script>
-<script src="assets/dk-lessons-u6.js?v=100"></script>
-<script src="assets/dk-lessons-u7.js?v=100"></script>
-<script src="assets/dk-lessons-u8.js?v=100"></script>
-<script src="assets/dk-lessons-u9.js?v=100"></script>
-<script src="assets/dk-lessons-u10.js?v=100"></script>
-<script src="assets/dk-lessons-u11.js?v=100"></script>
-<script src="assets/dk-lessons-u12.js?v=100"></script>
-<script src="assets/dk-lessons-u13.js?v=100"></script>
-<script src="assets/dk-lessons-u14.js?v=100"></script>
-<script src="assets/dk-lessons-u15.js?v=100"></script>
-<script src="assets/dk-lessons-u16.js?v=100"></script>
-<script src="assets/dk-lessons-u17.js?v=100"></script>
-<script src="assets/dk-lessons-u18.js?v=100"></script>
-<script src="assets/dk-lessons-u19.js?v=100"></script>
-<script src="assets/dk-lessons-u20.js?v=100"></script>
-<script src="assets/dk-lessons-u21.js?v=100"></script>
-<script src="assets/dk-lessons-u22.js?v=100"></script>
-<script src="assets/dk-lessons-u23.js?v=100"></script>
-<script src="assets/dk-lessons-u24.js?v=100"></script>
-<script src="assets/dk-lessons-u25.js?v=100"></script>
-<script src="assets/dk-lessons-u26.js?v=100"></script>
-<script src="assets/dk-lessons-u27.js?v=100"></script>
-<script src="assets/dk-lessons-u28.js?v=100"></script>
-<script src="assets/dk-ui.js?v=100"></script>
+<script src="assets/dk-data.js?v=175"></script>
+<script src="assets/dk-crops.js?v=175?v=BUILD"></script>
+<script src="assets/dk-praise.js?v=175?v=BUILD"></script>
+<script src="assets/dk-audio.js?v=175"></script>
+<script src="assets/dk-audio-seg.js?v=175"></script>
+<script src="assets/dk-lessons-u1.js?v=175"></script>
+<script src="assets/dk-lessons-u2.js?v=175"></script>
+<script src="assets/dk-lessons-u3.js?v=175"></script>
+<script src="assets/dk-lessons-u4.js?v=175"></script>
+<script src="assets/dk-lessons-u5.js?v=175"></script>
+<script src="assets/dk-lessons-u6.js?v=175"></script>
+<script src="assets/dk-lessons-u7.js?v=175"></script>
+<script src="assets/dk-lessons-u8.js?v=175"></script>
+<script src="assets/dk-lessons-u9.js?v=175"></script>
+<script src="assets/dk-lessons-u10.js?v=175"></script>
+<script src="assets/dk-lessons-u11.js?v=175"></script>
+<script src="assets/dk-lessons-u12.js?v=175"></script>
+<script src="assets/dk-lessons-u13.js?v=175"></script>
+<script src="assets/dk-lessons-u14.js?v=175"></script>
+<script src="assets/dk-lessons-u15.js?v=175"></script>
+<script src="assets/dk-lessons-u16.js?v=175"></script>
+<script src="assets/dk-lessons-u17.js?v=175"></script>
+<script src="assets/dk-lessons-u18.js?v=175"></script>
+<script src="assets/dk-lessons-u19.js?v=175"></script>
+<script src="assets/dk-lessons-u20.js?v=175"></script>
+<script src="assets/dk-lessons-u21.js?v=175"></script>
+<script src="assets/dk-lessons-u22.js?v=175"></script>
+<script src="assets/dk-lessons-u23.js?v=175"></script>
+<script src="assets/dk-lessons-u24.js?v=175"></script>
+<script src="assets/dk-lessons-u25.js?v=175"></script>
+<script src="assets/dk-lessons-u26.js?v=175"></script>
+<script src="assets/dk-lessons-u27.js?v=175"></script>
+<script src="assets/dk-lessons-u28.js?v=175"></script>
+<script src="assets/dk-lessons-u29.js?v=175"></script>
+<script src="assets/dk-lessons-u30.js?v=175"></script>
+<script src="assets/dk-lessons-u31.js?v=175"></script>
+<script src="assets/dk-ui.js?v=175"></script>
+<link rel="stylesheet" href="assets/dk-word-game.css?v=175">
+<script src="assets/dk-word-game.js?v=175"></script>
 <script>
 dkNav("units");
 (function(){
   var id=(location.search.match(/[?&]id=([^&]+)/)||[])[1];
   id=id?decodeURIComponent(id):"";
-  var D=window.DK||{units:[]}, title="", unitN=null, all=[];
+  var D=window.DK||{units:[]}, title="", unitN=null, all=[], T={};
   (D.units||[]).forEach(function(u){(u.lessons||[]).forEach(function(l){
     all.push(l.id);
+    T[l.id]=l.title||l.id;
     if(l.id===id){title=l.title;unitN=u.n;}
   });});
   var steps=window.DK_LESSONS[id];
@@ -82,11 +93,24 @@ dkNav("units");
     return;
   }
   window.LESSON_ID=id; window.STEPS=steps; window.ALL_IDS=all;
-  var s1=document.createElement("script");s1.src="assets/app.js?v=100";document.body.appendChild(s1);
+  (function(){
+    var p=all.indexOf(id); if(p<0) return;
+    function set(el,hid,tid){
+      var a=document.getElementById(el); if(!a) return;
+      if(hid===null){ a.setAttribute('aria-disabled','true'); a.removeAttribute('href'); return; }
+      a.href='lesson.html?id='+encodeURIComponent(hid);
+      a.removeAttribute('aria-disabled');
+      a.querySelector('span').textContent=T[hid]||hid;
+    }
+    set('ln-prev', p>0?all[p-1]:null);
+    set('ln-next', p>=0&&p<all.length-1?all[p+1]:null);
+  })();
+  var s1=document.createElement("script");s1.src="assets/app.js?v=175";document.body.appendChild(s1);
   s1.onload=function(){
-    var s2=document.createElement("script");s2.src="assets/player.js?v=100";document.body.appendChild(s2);
+    var s0=document.createElement("script");s0.src="assets/dk-qfix.js?v=175";document.body.appendChild(s0);s0.onload=function(){var s2=document.createElement("script");s2.src="assets/player.js?v=175";document.body.appendChild(s2);};
   };
 })();
 </script>
+<script src="assets/dk-skins.js?v=175" defer></script>
 </body>
 </html>
