@@ -513,3 +513,18 @@ html body .parts .pp-soon b{font-size:11px;background:var(--dk-amber-l,#EBF0F4);
 
 /* شريط الأجزاء التلاتة (شرح / تمارين / كتاب الواجب) ظاهر فوق الكارت */
 html body #plparts{display:flex!important;gap:8px!important;flex-wrap:wrap!important;margin:10px 0 6px!important}
+
+/* phones: keep the header on one row and let the nav scroll sideways */
+@media (max-width:560px){
+  .dk-top .wrap{flex-wrap:nowrap!important;gap:8px}
+  .dk-nav{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:100%}
+  .dk-nav::-webkit-scrollbar{display:none}
+  .dk-nav a{flex:0 0 auto}
+  .dk-logo span:last-child{display:none}
+  .dk-nav a{padding:5px 8px;font-size:13px}
+  .dk-nav{gap:4px}
+  .dk-top .wrap{gap:6px}
+  main.wrap{padding-top:10px}
+  .dk-sec:first-child{padding-top:6px}
+  #u-title{margin-top:2px}
+}

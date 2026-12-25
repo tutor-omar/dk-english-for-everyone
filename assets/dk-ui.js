@@ -447,12 +447,12 @@ function dkStopAudio(){ try{ if(window.__dkStopAudio) window.__dkStopAudio(); }c
     var href,t1,t2;
     if(last&&last.id){
       href='lesson.html?id='+encodeURIComponent(last.id)+'&card='+Math.max(0,(last.card||1)-1);
-      t1='الوحدة '+(last.unit?dkNum(last.unit):'')+(last.title?' · '+last.title:'');
+      t1='الوحدة '+(last.unit?dkNum(last.unit):'')+(last.title?' · <span dir="ltr" style="unicode-bidi:isolate;display:inline-block">'+last.title+'</span>':'');
       t2='واقف عند كارت '+dkNum(last.card)+' من '+dkNum(last.total);
     } else {
       var u0=live[0]||{}, l0=(u0.lessons||[])[0]||{};
       href=l0.id?('lesson.html?id='+encodeURIComponent(l0.id)):'units.html';
-      t1='الوحدة '+dkNum(u0.n||1)+(u0.title?' · '+u0.title:'');
+      t1='الوحدة '+dkNum(u0.n||1)+(u0.title?' · <span dir="ltr" style="unicode-bidi:isolate;display:inline-block">'+u0.title+'</span>':'');
       t2='لسه ما بدأتش — ابدأ من أول وحدة.';
     }
     sec.innerHTML='<h2>كمّل من هنا</h2><a class="dk-card dk-cont" href="'+href+'"><span class="dk-cont-t">'+t1+'<small>'+t2+'</small></span><span class="dk-btn">كمّل الدرس</span></a>';
