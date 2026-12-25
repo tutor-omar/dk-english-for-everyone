@@ -13,7 +13,8 @@ window.DK = {
     { n: 3, title: "Talking about yourself", lessons: [ { id: "dk-03", title: "Talking about yourself" , pages: [18,19,20,21] } ] },
     { n: 4, title: "Family and animals", lessons: [ { id: "dk-04", title: "Family and animals", pages: [22,23] } ] },
     { n: 5, title: "Things you have", lessons: [ { id: "dk-05", title: "Things you have", pages: [24,25,26,27] } ] },
-    { n: 6, soon: true, title: "باقي الوحدات (٦–٤٨)" }
+    { n: 6, title: "Using apostrophes", lessons: [ { id: "dk-06", title: "Using apostrophes", pages: [28,29] } ] },
+    { n: 7, soon: true, title: "باقي الوحدات (٧–٤٨)" }
   ],
   papers: []
 };
