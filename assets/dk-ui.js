@@ -58,8 +58,10 @@
     }).join('');
     wrap.insertBefore(b,setb||null);
     h.appendChild(panel);
-    function close(){ panel.hidden=true; b.setAttribute('aria-expanded','false'); b.classList.remove('open'); }
-    b.onclick=function(e){ e.stopPropagation(); var open=panel.hidden; panel.hidden=!open; b.setAttribute('aria-expanded',String(open)); b.classList.toggle('open',open); };
+    function close(){ panel.hidden=true; panel.classList.remove('open'); b.setAttribute('aria-expanded','false'); b.classList.remove('open'); }
+    b.onclick=function(e){ e.stopPropagation(); var open=!panel.classList.contains('open');
+      panel.hidden=!open; panel.classList.toggle('open',open);
+      b.setAttribute('aria-expanded',String(open)); b.classList.toggle('open',open); };
     panel.addEventListener('click',function(e){ if(e.target.tagName==='A') close(); });
     document.addEventListener('click',function(e){ if(!panel.hidden && !panel.contains(e.target) && e.target!==b && !b.contains(e.target)) close(); });
     document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });

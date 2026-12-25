@@ -160,7 +160,9 @@ html[data-skin="comic"] .pl-ex-en{border:3px solid #141414}
   .dk-setbtn{order:4;flex:0 0 auto}
   .dk-nav{display:none!important}
   .dk-menu{position:absolute;top:100%;inset-inline:0;background:var(--dk-card,#fff);border-bottom:2px solid var(--dk-line,#D6E2EC);
-    box-shadow:0 12px 24px rgba(16,32,46,.14);display:flex;flex-direction:column;padding:8px;gap:4px;z-index:40}
+    box-shadow:0 12px 24px rgba(16,32,46,.14);display:none;flex-direction:column;padding:8px;gap:4px;z-index:40}
+  .dk-menu.open{display:flex}
+  .dk-menu[hidden]{display:none!important}
   .dk-menu a{display:block;padding:13px 14px;border-radius:12px;font-weight:800;font-size:17px;color:var(--dk-ink,#10202E);text-decoration:none}
   .dk-menu a.on{background:var(--dk-blue,#0088D0);color:var(--dk-on-blue,#fff)}
   .dk-menu a:active{background:var(--dk-blue-l,#E3F0FA)}
