@@ -529,9 +529,10 @@ window.__plJump=go;window.__plIdx=function(){return idx;};window.__plLen=functio
   const urls=()=>{ const u=[location.pathname]; const pdf=M.pdf&&M.pdf[LID]; if(pdf&&location.pathname.split('/')[1]==='poetry-journey') u.push(new URL('/poetry-journey-pdf/pdf/'+pdf,location.href).pathname);
     S.forEach(x=>{ if(x.a&&M.audio&&M.audio[x.a]&&!/^data:/.test(M.audio[x.a])) u.push(/^\//.test(M.audio[x.a])?M.audio[x.a]:AUDIO_BASE+M.audio[x.a]); });
     return Array.from(new Set(u)); };
-  const b=document.createElement('button'); b.className='pdf-link'; b.style.cssText='cursor:pointer;font-family:inherit;font-size:inherit;margin-inline-start:8px'; head.appendChild(b);
+  const b=document.createElement('button'); b.type='button'; b.className='pl-offbtn'; b.id='ploffbtn'; b.setAttribute('aria-label','حمّل الدرس للأوفلاين');
+  const row=document.createElement('div'); row.className='pl-offrow'; row.appendChild(b); head.insertAdjacentElement('afterend',row);
   const fmt=n=>(n/1048576).toFixed(1)+' MB';
-  async function paint(){ const q=st(); const o=q.off&&q.off[LID]; b.disabled=false; b.innerHTML=o?IC.check+' متحمّل للأوفلاين ('+fmt(o)+') · اضغط للحذف':'⬇️ حمّل الدرس للأوفلاين'; }
+  async function paint(){ const q=st(); const o=q.off&&q.off[LID]; b.disabled=false; b.innerHTML=o?'متحمّل ('+fmt(o)+') · اضغط للحذف':'حمّل الدرس للأوفلاين'; }
   b.onclick=async()=>{ const q0=st(); if(q0.off&&q0.off[LID]){ const c=await caches.open(CN); for(const u of urls()) await c.delete(u); delete q0.off[LID]; save(q0); return paint(); }
     b.disabled=true; const c=await caches.open(CN); const L=urls(); let tot=0, i=0;
     try{ for(const u of L){ const r=await fetch(u,{cache:'reload'}); if(!r.ok) throw new Error(u); const bl=await r.clone().blob(); tot+=bl.size; await c.put(u,r); i++; b.textContent='⏳ بيتحمّل '+i+' / '+L.length; }

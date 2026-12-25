@@ -126,3 +126,10 @@ html[data-skin="night"] .pl-ex-en{background:var(--dk-blue-l,#1B3040);color:var(
 html[data-skin="comic"] .pl-ex-en{border:3px solid #141414}
 .pl-ex-ar bdi{font-family:var(--font-en,'Nunito',sans-serif);unicode-bidi:isolate;font-weight:700}
 .pl-ex-ar{white-space:pre-line}
+/* offline download chip: own row under the lesson banner, one line, never inside the blue hero */
+.pl-offrow{display:flex;justify-content:flex-end;margin:6px 2px 2px}
+.pl-offbtn{font-family:inherit;font-size:14px;font-weight:800;line-height:1.2;white-space:nowrap;cursor:pointer;
+  padding:9px 14px;border-radius:999px;border:1.5px solid var(--dk-line,#D6E2EC);background:var(--dk-card,#fff);color:var(--dk-ink-2,#44586B)}
+.pl-offbtn:disabled{opacity:.6;cursor:default}
+.pl-offbtn:hover{border-color:var(--dk-blue,#0088D0);color:var(--dk-blue-d,#0069A8)}
+@media (max-width:420px){.pl-offrow{justify-content:center}.pl-offbtn{font-size:13px;padding:8px 12px}}
