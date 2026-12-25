@@ -67,11 +67,8 @@ for i,(en,ar) in enumerate([("airports","مطارات"),("theaters","مسارح"
 S+=[
 sec("21.5 — بص على الصورة وكمّل<br><span style='font-size:16px;font-weight:600'>Look at the pictures and fill in the gaps (صفحة ٧٧)</span>","كل صورة فيها مكان أو أكتر — اختار الجملة اللي بتوصف الصورة صح."),
 mc("مبنى البلدية","Example: There ___ a town hall.",["is","are"],0,H_SAY,"u21-5-eg-a-uk"),
-mc("الصورة ١: مدرستين جنب بعض.","There ___ two schools.",["are","is"],0,H_SAY,"u21-5-1-a-uk"),
-mc("الصورة ٢: كافيين.","There ___ two cafés.",["are","is"],0,H_SAY,"u21-5-2-a-uk"),
-mc("الصورة ٣: مستشفى.","There ___ a hospital.",["is","are"],0,H_SAY,"u21-5-3-a-uk"),
-mc("الصورة ٤: مطعم.","There ___ a restaurant.",["is","are"],0,H_SAY,"u21-5-4-a-uk"),
-mc("الصورة ٥: تلات محلات.","There ___ three stores.",["are","is"],0,H_SAY,"u21-5-5-a-uk"),
+mc("","There ___ two cafés.",["are","is"],0,H_SAY,"u21-5-2-a-uk"),
+mc("","There ___ a restaurant.",["is","are"],0,H_SAY,"u21-5-4-a-uk"),
 sec("21.6 — النفي<br><span style='font-size:16px;font-weight:600'>Key language: “there is not” and “there are not any”</span>","نضيف not للمفرد، وnot any للجمع."),
 rule("<div><b>There is not a school.</b> → <b>There isn’t a school.</b> (المفرد)</div><div style='margin-top:6px'><b>There are not any schools.</b> → <b>There aren’t any schools.</b> (الجمع)</div><div style='margin-top:6px'>يعني: is not = isn’t، وare not = aren’t، وكلمة <b>any</b> بتيجي مع الجمع في النفي.</div>"),
 learn('<div dir="ltr" style="font-size:18px;line-height:1.9"><b>There isn’t a school.</b><br><b>There aren’t any schools.</b></div>','u21-6-uk'),
@@ -121,6 +118,17 @@ mc("٧)","___ two theaters.",["There is two theaters.","There aren’t two theat
 sec("Checklist — الوحدة ٢١<br><span style='font-size:16px;font-weight:600'>“There is” and “there are” · Towns and buildings · Describing a town</span>","اتأكد إنك عرفت: there is / there are، والنفي isn’t / aren’t any / no، وإنك تقدر توصف بلدك."),
 {"t":"end","teaser":"<div>خلصت الوحدة ٢١: بتوصف البلد اللي بتسكن فيها.</div>"},
 ]
+IMG={'u21-5-eg-a-uk':'u21-5-eg','u21-5-1-a-uk':'u21-5-1','u21-5-2-a-uk':'u21-5-2','u21-5-3-a-uk':'u21-5-3',
+     'u21-5-4-a-uk':'u21-5-4','u21-5-5-a-uk':'u21-5-5','u21-13-eg-uk':'u21-13','u21-13-1-uk':'u21-13',
+     'u21-13-2-uk':'u21-13','u21-13-3-uk':'u21-13','u21-13-4-uk':'u21-13','u21-13-5-uk':'u21-13',
+     'u21-13-6-uk':'u21-13','u21-13-7-uk':'u21-13','u21-11-1-uk':'u21-11','u21-11-2-us':'u21-11',
+     'u21-11-3-us':'u21-11','u21-11-4-us':'u21-11'}
+for c in S:
+    if c.get('t')=='mc' and c.get('au') in IMG:
+        img=IMG[c['au']]
+        c['q']='<img loading="lazy" src="assets/img/%s.jpg" alt="" style="display:block;width:100%%;max-width:340px;margin:0 auto 10px;border-radius:12px">'%img + c['q']
+open('assets/dk-lessons-u21.js','w').write("window.DK_LESSONS=window.DK_LESSONS||{};\nwindow.DK_LESSONS['dk-21']="+json.dumps(S,ensure_ascii=False)+";\n")
+print('imaged cards', sum(1 for c in S if c.get('t')=='mc' and '<img' in c.get('q','')))
 open('assets/dk-lessons-u21.js','w').write("window.DK_LESSONS=window.DK_LESSONS||{};\nwindow.DK_LESSONS['dk-21']="+json.dumps(S,ensure_ascii=False)+";\n")
 ent=add_audio(21)
 used=set()
