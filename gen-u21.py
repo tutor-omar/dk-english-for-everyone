@@ -2,6 +2,7 @@
 import re, json, os
 def wrap(s):
     s=s.replace('<bdi>','').replace('</bdi>','')
+    s=re.sub(r'«([^«»]{1,40})»', lambda m:'<span dir="ltr" style="unicode-bidi:isolate;display:inline-block">«'+m.group(1)+'»</span>', s)
     out=[]
     for p in re.split(r'(<[^>]+>)',s):
         if p.startswith('<'): out.append(p); continue
@@ -67,8 +68,11 @@ for i,(en,ar) in enumerate([("airports","مطارات"),("theaters","مسارح"
 S+=[
 sec("21.5 — بص على الصورة وكمّل<br><span style='font-size:16px;font-weight:600'>Look at the pictures and fill in the gaps (صفحة ٧٧)</span>","كل صورة فيها مكان أو أكتر — اختار الجملة اللي بتوصف الصورة صح."),
 mc("مبنى البلدية","Example: There ___ a town hall.",["is","are"],0,H_SAY,"u21-5-eg-a-uk"),
+mc("","There ___ two schools.",["is","are"],1,H_SAY,"u21-5-1-a-uk"),
 mc("","There ___ two cafés.",["are","is"],0,H_SAY,"u21-5-2-a-uk"),
+mc("","There ___ a hospital.",["are","is"],1,H_SAY,"u21-5-3-a-uk"),
 mc("","There ___ a restaurant.",["is","are"],0,H_SAY,"u21-5-4-a-uk"),
+mc("","There ___ three stores.",["is","are"],1,H_SAY,"u21-5-5-a-uk"),
 sec("21.6 — النفي<br><span style='font-size:16px;font-weight:600'>Key language: “there is not” and “there are not any”</span>","نضيف not للمفرد، وnot any للجمع."),
 rule("<div><b>There is not a school.</b> → <b>There isn’t a school.</b> (المفرد)</div><div style='margin-top:6px'><b>There are not any schools.</b> → <b>There aren’t any schools.</b> (الجمع)</div><div style='margin-top:6px'>يعني: is not = isn’t، وare not = aren’t، وكلمة <b>any</b> بتيجي مع الجمع في النفي.</div>"),
 learn('<div dir="ltr" style="font-size:18px;line-height:1.9"><b>There isn’t a school.</b><br><b>There aren’t any schools.</b></div>','u21-6-uk'),

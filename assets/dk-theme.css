@@ -204,3 +204,10 @@ html body .pl-card .pl-sec-kick{unicode-bidi:plaintext}
 
 /* DK: no floating percent ring in the lesson band — only «كارت N من M» */
 html body .lh-ring{display:none!important}
+
+/* DK: mute button must stay inside the player card — hide the player-bar duplicate
+   when the header already carries the mute control, and contain it otherwise. */
+html body:has(.lesson-head .lh-mute) #player .pl-mute{display:none!important}
+html body #player .pl-top{box-sizing:border-box!important;width:100%!important;max-width:100%!important;padding:0 14px!important;overflow:hidden!important;justify-content:flex-start!important;margin:0!important;left:auto!important;right:auto!important}
+html body #player .pl-top .pl-mute{flex:0 0 auto!important;position:static!important;margin-inline-start:auto!important;margin-inline-end:0!important;inset:auto!important}
+html body #player .pl-top:empty{display:none!important}

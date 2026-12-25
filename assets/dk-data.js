@@ -29,7 +29,8 @@ window.DK = {
     { n: 19, title: "Asking questions", lessons: [ { id: "dk-19", title: "Asking questions", pages: [68,69,70,71,72,73] } ] },
     { n: 20, title: "مفردات — أماكن في البلد", lessons: [ { id: "dk-20", title: "مفردات — أماكن في البلد", pages: [74,75] } ] },
     { n: 21, title: "Talking about your town", lessons: [ { id: "dk-21", title: "Talking about your town", pages: [76,77,78,79] } ] },
-    { n: 22, soon: true, title: "باقي الوحدات (٢٢–٤٨)" }
+    { n: 22, title: "\u2066Using \u201ca\u201d and \u201cthe\u201d\u2069", lessons: [ { id: "dk-22", title: "\u2066Using \u201ca\u201d and \u201cthe\u201d\u2069", pages: [80,81,82,83] } ] },
+    { n: 23, soon: true, title: "باقي الوحدات (٢٣–٤٨)" }
   ],
   papers: []
 };
