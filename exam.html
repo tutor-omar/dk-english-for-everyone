@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>امتحان | DK English for Everyone · Level 1</title>
-<link rel="stylesheet" href="assets/player.css?v=249">
-<link rel="stylesheet" href="assets/dk-theme.css?v=249">
+<link rel="stylesheet" href="assets/player.css?v=252">
+<link rel="stylesheet" href="assets/dk-theme.css?v=252">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="stylesheet" href="assets/dk-skins.css?v=249">
+<link rel="stylesheet" href="assets/dk-skins.css?v=252">
 <style>
 body[data-page="exam"] .wrap{max-width:760px}
 .ex-ttl{font-size:15px;font-weight:900;color:#456;margin:0 0 8px}
@@ -54,9 +54,9 @@ html[data-skin="night"] .ex-rev .it{background:#12202b;border-color:#26394a}
 <header class="dk-top" id="dk-top"></header>
 <main class="wrap"><div id="ex"></div></main>
 <footer class="dk-foot">DK English for Everyone · Level 1</footer>
-<script src="assets/dk-data.js?v=249"></script>
-<script src="assets/dk-exams.js?v=249"></script>
-<script src="assets/dk-ui.js?v=249"></script>
+<script src="assets/dk-data.js?v=252"></script>
+<script src="assets/dk-exams.js?v=252"></script>
+<script src="assets/dk-ui.js?v=252"></script>
 <script>
 dkNav("exams");
 (function(){
@@ -94,10 +94,23 @@ dkNav("exams");
     var bn=document.getElementById('exn'); if(bn) bn.onclick=function(){ if(ans[i]<0) return; if(i===qs.length-1) finish(); else { i++; render(); window.scrollTo(0,0); } };
     var bb=document.getElementById('exb'); if(bb) bb.onclick=function(){ if(i>0){ i--; render(); window.scrollTo(0,0); } };
   }
+  function saveMistakes(list, answers){
+    try{
+      var M=JSON.parse(localStorage.getItem('dk.mistakes')||'{}');
+      var cur={}; (M[key]||[]).forEach(function(t){ cur[t]=1; });
+      list.forEach(function(q,k){
+        var tok=q.l+'|'+q.i;
+        if(answers[k]!==q.a) cur[tok]=1; else delete cur[tok];
+      });
+      M[key]=Object.keys(cur);
+      localStorage.setItem('dk.mistakes',JSON.stringify(M));
+    }catch(e){}
+  }
   function finish(){
     done=true;
     var sc=0; qs.forEach(function(q,k){ if(ans[k]===q.a) sc++; });
     saveBest(sc,qs.length);
+    saveMistakes(qs, ans);
     var pct=Math.round(sc/qs.length*100);
     var msg=pct>=90?'ممتاز! الوحدة دي في جيبك':(pct>=70?'كويس جدًا — كمّل كده':(pct>=50?'مقبول، محتاج مراجعة سريعة':'محتاج ترجع للدرس تاني'));
     var h='<div class="ex-card"><div class="ex-res"><div class="ex-score">'+ar(sc)+'<small>/'+ar(qs.length)+'</small></div><div class="ex-msg">'+msg+'</div>'+
@@ -125,6 +138,6 @@ dkNav("exams");
   render();
 })();
 </script>
-<script src="assets/dk-skins.js?v=249" defer></script>
+<script src="assets/dk-skins.js?v=252" defer></script>
 </body>
 </html>

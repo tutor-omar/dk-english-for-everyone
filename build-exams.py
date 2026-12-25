@@ -90,6 +90,19 @@ def needs_subject(opt_text):
 def slash_option(opt_text):
     return ' / ' in opt_text
 
+AR_DIGITS = '٠١٢٣٤٥٦٧٨٩'
+def lat_digits(v):
+    return ''.join(str(AR_DIGITS.index(c)) if c in AR_DIGITS else c for c in v)
+
+def sanitize_paths(html):
+    """أي مسار ملف بأرقام عربي-هندي يتحوّل لأرقام إنجليزي."""
+    if not isinstance(html, str): return html
+    html = re.sub(r'(src|href)(\s*=\s*["\'])([^"\']+)(["\'])',
+                  lambda m: m.group(1) + m.group(2) + lat_digits(m.group(3)) + m.group(4), html)
+    html = re.sub(r'(url\()([^)]+)(\))', lambda m: m.group(1) + lat_digits(m.group(2)) + m.group(3), html)
+    return html
+
+
 def nkey(v):
     """مفتاح مقارنة: حروف صغيرة، من غير مسافات ولا نقط ولا رموز."""
     t = txt(v).lower()
@@ -204,6 +217,8 @@ def candidates(lid, cards, dropped):
             else:
                 dropped.append((lid, i, 'الإجابة مكتوبة في نص السؤال')); continue
         ex = c.get('ex')
+        q = sanitize_paths(q); img = sanitize_paths(img)
+        opts_final = [sanitize_paths(o) for o in opts_final]
         out.append({'l': lid, 'i': i, 'q': q, 'img': img, 'o': opts_final, 'a': a,
                     'x': ex[0] if isinstance(ex, list) and ex else None})
     NUMRE = re.compile(r'^(<div[^>]*>)((?:\s*<[^>]+>\s*)*)\s*(?:\d{1,2}\s*[).\-]\s*|[A-Za-z]\s*[).]\s*)')
