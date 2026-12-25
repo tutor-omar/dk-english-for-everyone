@@ -160,3 +160,8 @@ html body #player .pl-count{display:inline-flex!important;align-items:center!imp
 .dk-logo{order:1}
 .dk-setbtn{order:2;margin-inline-start:auto}
 .dk-nav{order:3;flex:1 1 100%;margin-inline-start:0;justify-content:flex-start}
+
+/* no empty plate: the stepper bar is hidden in DK, so the top row must not draw an empty box */
+html body #player .pl-top{background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important;justify-content:flex-end!important;gap:8px!important;min-height:0!important}
+html body #player .pl-top .pl-bar{display:none!important}
+html body #player .pl-count{background:#EBF0F4!important;text-decoration:none!important;color:#0069A8!important}
