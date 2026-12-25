@@ -16,6 +16,26 @@ PIC = {
 
 
 AUX = ('is','are','was','were','am','has','have','had','do','does','did','can','will')
+# أسئلة مكتوبة بإيد من محتوى الوحدة نفسها (مش من تمرين موجود)
+def _oe(x):
+    return '<span class="bi-oe" dir="ltr"><span dir="ltr" style="unicode-bidi:isolate">' + x + '</span></span>'
+
+EXTRA_QS = {
+    'dk-07': [
+        {'i': 900, 'a': 0,
+         'q': '<div class="ex-qt">You use it to call someone. It is a \u2026 <span dir="rtl">إيه اللي بتستخدمه عشان تكلم حد؟</span></div>',
+         'o': ['phone', 'mirror', 'keys']},
+    ],
+    'dk-12': [
+        {'i': 900, 'a': 0,
+         'q': '<div class="ex-qt">12 pm, in the middle of the day, is called \u2026 <span dir="rtl">١٢ الضهر في نص اليوم اسمه إيه؟</span></div>',
+         'o': ['noon', 'dusk', 'dawn']},
+        {'i': 901, 'a': 0,
+         'q': '<div class="ex-qt">It is dark and you are in bed. It is \u2026 <span dir="rtl">وقت الليل وإنت نايم، الوقت ده اسمه؟</span></div>',
+         'o': ['night', 'morning', 'afternoon']},
+    ],
+}
+
 def pic_frame(qtext):
     m = re.search(r'Picture\s*\d+\s*[:：]?\s*', qtext, re.I) or re.search(r'صورة\s*[٠-٩\d]+\s*[:：]?\s*', qtext)
     if not m: return ''
@@ -141,7 +161,11 @@ def candidates(lid, cards, dropped):
             if needs_subject(t):
                 if not subj:
                     dropped.append((lid, i, 'خيار جملة ناقصة بدون فاعل')); fixed = None; break
-                fixed.append('<span dir="ltr" style="unicode-bidi:isolate">' + subj + ' ' + txt(o) + '</span>')
+                stem_first = (txt(q).split() or [''])[0].strip('.,:;')
+                if stem_first.lower() == subj.lower():
+                    fixed.append(o)
+                else:
+                    fixed.append('<span dir="ltr" style="unicode-bidi:isolate">' + subj + ' ' + txt(o) + '</span>')
             else:
                 fixed.append(o)
         if fixed is None: continue
@@ -151,8 +175,28 @@ def candidates(lid, cards, dropped):
             dropped.append((lid, i, 'خيار مشطور بـ«/»')); continue
         if len(set(t.lower() for t in ts2)) < len(ts2):
             dropped.append((lid, i, 'خيارات مكررة بعد الإصلاح')); continue
+        # كارت «Example:» معاه opts/ans = سؤال حقيقي، بنشيل كلمة Example بس
         if re.match(r'^\s*(Example|مثال)\b', txt(q), re.I):
-            dropped.append((lid, i, 'مثال محلول مش سؤال')); continue
+            o_ok = isinstance(c.get('opts'), list) and len(c.get('opts')) >= 2
+            a_ok = isinstance(c.get('ans'), int) and 0 <= c['ans'] < len(c.get('opts') or [])
+            if not (o_ok and a_ok):
+                dropped.append((lid, i, 'مثال محلول مش سؤال')); continue
+            mEX = re.search(r'(<div[^>]*>)((?:\s*<[^>]+>\s*)*)\s*(?:Example|مثال)\s*[:：]?\s*', q)
+            if mEX and q.find('<div') == mEX.start():
+                q = q[:mEX.start()] + mEX.group(1) + mEX.group(2) + q[mEX.end():]
+            # «are / is» جوه نص السؤال → فراغ، لو الاتنين هما نفس الخيارات
+            plain = txt(q)
+            slashes = re.findall(r'([^\s/]+)\s*/\s*([^\s/]+)', plain)
+            if len(slashes) > 1:
+                dropped.append((lid, i, 'تمرين ترتيب كلمات')); continue
+            if len(slashes) == 1:
+                x, y = slashes[0]
+                optset = set(t.lower().strip('.,') for t in ts2)
+                if {x.lower().strip('.,'), y.lower().strip('.,')} <= optset:
+                    q = re.sub(re.escape(x) + r'\s*/\s*' + re.escape(y), '___', q, count=1)
+                    q = re.sub(re.escape(y) + r'\s*/\s*' + re.escape(x), '___', q, count=1)
+                else:
+                    dropped.append((lid, i, 'خيار مشطور في نص السؤال')); continue
         if ts2[a].lower() in txt(q).lower():
             cz = cloze(q, ts2[a])
             if cz:
@@ -163,6 +207,9 @@ def candidates(lid, cards, dropped):
         out.append({'l': lid, 'i': i, 'q': q, 'img': img, 'o': opts_final, 'a': a,
                     'x': ex[0] if isinstance(ex, list) and ex else None})
     NUMRE = re.compile(r'^(<div[^>]*>)((?:\s*<[^>]+>\s*)*)\s*(?:\d{1,2}\s*[).\-]\s*|[A-Za-z]\s*[).]\s*)')
+    for qq in EXTRA_QS.get(lid, []):
+        out.append({'l': lid, 'i': qq['i'], 'q': qq['q'], 'img': None,
+                    'o': [_oe(x) for x in qq['o']], 'a': qq['a'], 'x': None})
     _nf = 0
     NUMSEARCH = re.compile(r'(<div[^>]*>)((?:\s*<[^>]+>\s*)*)\s*(?:\d{1,2}\s*[).\-]\s*|[A-Za-z]\s*[).]\s*)')
     for q2 in out:
@@ -185,6 +232,10 @@ def candidates(lid, cards, dropped):
         have = set(txt(o).lower() for o in q2['o'])
         stem = txt(q2['q']).lower()
         keys = set(nkey(o) for o in q2['o'])
+        low0 = set(txt(o).lower().strip('.').strip() for o in q2['o'])
+        if low0 <= {'true', 'false', 'صح', 'غلط', 'yes', 'no', 'نعم', 'لا'}:
+            dropped.append((lid, q2['i'], 'سؤال صح/غلط بخيارين'))
+            continue
         cand = None
         low = set(o.lower().rstrip('.') for o in have)
         for gset in (['is', 'are', 'am', 'was', 'were'],
@@ -252,7 +303,10 @@ def selftest(papers, final):
             norm = [nkey(t) for t in ts]
             if len(set(norm)) < len(norm): errs.append('خيارين بنفس النص (بعد التطبيع)')
             if any(slash_option(t) for t in ts): errs.append('خيار مشطور بـ«/»')
-            if any(needs_subject(t) for t in ts): errs.append('خيار بفعل مساعد ناقص')
+            stem_t = txt(q['q'])
+            has_subj = bool(re.match(r"^(I|You|He|She|It|We|They|This|That|These|Those|There|[A-Z][\w'’-]+)\b", stem_t))
+            if any(needs_subject(t) for t in ts) and not has_subj:
+                errs.append('خيار بفعل مساعد ناقص')
             marked = [i == q['a'] for i in range(len(ts))]
             if sum(1 for m in marked if m) != 1: errs.append('أكثر من إجابة صح')
             if errs: bad += 1; rows.append((k, n, '؛ '.join(errs)))
