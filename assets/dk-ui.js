@@ -61,7 +61,7 @@
   }
 })();
 
-/* DK: the adab band sets its colour inline; force DK teal and keep it forced */
-(function(){function fix(){var lh=document.getElementById('lhead');if(!lh)return;var cur=getComputedStyle(lh).backgroundColor;if(cur==='rgb(15, 118, 110)')return;lh.style.setProperty('background','#0f766e','important');lh.style.setProperty('background-image','none','important');lh.style.setProperty('color','#fff','important');}
+/* DK: the adab band sets its colour inline; force DK blue and keep it forced */
+(function(){function fix(){var lh=document.getElementById('lhead');if(!lh)return;var cur=getComputedStyle(lh).backgroundColor;if(cur==='rgb(0, 136, 208)')return;lh.style.setProperty('background','#0088D0','important');lh.style.setProperty('background-image','none','important');lh.style.setProperty('color','#fff','important');}
 function go(){fix();var lh=document.getElementById('lhead');if(lh&&window.MutationObserver)new MutationObserver(fix).observe(lh,{attributes:true,attributeFilter:['style']});}
 if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);})();

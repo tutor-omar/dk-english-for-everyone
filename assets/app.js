@@ -67,7 +67,7 @@ function refreshHeader(){
     const lv=levelOf(s.xp||0); let st=document.getElementById('lvstrip');
     if(!st){ const h=document.querySelector('header.topbar'); if(h){ st=document.createElement('div'); st.id='lvstrip'; st.className='lvstrip'; h.appendChild(st); } }
     if(st){ const g=s.goal||200, dx=(s.daily&&s.daily.d===dayKey())?s.daily.xp:0, dp=Math.min(1,dx/g), C=2*Math.PI*11, bp=(document.querySelector('base')?'':(location.pathname.indexOf('/lessons/')>-1?'../':''))+'progress.html#badges', nb=Object.keys(s.badges||{}).length;
-      const ring='<svg class="ring" width="30" height="30" viewBox="0 0 28 28" role="img" aria-label="الهدف اليومي: '+Math.min(dx,g)+' من '+g+' نقطة"><circle cx="14" cy="14" r="11" fill="none" stroke="#e4e0f2" stroke-width="4"/><circle cx="14" cy="14" r="11" fill="none" stroke="'+(dp>=1?'#35a672':'#6a5ad6')+'" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+(C*dp).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 14 14)"/>'+(dp>=1?'<text x="14" y="18.5" text-anchor="middle" font-size="12" fill="#35a672" font-weight="900">✓</text>':'')+'</svg>';
+      const ring='<svg class="ring" width="30" height="30" viewBox="0 0 28 28" role="img" aria-label="الهدف اليومي: '+Math.min(dx,g)+' من '+g+' نقطة"><circle cx="14" cy="14" r="11" fill="none" stroke="#D6E6F2" stroke-width="4"/><circle cx="14" cy="14" r="11" fill="none" stroke="'+(dp>=1?'#009880':'#0088D0')+'" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+(C*dp).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 14 14)"/>'+(dp>=1?'<text x="14" y="18.5" text-anchor="middle" font-size="12" fill="#009880" font-weight="900">✓</text>':'')+'</svg>';
       st.innerHTML='<div class="wrap">'+ring+'<span class="lvn">مستوى '+lv.L+'</span><span class="lvbar" role="progressbar" aria-label="التقدم للمستوى التالي" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+lv.pct+'"><i style="width:'+lv.pct+'%"></i></span><span class="lvx">'+(s.xp||0)+' / '+lv.hi+'</span><a class="lvb" href="'+bp+'" aria-label="أوسمتي: '+nb+'">🏅 '+nb+'</a></div>'; } }
   flushToasts(); renderBadges(); a11y();
   document.querySelectorAll('[data-overall]').forEach(el=>{
@@ -117,7 +117,7 @@ function confetti(){
   const c = document.getElementById('confetti'); if(!c) return;
   const ctx = c.getContext('2d');
   c.width = innerWidth; c.height = innerHeight;
-  const colors = ['#35a672','#6a5ad6','#ffc800','#a98bf0','#e5595f'];
+  const colors = ['#009880','#0088D0','#ffc800','#40A8E0','#D9534F'];
   const parts = Array.from({length:140},()=>({
     x: innerWidth/2 + (Math.random()-.5)*260, y: innerHeight*0.35,
     vx:(Math.random()-.5)*12, vy:-Math.random()*11-4, g:.32,
@@ -175,7 +175,7 @@ function ready(f){if(document.readyState==='loading')document.addEventListener('
 ready(function(){pill();document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.btn,a.card,a.node,.node-label');if(t&&!t.closest('#player,#qz'))C.click()},true)});
 return C})();
 
-;(function(){try{var s=document.currentScript;if(!s)return;var b=s.src.replace(/app\.js.*$/,'');var l=document.createElement('link');l.rel='stylesheet';l.href=b+'search.css';document.head.appendChild(l);var j=document.createElement('script');j.src=b+'search.js';document.head.appendChild(j)}catch(e){}})();
+;/* search.css/search.js not shipped in this repo */
 
 /* per-lesson full MP3 is a static file linked under the PDF button (mp3-link) */
 
@@ -372,7 +372,7 @@ var b=document.createElement('button');b.id='zbtn';b.type='button';b.textContent
 b.setAttribute('style','white-space:nowrap;flex:none;cursor:pointer;font:inherit;font-weight:800;font-size:.9rem');
 var pn=document.createElement('div');pn.id='zpanel';pn.hidden=true;
 pn.setAttribute('style','flex:1 1 100%;order:9;display:none;gap:8px;align-items:center;justify-content:center;padding:8px 0;flex-wrap:wrap');
-function mk(t,f){var x=document.createElement('button');x.type='button';x.textContent=t;x.setAttribute('style','min-width:56px;padding:8px 14px;border-radius:12px;border:2px solid #e4e0f2;background:#fff;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer');x.addEventListener('click',function(){f();z=Math.round(Math.max(.8,Math.min(1.4,z))*100)/100;try{localStorage.setItem(K,String(z))}catch(e){/* storage blocked or full: keep going without saving */}ap();lb.textContent=Math.round(z*100)+'%'});return x}
+function mk(t,f){var x=document.createElement('button');x.type='button';x.textContent=t;x.setAttribute('style','min-width:56px;padding:8px 14px;border-radius:12px;border:2px solid #D6E6F2;background:#fff;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer');x.addEventListener('click',function(){f();z=Math.round(Math.max(.8,Math.min(1.4,z))*100)/100;try{localStorage.setItem(K,String(z))}catch(e){/* storage blocked or full: keep going without saving */}ap();lb.textContent=Math.round(z*100)+'%'});return x}
 var lb=document.createElement('span');lb.style.cssText='font-weight:800;min-width:48px;text-align:center';lb.textContent=Math.round(z*100)+'%';
 pn.appendChild(mk('A\u2212',function(){z-=.1}));pn.appendChild(lb);pn.appendChild(mk('A+',function(){z+=.1}));pn.appendChild(mk('\u21BA \u0627\u0644\u0623\u0635\u0644',function(){z=1}));
 b.addEventListener('click',function(){var o=pn.style.display==='none';pn.style.display=o?'flex':'none'});
@@ -1004,7 +1004,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
     var l = document.createElement('link');
     l.id = 'ui-v10-css';
     l.rel = 'stylesheet';
-    l.href = B + 'ui.css?v=24';
+    return; /* ui.css not shipped in this repo */
     document.head.appendChild(l);
   }
 
@@ -1144,7 +1144,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
       el.style.setProperty('background-image', 'none', 'important');
       if (white && r.height > 40 && r.width > 200) {
         el.style.setProperty('background-color', '#efeafc', 'important');
-        el.style.setProperty('color', '#44379c', 'important');
+        el.style.setProperty('color', '#0069A8', 'important');
         el.style.setProperty('box-shadow', 'none', 'important');
       } else {
         var c = firstColor(cs.backgroundImage);
@@ -1234,7 +1234,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
     var l = document.createElement('link');
     l.id = 'ui-v11-css';
     l.rel = 'stylesheet';
-    l.href = B + 'ui.css?v=24';
+    return; /* ui.css not shipped in this repo */
     document.head.appendChild(l);
   }
 
@@ -1266,7 +1266,7 @@ function band(){
       var t=Math.round(rows[0].getBoundingClientRect().top - hb) - 8;
       if(t>40) y=t;
     }
-    if(h.id==='lhead'&&/\/lessons\//.test(location.pathname)){ h.style.setProperty('background-image','none','important'); h.style.setProperty('background-color','#44379c','important'); h.style.setProperty('color','#fff','important'); return; }
+    if(h.id==='lhead'&&/\/lessons\//.test(location.pathname)){ h.style.setProperty('background-image','none','important'); h.style.setProperty('background-color','#0069A8','important'); h.style.setProperty('color','#fff','important'); return; }
     h.style.setProperty('--v11band', y+'px');
     /* the flattening passes wrote inline !important backgrounds; the band has
        to be written inline too or it can never win */
@@ -1407,7 +1407,7 @@ window.addEventListener('load',function(){ setTimeout(heal,1800); });
 })();
 
 ;(function(){ /* in-page confirm + toast (no browser dialogs) */
-var st=document.createElement('style'); st.textContent='.icf-ov{position:fixed;inset:0;background:rgba(30,25,70,.45);z-index:500;display:flex;align-items:flex-end;justify-content:center;padding:12px}.icf{background:#fff;border-radius:20px;padding:18px;width:100%;max-width:440px;box-shadow:0 10px 40px rgba(0,0,0,.25);text-align:center;font-weight:800;font-size:1.05rem;line-height:1.7;color:#2e2766}.icf-b{display:flex;gap:10px;margin-top:14px}.icf-b button{flex:1;min-height:48px;border:0;border-radius:14px;font:inherit;font-weight:800;cursor:pointer}.icf-y{background:#6a5ad6;color:#fff}.icf-n{background:#e4e0f2;color:#44379c}.itoast{position:fixed;left:12px;right:12px;bottom:16px;z-index:400;background:#2e2766;color:#fff;border-radius:14px;padding:12px 14px;text-align:center;font-weight:800}';
+var st=document.createElement('style'); st.textContent='.icf-ov{position:fixed;inset:0;background:rgba(0,105,168,.45);z-index:500;display:flex;align-items:flex-end;justify-content:center;padding:12px}.icf{background:#fff;border-radius:20px;padding:18px;width:100%;max-width:440px;box-shadow:0 10px 40px rgba(0,0,0,.25);text-align:center;font-weight:800;font-size:1.05rem;line-height:1.7;color:#2e2766}.icf-b{display:flex;gap:10px;margin-top:14px}.icf-b button{flex:1;min-height:48px;border:0;border-radius:14px;font:inherit;font-weight:800;cursor:pointer}.icf-y{background:#0088D0;color:#fff}.icf-n{background:#D6E6F2;color:#0069A8}.itoast{position:fixed;left:12px;right:12px;bottom:16px;z-index:400;background:#2e2766;color:#fff;border-radius:14px;padding:12px 14px;text-align:center;font-weight:800}';
 document.head.appendChild(st);
 window.inConfirm=function(msg,yes,no,cb){ var o=document.createElement('div'); o.className='icf-ov'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true');
  var b=document.createElement('div'); b.className='icf'; var p=document.createElement('div'); p.textContent=msg; var r=document.createElement('div'); r.className='icf-b';
