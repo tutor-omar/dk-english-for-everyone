@@ -192,3 +192,12 @@ html body #player .pl-top .pl-count{display:none!important}
 
 /* DK: the «عربي ⬇» jump button is an adab leftover; every unit looks the same without it */
 html body #player .pl-ar{display:none!important}
+
+/* bidi: let each mixed Arabic/English string pick its base direction from its first strong char */
+html body .pl-card .pl-sec-sub,
+html body .pl-card h2,
+html body .pl-card .pl-hintbody,
+html body .pl-card .bi-qa,
+html body .pl-card .pl-q,
+html body .pl-card .pl-text,
+html body .pl-card .pl-sec-kick{unicode-bidi:plaintext}
