@@ -10,8 +10,8 @@ import json, re, glob, sys
 
 AR = '٠١٢٣٤٥٦٧٨٩'
 PIC = {
-    'dk-08': {'tpl': 'assets/img/u8/p86%d.jpg', 'ask': 'صورة %s — اكتب الجمع (plural)'},
-    'dk-10': {'tpl': 'assets/img/u10/p1010%d.jpg', 'ask': 'صورة %s — إيه الجملتين اللي بيوصفوا الصورة؟'},
+    'dk-08': {'tpl': 'assets/img/u8/p86%d.jpg', 'ask': 'الصورة — اكتب الجمع (plural)'},
+    'dk-10': {'tpl': 'assets/img/u10/p1010%d.jpg', 'ask': 'الصورة — إيه الجملتين اللي بيوصفوا الصورة؟'},
 }
 
 
@@ -25,6 +25,30 @@ def pic_frame(qtext):
     if h and f[:h].strip() and f[:h].strip() == f[h:].strip():
         f = f[:h].strip()
     return f
+
+def iso_text(t):
+    import html as _h
+    out = []
+    for part in re.split(r"([A-Za-z0-9][A-Za-z0-9'\u2019.,?!:\-]*(?:\s+[A-Za-z0-9][A-Za-z0-9'\u2019.,?!:\-]*)*)", t):
+        if not part: continue
+        if re.match(r'^[A-Za-z0-9]', part):
+            out.append('<bdi dir="ltr">' + _h.escape(part) + '</bdi>')
+        else:
+            out.append(_h.escape(part))
+    return ''.join(out)
+
+def cloze(qhtml, answer):
+    plain = txt(qhtml)
+    ans = (answer or '').strip()
+    if not ans or len(ans.split()) > 4: return None
+    if re.search(r'_{2,}|\u2026|\.\.\.|\(_', plain): return None
+    pat = r'(?<![A-Za-z])' + re.escape(ans) + r'(?![A-Za-z])'
+    hits = re.findall(pat, plain, flags=re.I)
+    if len(hits) != 1: return None
+    new = re.sub(pat, '___', plain, flags=re.I)
+    if len(new.replace('___', ' ').split()) < 3: return None
+    if new.count('___') != 1: return None
+    return '<div class="ex-qt">' + iso_text(new) + '</div>'
 
 def subject_before_blank(qtext):
     parts = re.split(r'_{2,}|…|\.\.\.', qtext, maxsplit=1)
@@ -45,6 +69,13 @@ def needs_subject(opt_text):
 
 def slash_option(opt_text):
     return ' / ' in opt_text
+
+def nkey(v):
+    """مفتاح مقارنة: حروف صغيرة، من غير مسافات ولا نقط ولا رموز."""
+    t = txt(v).lower()
+    t = t.replace('\u2019', "'").replace('\u2018', "'")
+    return re.sub(r"[^\w']", '', t)
+
 
 def ar(n): return ''.join(AR[int(c)] if c.isdigit() else c for c in str(n))
 def txt(v): return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', v or '')).strip()
@@ -98,10 +129,13 @@ def candidates(lid, cards, dropped):
             img = p['tpl'] % n
             frame = pic_frame(txt(q))
             keep = frame and ts[a].lower() not in frame.lower() and len(frame.split()) <= 8
-            body = ('صورة %s — <span dir="ltr" style="unicode-bidi:isolate">%s</span>' % (ar(n), frame)) if keep else (p['ask'] % ar(n))
+            body = ('صورة — <span dir="ltr" style="unicode-bidi:isolate">%s</span>' % frame) if keep else p['ask']
             q = '<div class="ex-qt">' + body + '</div>'
         # الخيارات اللي بتبدأ بفعل مساعد ناقص: نكمّل الفاعل من نص السؤال
         subj = subject_before_blank(txt(q))
+        if not subj and any(needs_subject(t) for t in ts):
+            m2 = re.match(r"^([A-Z][\w'’-]*(?:\s+[A-Z][\w'’-]*)?)\s+(?:is|are|was|were|am|has|have|had|do|does|did|can|will|would)\b", ts[a])
+            if m2: subj = m2.group(1)
         fixed = []
         for o, t in zip(opts_final, ts):
             if needs_subject(t):
@@ -120,11 +154,72 @@ def candidates(lid, cards, dropped):
         if re.match(r'^\s*(Example|مثال)\b', txt(q), re.I):
             dropped.append((lid, i, 'مثال محلول مش سؤال')); continue
         if ts2[a].lower() in txt(q).lower():
-            dropped.append((lid, i, 'الإجابة مكتوبة في نص السؤال')); continue
+            cz = cloze(q, ts2[a])
+            if cz:
+                q = cz
+            else:
+                dropped.append((lid, i, 'الإجابة مكتوبة في نص السؤال')); continue
         ex = c.get('ex')
         out.append({'l': lid, 'i': i, 'q': q, 'img': img, 'o': opts_final, 'a': a,
                     'x': ex[0] if isinstance(ex, list) and ex else None})
-    return out
+    NUMRE = re.compile(r'^(<div[^>]*>)((?:\s*<[^>]+>\s*)*)\s*(?:\d{1,2}\s*[).\-]\s*|[A-Za-z]\s*[).]\s*)')
+    _nf = 0
+    NUMSEARCH = re.compile(r'(<div[^>]*>)((?:\s*<[^>]+>\s*)*)\s*(?:\d{1,2}\s*[).\-]\s*|[A-Za-z]\s*[).]\s*)')
+    for q2 in out:
+        m3 = NUMSEARCH.search(q2['q'])
+        if m3 and q2['q'].count('<div') and q2['q'].find('<div') == m3.start():
+            q2['q'] = q2['q'][:m3.start()] + m3.group(1) + m3.group(2) + q2['q'][m3.end():]
+            q2['numfix'] = True; _nf += 1
+    pool = []
+    for q2 in out:
+        for o in q2['o']:
+            t = txt(o)
+            if 0 < len(t.split()) <= 4: pool.append(t)
+    def wordish(t): return len(t.split()) == 1
+    kept = []
+    if _nf: print('أرقام تمرين اتشالت:', _nf)
+    for q2 in out:
+        if len(q2['o']) >= 3:
+            kept.append(q2); continue
+        ans = txt(q2['o'][q2['a']])
+        have = set(txt(o).lower() for o in q2['o'])
+        stem = txt(q2['q']).lower()
+        keys = set(nkey(o) for o in q2['o'])
+        cand = None
+        low = set(o.lower().rstrip('.') for o in have)
+        for gset in (['is', 'are', 'am', 'was', 'were'],
+                     ['a', 'an', 'some', 'any', 'the'],
+                     ['There is', 'There are', "There isn't", "There aren't"]):
+            gs = set(x.lower() for x in gset)
+            if low <= gs:
+                for x in gset:
+                    if nkey(x) not in keys:
+                        cand = x
+                        break
+                break
+        if not cand:
+            for t in pool:
+                tl = t.lower()
+                if nkey(t) in keys or tl == ans.lower() or tl in stem: continue
+                if wordish(ans) != wordish(t): continue
+                if re.search(r'[\u0600-\u06FF]', t): continue
+                cand = t; break
+        if cand:
+            q2['o'] = list(q2['o']) + ['<span class="bi-oe" dir="ltr"><span dir="ltr" style="unicode-bidi:isolate">' + cand + '</span></span>']
+            q2['syn'] = True
+        plain_stem = re.sub(r'[\u2192\u2190_\s\W]+', ' ', txt(q2['q'])).strip()
+        if len(plain_stem.split()) < 2:
+            dropped.append((lid, q2['i'], 'نص السؤال فاضي بعد التنضيف'))
+            continue
+        ks = [nkey(o) for o in q2['o']]
+        if len(set(ks)) < len(ks):
+            dropped.append((lid, q2['i'], 'خيارين بنفس النص'))
+            continue
+        if len(q2['o']) < 3:
+            dropped.append((lid, q2['i'], 'خيارات أقل من ٣'))
+            continue
+        kept.append(q2)
+    return kept
 
 def paper(pool, n, seed):
     r = mulberry32(seed)
@@ -154,8 +249,8 @@ def selftest(papers, final):
             if not (0 <= q['a'] < len(ts)): errs.append('مفتاح برّه المدى')
             if ts[q['a']] and ts[q['a']].lower() in txt(q['q']).lower():
                 errs.append('الإجابة ظاهرة في نص السؤال')
-            norm = [t.lower().strip() for t in ts]
-            if len(set(norm)) < len(norm): errs.append('خيارات مكررة (بعد التطبيع)')
+            norm = [nkey(t) for t in ts]
+            if len(set(norm)) < len(norm): errs.append('خيارين بنفس النص (بعد التطبيع)')
             if any(slash_option(t) for t in ts): errs.append('خيار مشطور بـ«/»')
             if any(needs_subject(t) for t in ts): errs.append('خيار بفعل مساعد ناقص')
             marked = [i == q['a'] for i in range(len(ts))]

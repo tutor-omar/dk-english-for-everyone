@@ -538,7 +538,7 @@ function dkStopAudio(){ try{ if(window.__dkStopAudio) window.__dkStopAudio(); }c
   function soonChips(){
     document.querySelectorAll('.dk-nav a').forEach(function(a){
       var h=a.getAttribute('href')||'';
-      if((h==='exams.html'||h==='appendix.html')&&!a.querySelector('.soon')){
+      if(h==='appendix.html'&&!a.querySelector('.soon')){
         var s=document.createElement('span'); s.className='soon'; s.textContent='\u0642\u0631\u064a\u0628'; a.appendChild(s);
       }
     });
