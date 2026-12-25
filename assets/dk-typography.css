@@ -1,0 +1,41 @@
+/* ============================================================
+   DK English for Everyone — typography unification v1
+   2026-12-25 · scope: the lesson player only (.pl-card)
+   Load AFTER dk-theme.css and player.css.
+   ============================================================ */
+
+/* 1) English fragments inside the Arabic explanation take the English font.
+      In the content they carry no class, only dir="ltr", so today they
+      inherit --font (Thmanyah Sans) instead of --font-en (Nunito). */
+.pl-card span[dir="ltr"]:not(.bi-oe):not(.bi-qe):not(.en):not(.pl-en){
+  font-family: var(--font-en) !important;
+  unicode-bidi: isolate !important;
+  line-height: 1.55 !important;      /* stops the atomic boxes inflating the leading */
+  padding: 0 1px;
+}
+
+/* quieter weight for the inline English, but a <b> the author wrote on
+   purpose (a teaching phrase like "Hello! I am") stays bold */
+.pl-card :not(b):not(strong) > span[dir="ltr"]:not(.bi-oe):not(.bi-qe):not(.en):not(.pl-en){
+  font-weight: 600 !important;
+}
+
+/* standalone English blocks keep their own weight: word headwords,
+   reading passages */
+.pl-card div[dir="ltr"]:not(.en){
+  font-family: var(--font-en) !important;
+  unicode-bidi: isolate !important;
+}
+
+/* 2) Real bidi isolation for the English hook classes (embed is not isolation). */
+.en, span.en, .bi-oe, .bi-qe{ unicode-bidi: isolate; }
+
+/* 3) Quiz options keep the two-edge bilingual layout; a hairline separates the
+      two languages so the pair reads as one block. */
+.pl-opt .bi-oe{ text-align: left; }
+.pl-opt .bi-oa{
+  text-align: right;
+  border-top: 1px dashed rgba(16,32,46,.14);
+  margin-top: 6px;
+  padding-top: 6px;
+}
