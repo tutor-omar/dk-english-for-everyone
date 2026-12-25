@@ -95,6 +95,20 @@ let unlocked=false, speed=1;
 let listen=false, listenI=-1; // listen mode: learn cards play one after another, no questions
 
 /* الشرح: إنجليزي وتحته ترجمة عربي (باتشات وكيل المحتوى)، وتفاصيل القاعدة من الكتاب تتحت في «تفاصيل» */
+
+/* التغذية الراجعة: ما ينفعش نص «إجابتك مش صح» يقول الإجابة الصح — ده بيكرّر اللي تحت ويكون متناقض */
+function cleanWrong(txt,correct){
+  try{
+    let t=String(txt||'').trim();
+    const c=String(correct||'').replace(/<[^>]*>/g,'').replace(/^\s*(صح|✅)[:：]?\s*/,'').trim();
+    if(!t) return '';
+    if(c && t.indexOf(c)>=0) return 'مش ده.';
+    if(/(^|[^\p{L}])(الصح|الإجابة الصح|correct answer)/u.test(t)) return 'مش ده — الإجابة الصح تحت.';
+    return t;
+  }catch(e){ return String(txt||''); }
+}
+window.__cleanWrong=cleanWrong;
+
 function explainHTML(ex,orig){
   if(!ex) return null;
   const en=(ex.en||'').trim(), ar=(ex.ar||'').trim();
@@ -423,8 +437,10 @@ function render0(){
     h+='<div class="big">'+(((document.querySelector('.lesson-head .emoji .em')||{}).textContent||'').trim()||IC.doc)+'</div><div class="pl-sec-kick">'+(_r?'تمرين قصير':(_q?'اختبار سريع':'بداية جزء جديد'))+'</div><h2>'+_t+'</h2>'+((function(){const _ri=(window.STEPS?window.STEPS.indexOf(s):-1)+1;const _x=(window.DK_EXPLAIN||{})[LID+'|'+_ri];return _x?explainHTML(_x,null):'';})())+'<p class="pl-sec-sub">'+(s.sub?s.sub:(_r?'اقفل الصفحة وفكّر: إيه أهم فكرة في الجزء اللي فات؟ اكتبها في دماغك في سطر واحد، وبعدها شوف الإجابة.':(_q?'كام سؤال سريع يتأكدوا إنك فهمت. خد وقتك.':'الجزء ده بيشرح «'+_p+'» على كروت قصيرة. امشي كارت كارت، وفي الآخر سؤال بيتأكد إنك فهمت.')))+'</p>'+cropHTML(s)+nxt.replace('>التالي<','>'+(_r?'شوف الإجابة':(_q?'يلا نختبر':'يلا نبدأ'))+'<'); }
   else if(s.t==='checkpoint'){ const doneN=S.slice(0,idx).filter(x=>x.t==='learn').length;
     h+='<div class="big">☕</div><h2>محطة استراحة</h2><div class="pl-sec-sub">خلّصت '+doneN+' كارت شرح. خد نفس، لو حابب وقفة دقيقة وقف، وبعدين كمّل.</div>'+nxt.replace('>التالي<','>كمّل<'); }
-  else if(s.t==='rule'){ const _ri=(window.STEPS?window.STEPS.indexOf(s):-1)+1; const _x=(window.DK_EXPLAIN||{})[LID+'|'+_ri]; const _exh=_x?explainHTML(_x,null):'';
-    h+=_exh+'<div class="pl-rule"><div class="pl-rule-h">'+IC.pin+' القاعدة بالعامية</div><div class="pl-rule-b">'+s.h+'</div></div>'+nxt; }
+  else if(s.t==='rule'){ const _ri=(window.STEPS?window.STEPS.indexOf(s):-1)+1; const _x=(window.DK_EXPLAIN||{})[LID+'|'+_ri];
+    const _box='<div class="pl-rule"><div class="pl-rule-h">'+IC.pin+' القاعدة بالعامية</div><div class="pl-rule-b">'+s.h+'</div></div>';
+    if(_x){ h+=explainHTML(_x,null)+'<details class="pl-ex-more"><summary>تفاصيل القاعدة من الكتاب</summary>'+_box+'</details>'+nxt; }
+    else { h+=_box+nxt; } }
   else if(s.t==='mc'||s.t==='tf'){
     h+='<div class="pl-q">'+s.q+'</div>';
     if(s.hint) h+='<div class="pl-hintbox"><button type="button" class="pl-hintbtn" id="plhint">'+IC.hint+' إزاي أحل السؤال؟</button><div class="pl-hintbody" id="plhintbody" hidden>'+s.hint+'</div></div>';
@@ -475,7 +491,7 @@ if(s.t==='write'&&s.a){ const nv0=document.getElementById('plnavw'); if(nv0) nv0
         document.getElementById('plgo').onclick=()=>{ sfx('jump'); go(1); };
       } else { sfx('wrong'); tries++; if(missed.indexOf(s)<0){ missed.push(s); try{ const _q=st(); _q.sr=_q.sr||{}; const _id=LID+':'+S.indexOf(s); if(!_q.sr[_id]){ _q.sr[_id]={st:0,due:Date.now()}; save(_q); } }catch(e){} } b.classList.add('wrong'); const q=st(); q.combo=0; save(q);
         if(s.ex){ done=true; card.querySelectorAll('.pl-opt').forEach(o=>{ o.disabled=true; if(+o.dataset.k===(s.t==='tf'?(s.ans?0:1):dA)) o.classList.add('right'); });
-          const ra=(s.t==='tf'?(s.ans?0:1):s.ans); fb.innerHTML='<div class="pl-fb no"><div style="font-weight:800">'+IC.cross+' إجابتك مش صح</div><div style="font-size:17px;margin:6px 0">'+(s.ex[oi(k)]||'')+'</div></div><div class="pl-fb ok"><div style="font-weight:800">✅ الإجابة الصح</div><div style="font-size:17px;margin:6px 0">'+(s.why||s.ex[ra]||'')+'</div><div style="font-size:13px;color:#666">📘 الشرح من إعداد الموقع</div><button class="pl-next" id="plgo">فهمت، كمّل</button></div>';
+          const ra=(s.t==='tf'?(s.ans?0:1):s.ans); fb.innerHTML='<div class="pl-fb no"><div style="font-weight:800">'+IC.cross+' إجابتك مش صح</div><div style="font-size:17px;margin:6px 0">'+((window.__cleanWrong?window.__cleanWrong(s.ex[oi(k)]||'', s.ex[(s.t==='tf'?(s.ans?0:1):s.ans)]||''):(s.ex[oi(k)]||'')))+'</div></div><div class="pl-fb ok"><div style="font-weight:800">✅ الإجابة الصح</div><div style="font-size:17px;margin:6px 0">'+(s.why||s.ex[ra]||'')+'</div><div style="font-size:13px;color:#666">📘 الشرح من إعداد الموقع</div><button class="pl-next" id="plgo">فهمت، كمّل</button></div>';
           document.getElementById('plgo').onclick=()=>{ sfx('jump'); go(1); };
         } else { fb.innerHTML='<div class="pl-fb no">❌ لأ، جرّب تاني</div>'; setTimeout(()=>{b.classList.remove('wrong');b.style.opacity=.45;b.disabled=true;},420); } }
     });

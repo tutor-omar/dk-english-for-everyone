@@ -124,3 +124,5 @@ html[data-skin="night"] #zskin button{background:var(--dk-card);color:var(--dk-i
 .pl-ex-more .pl-text{margin-top:6px;border-top:1px dashed var(--dk-line,#D6E2EC);padding-top:10px}
 html[data-skin="night"] .pl-ex-en{background:var(--dk-blue-l,#1B3040);color:var(--dk-ink,#E8F1F8)}
 html[data-skin="comic"] .pl-ex-en{border:3px solid #141414}
+.pl-ex-ar bdi{font-family:var(--font-en,'Nunito',sans-serif);unicode-bidi:isolate;font-weight:700}
+.pl-ex-ar{white-space:pre-line}
