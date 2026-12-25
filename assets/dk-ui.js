@@ -166,6 +166,49 @@ function fix(){ var lh=document.getElementById('lhead'); if(!lh||busy) return;
 function go(){fix();var lh=document.getElementById('lhead');if(lh&&window.MutationObserver)new MutationObserver(fix).observe(lh,{attributes:true,attributeFilter:['style']});}
 if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);})();
 
+/* DK: tap any exercise image -> full-screen viewer with pinch-zoom, drag and a close button */
+(function(){
+  function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.pl-cropbtn'):null;
+    if(!b) return;
+    var im=b.querySelector('img'); if(!im) return;
+    e.preventDefault(); window.dkZoomImg(im.getAttribute('src'), im.alt);
+  });
+  window.dkZoomImg=function(src,alt){
+    var old=document.getElementById('dkzfs'); if(old) old.remove();
+    var o=document.createElement('div'); o.id='dkzfs'; o.className='dkzfs';
+    o.innerHTML='<div class="dkzfs-bar"><button type="button" class="dkzfs-x" aria-label="قفل الصورة" title="قفل">✕</button></div>'+
+      '<div class="dkzfs-stage"><img alt=""></div>';
+    var im=o.querySelector('img'); im.src=src; im.alt=alt||'';
+    document.body.appendChild(o);
+    var prevOverflow=document.body.style.overflow; document.body.style.overflow='hidden';
+    document.body.classList.add('dkz-on');
+    var z=1, tx=0, ty=0;
+    function paint(){ im.style.transform='translate('+tx+'px,'+ty+'px) scale('+z+')'; }
+    function shut(){ o.remove(); document.body.style.overflow=prevOverflow; document.body.classList.remove('dkz-on'); document.removeEventListener('keydown',key); }
+    function key(e){ if(e.key==='Escape') shut(); }
+    o.querySelector('.dkzfs-x').onclick=shut;
+    o.addEventListener('click',function(e){ if(e.target===o||e.target.classList.contains('dkzfs-stage')) shut(); });
+    document.addEventListener('keydown',key);
+    var d0=0,z0=1,px=0,py=0,panning=false;
+    function dist(t){ var dx=t[0].clientX-t[1].clientX, dy=t[0].clientY-t[1].clientY; return Math.sqrt(dx*dx+dy*dy); }
+    o.addEventListener('touchstart',function(e){
+      if(e.touches.length===2){ d0=dist(e.touches); z0=z; panning=false; }
+      else if(e.touches.length===1){ panning=true; px=e.touches[0].clientX; py=e.touches[0].clientY; }
+    },{passive:true});
+    o.addEventListener('touchmove',function(e){
+      if(e.touches.length===2&&d0){ e.preventDefault(); z=clamp(z0*dist(e.touches)/d0,1,6); paint(); }
+      else if(panning&&e.touches.length===1&&z>1){ e.preventDefault();
+        tx+=e.touches[0].clientX-px; ty+=e.touches[0].clientY-py;
+        px=e.touches[0].clientX; py=e.touches[0].clientY; paint(); }
+    },{passive:false});
+    o.addEventListener('touchend',function(e){ if(!e.touches.length){ d0=0; panning=false; if(z<=1.02){ z=1; tx=0; ty=0; paint(); } } });
+    o.addEventListener('wheel',function(e){ e.preventDefault(); z=clamp(z*(e.deltaY<0?1.12:0.89),1,6); if(z<=1.02){z=1;tx=0;ty=0;} paint(); },{passive:false});
+    o.addEventListener('dblclick',function(e){ e.preventDefault(); z=z>1.02?1:2.4; tx=0; ty=0; paint(); });
+  };
+})();
+
 /* DK: «صفحة الكتاب» — book page in a LEFT PANEL (was a tab) + full-screen reader */
 (function(){
   function pagesFor(id){ var out=null; ((window.DK||{}).units||[]).forEach(function(u){(u.lessons||[]).forEach(function(l){ if(l.id===id&&l.pages&&l.pages.length) out=l.pages; });}); return out; }

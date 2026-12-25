@@ -416,7 +416,7 @@ function cropHTML(s){
   const c=cropFor(mm[1]); if(!c) return '';
   const imgs=c.imgs||[c.img], ws=c.w||[0];
   let im='';
-  for(let i=0;i<imgs.length;i++){ im+='<img class="pl-crop" src="'+imgs[i]+'" alt="صفحة الكتاب — القسم '+mm[1]+'"'+(ws[i]?(' width="'+ws[i]+'" height="'+c.h+'"'):'')+' loading="lazy">'; }
+  for(let i=0;i<imgs.length;i++){ im+='<button type="button" class="pl-cropbtn" aria-label="افتح الصورة بالحجم الكامل"><img class="pl-crop" src="'+imgs[i]+'" alt="صفحة الكتاب — القسم '+mm[1]+'"'+(ws[i]?(' width="'+ws[i]+'" height="'+c.h+'"'):'')+' loading="lazy"></button>'; }
   return '<figure class="pl-cropfig">'+im+
     '<figcaption><a href="#" class="pl-croplink" data-page="'+c.page+'">الصفحة كاملة</a></figcaption></figure>';
 }
@@ -436,7 +436,7 @@ function render0(){
   if(s.t==='learn'){ const _ri=(window.STEPS?window.STEPS.indexOf(s):-1)+1; const _ex=(window.DK_EXPLAIN||{})[LID+'|'+_ri]; const _body=explainHTML(_ex,s.h)||('<div class="pl-text">'+s.h+'</div>');
     h+=audioBox(s.a)+_body+((LID==='dk-04'&&s.a)?speakBox(s.a):'')+nxt; }
   else if(s.t==='section'){ const _t=s.h.replace(/^(<span class="em">.*?<\/span>\s*)+/,''), _r=/تذكّر واكتب/.test(s.h), _p=_t.replace(/<[^>]+>/g,'').trim(), _q=/^(الكويز|اختبر نفسك|Quiz)/i.test(_p);
-    h+='<div class="big">'+(((document.querySelector('.lesson-head .emoji .em')||{}).textContent||'').trim()||IC.doc)+'</div><div class="pl-sec-kick">'+(_r?'تمرين قصير':(_q?'اختبار سريع':'بداية جزء جديد'))+'</div><h2>'+_t+'</h2>'+((function(){const _ri=(window.STEPS?window.STEPS.indexOf(s):-1)+1;const _x=(window.DK_EXPLAIN||{})[LID+'|'+_ri];return _x?explainHTML(_x,null):'';})())+'<p class="pl-sec-sub">'+(s.sub?s.sub:(_r?'اقفل الصفحة وفكّر: إيه أهم فكرة في الجزء اللي فات؟ اكتبها في دماغك في سطر واحد، وبعدها شوف الإجابة.':(_q?'كام سؤال سريع يتأكدوا إنك فهمت. خد وقتك.':'الجزء ده بيشرح «'+_p+'» على كروت قصيرة. امشي كارت كارت، وفي الآخر سؤال بيتأكد إنك فهمت.')))+'</p>'+cropHTML(s)+nxt.replace('>التالي<','>'+(_r?'شوف الإجابة':(_q?'يلا نختبر':'يلا نبدأ'))+'<'); }
+    h+='<div class="big">'+(((document.querySelector('.lesson-head .emoji .em')||{}).textContent||'').trim()||IC.doc)+'</div><div class="pl-sec-kick">'+(_r?'تمرين قصير':(_q?'اختبار سريع':'بداية جزء جديد'))+'</div><h2>'+_t+'</h2>'+cropHTML(s)+((function(){const _ri=(window.STEPS?window.STEPS.indexOf(s):-1)+1;const _x=(window.DK_EXPLAIN||{})[LID+'|'+_ri];return _x?explainHTML(_x,null):'';})())+'<p class="pl-sec-sub">'+(s.sub?s.sub:(_r?'اقفل الصفحة وفكّر: إيه أهم فكرة في الجزء اللي فات؟ اكتبها في دماغك في سطر واحد، وبعدها شوف الإجابة.':(_q?'كام سؤال سريع يتأكدوا إنك فهمت. خد وقتك.':'الجزء ده بيشرح «'+_p+'» على كروت قصيرة. امشي كارت كارت، وفي الآخر سؤال بيتأكد إنك فهمت.')))+'</p>'+nxt.replace('>التالي<','>'+(_r?'شوف الإجابة':(_q?'يلا نختبر':'يلا نبدأ'))+'<'); }
   else if(s.t==='checkpoint'){ const doneN=S.slice(0,idx).filter(x=>x.t==='learn').length;
     h+='<div class="big">☕</div><h2>محطة استراحة</h2><div class="pl-sec-sub">خلّصت '+doneN+' كارت شرح. خد نفس، لو حابب وقفة دقيقة وقف، وبعدين كمّل.</div>'+nxt.replace('>التالي<','>كمّل<'); }
   else if(s.t==='rule'){ const _ri=(window.STEPS?window.STEPS.indexOf(s):-1)+1; const _x=(window.DK_EXPLAIN||{})[LID+'|'+_ri];
