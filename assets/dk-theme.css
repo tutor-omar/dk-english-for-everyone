@@ -201,3 +201,6 @@ html body .pl-card .bi-qa,
 html body .pl-card .pl-q,
 html body .pl-card .pl-text,
 html body .pl-card .pl-sec-kick{unicode-bidi:plaintext}
+
+/* DK: no floating percent ring in the lesson band — only «كارت N من M» */
+html body .lh-ring{display:none!important}

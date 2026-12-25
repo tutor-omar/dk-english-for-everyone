@@ -25,7 +25,8 @@ window.DK = {
     { n: 15, title: "Negatives with to be", lessons: [ { id: "dk-15", title: "Negatives with to be", pages: [54,55,56,57] } ] },
     { n: 16, title: "More negatives", lessons: [ { id: "dk-16", title: "More negatives", pages: [58,59,60,61] } ] },
     { n: 17, title: "Simple questions", lessons: [ { id: "dk-17", title: "Simple questions", pages: [62,63,64,65] } ] },
-    { n: 18, soon: true, title: "باقي الوحدات (١٨–٤٨)" }
+    { n: 18, title: "Answering questions", lessons: [ { id: "dk-18", title: "Answering questions", pages: [66,67] } ] },
+    { n: 19, soon: true, title: "باقي الوحدات (١٩–٤٨)" }
   ],
   papers: []
 };
