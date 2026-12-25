@@ -417,6 +417,7 @@ function cropHTML(s){
   const imgs=c.imgs||[c.img], ws=c.w||[0], hs=c.hs||[];
   let im='';
   for(let i=0;i<imgs.length;i++){ im+='<button type="button" class="pl-cropbtn" aria-label="افتح الصورة بالحجم الكامل"><img class="pl-crop" src="'+imgs[i]+'" alt="صفحة الكتاب — القسم '+mm[1]+'"'+(ws[i]?(' width="'+ws[i]+'" height="'+(hs[i]||c.h)+'"'):'')+' loading="lazy"></button>'; }
+  if(c.cols) im='<div class="pl-cropgrid" style="--n:'+c.cols+'">'+im+'</div>';
   return '<figure class="pl-cropfig">'+im+
     '<figcaption><a href="#" class="pl-croplink" data-page="'+c.page+'">الصفحة كاملة</a></figcaption></figure>';
 }

@@ -500,6 +500,8 @@ html body .pl-cropfig .pl-crop{display:block;width:100%;height:auto;border-radiu
 html body .pl-cropfig figcaption{text-align:start;margin:6px 2px 0}
 html body .pl-cropfig .pl-croplink{font-size:13px;font-weight:800;color:var(--dk-blue-d,#0069A8);text-decoration:none;border-bottom:1px dashed #9cc6e4;padding-bottom:1px}
 html body .pl-cropfig .pl-crop + .pl-crop{margin-top:6px}
+html body .pl-cropgrid{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:8px;align-items:center}
+html body .pl-cropgrid .pl-crop{margin-top:0!important;object-fit:contain}
 
 /* شريط تقدم التمرين (لكل قسم) */
 html body .pl-exbar{position:relative;display:flex;align-items:center;gap:8px;margin:-6px 0 12px;padding:0 2px 8px;
