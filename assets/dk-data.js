@@ -35,7 +35,8 @@ window.DK = {
     { n: 25, title: "Describing places", lessons: [ { id: "dk-25", title: "Describing places", pages: [92,93,94,95,96,97] } ] },
     { n: 26, title: "Giving reasons", lessons: [ { id: "dk-26", title: "Giving reasons", pages: [98,99] } ] },
     { n: 27, title: "Around the house", lessons: [ { id: "dk-27", title: "Around the house", pages: [100,101] } ] },
-    { n: 28, soon: true, title: "باقي الوحدات (٢٨–٤٨)" }
+    { n: 28, title: "The things I have", lessons: [ { id: "dk-28", title: "The things I have", pages: [102,103,104,105] } ] },
+    { n: 29, soon: true, title: "باقي الوحدات (٢٩–٤٨)" }
   ],
   papers: []
 };
