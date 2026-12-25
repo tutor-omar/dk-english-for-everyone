@@ -178,3 +178,14 @@ html body #player .pl-count{background:#EBF0F4!important;text-decoration:none!im
 .dk-book-lbl{font-weight:800;color:#44586B;font-size:15px;margin-inline-end:auto}
 .dk-book-stage{overflow:auto;max-height:78vh;background:#EBF0F4;border:1px solid var(--dk-line);border-radius:16px;padding:8px;-webkit-overflow-scrolling:touch}
 .dk-book-stage img{display:block;margin:0 auto;width:100%;max-width:none;border-radius:10px}
+
+/* parts strip + preview counter: not used in DK (one lesson = one flow) */
+html body #plparts{display:none!important}
+html body.dk-preview .pl-count{display:none!important}
+/* learn cards: label on its own line, the English word/phrase stays in one piece */
+html body #player .pl-text .pl-en{font-family:var(--font-en);direction:ltr;unicode-bidi:isolate;text-align:center;font-size:17px;line-height:1.7;margin:6px 0 0}
+html body #player .pl-text .pl-en b{white-space:nowrap}
+html body #player .pl-text>div:first-child{font-weight:800;color:#44586B}
+
+/* one counter only: the «كارت ١ من ٤٩» chip above the card */
+html body #player .pl-top .pl-count{display:none!important}
