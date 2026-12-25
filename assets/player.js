@@ -93,6 +93,20 @@ load:'<svg viewBox="0 0 24 24" aria-hidden="true" style="'+w+'"><circle cx="12" 
 const A=new Audio(); A.preload='none'; window.__plAudio=()=>A; const PRE={};
 let unlocked=false, speed=1;
 let listen=false, listenI=-1; // listen mode: learn cards play one after another, no questions
+
+/* الشرح: إنجليزي وتحته ترجمة عربي (باتشات وكيل المحتوى)، وتفاصيل القاعدة من الكتاب تتحت في «تفاصيل» */
+function explainHTML(ex,orig){
+  if(!ex) return null;
+  const en=(ex.en||'').trim(), ar=(ex.ar||'').trim();
+  if(!en&&!ar) return null;
+  let h='<div class="pl-ex">';
+  if(en) h+='<div class="pl-ex-en" dir="ltr" style="unicode-bidi:isolate">'+en+'</div>';
+  if(ar) h+='<div class="pl-ex-ar">'+ar+'</div>';
+  h+='</div>';
+  if(orig) h+='<details class="pl-ex-more"><summary>تفاصيل القاعدة من الكتاب</summary><div class="pl-text">'+orig+'</div></details>';
+  return h;
+}
+
 function listenFind(from){ for(let j=from;j<S.length;j++){ if(S[j].t==='learn') return j; } return -1; }
 function listenAdv(){ if(!listen||idx!==listenI) return; const i=listenI; setTimeout(()=>{ if(listen&&idx===i) listenNext(); },500); }
 function listenNext(){ const j=listenFind(idx+1); if(j<0){ listen=false; idx=S.length-1; } else idx=j; render(); const sc=()=>{ try{ const t=document.getElementById('plc'); if(t) window.scrollTo({top:Math.max(0,t.getBoundingClientRect().top+scrollY-90)}); }catch(e){} }; sc(); requestAnimationFrame(sc); setTimeout(sc,150); }
@@ -403,12 +417,14 @@ function render0(){
   if(s.t==='mc'||s.t==='tf') h+=exBar();
 
   { const _au=(s.t==='learn')?null:(s.au||null); if(_au) h+=audioBox(_au); }  const nxt='<div class="pl-nav">'+(idx>0&&s.t!=='end'?'<button class="pl-back" aria-label="رجوع">→</button>':'')+'<button class="pl-next" id="plnext">التالي</button></div>';
-  if(s.t==='learn'){ h+=audioBox(s.a)+'<div class="pl-text">'+s.h+'</div>'+((LID==='dk-04'&&s.a)?speakBox(s.a):'')+nxt; }
+  if(s.t==='learn'){ const _ri=(window.STEPS?window.STEPS.indexOf(s):-1)+1; const _ex=(window.DK_EXPLAIN||{})[LID+'|'+_ri]; const _body=explainHTML(_ex,s.h)||('<div class="pl-text">'+s.h+'</div>');
+    h+=audioBox(s.a)+_body+((LID==='dk-04'&&s.a)?speakBox(s.a):'')+nxt; }
   else if(s.t==='section'){ const _t=s.h.replace(/^(<span class="em">.*?<\/span>\s*)+/,''), _r=/تذكّر واكتب/.test(s.h), _p=_t.replace(/<[^>]+>/g,'').trim(), _q=/^(الكويز|اختبر نفسك|Quiz)/i.test(_p);
-    h+='<div class="big">'+(((document.querySelector('.lesson-head .emoji .em')||{}).textContent||'').trim()||IC.doc)+'</div><div class="pl-sec-kick">'+(_r?'تمرين قصير':(_q?'اختبار سريع':'بداية جزء جديد'))+'</div><h2>'+_t+'</h2><p class="pl-sec-sub">'+(s.sub?s.sub:(_r?'اقفل الصفحة وفكّر: إيه أهم فكرة في الجزء اللي فات؟ اكتبها في دماغك في سطر واحد، وبعدها شوف الإجابة.':(_q?'كام سؤال سريع يتأكدوا إنك فهمت. خد وقتك.':'الجزء ده بيشرح «'+_p+'» على كروت قصيرة. امشي كارت كارت، وفي الآخر سؤال بيتأكد إنك فهمت.')))+'</p>'+cropHTML(s)+nxt.replace('>التالي<','>'+(_r?'شوف الإجابة':(_q?'يلا نختبر':'يلا نبدأ'))+'<'); }
+    h+='<div class="big">'+(((document.querySelector('.lesson-head .emoji .em')||{}).textContent||'').trim()||IC.doc)+'</div><div class="pl-sec-kick">'+(_r?'تمرين قصير':(_q?'اختبار سريع':'بداية جزء جديد'))+'</div><h2>'+_t+'</h2>'+((function(){const _ri=(window.STEPS?window.STEPS.indexOf(s):-1)+1;const _x=(window.DK_EXPLAIN||{})[LID+'|'+_ri];return _x?explainHTML(_x,null):'';})())+'<p class="pl-sec-sub">'+(s.sub?s.sub:(_r?'اقفل الصفحة وفكّر: إيه أهم فكرة في الجزء اللي فات؟ اكتبها في دماغك في سطر واحد، وبعدها شوف الإجابة.':(_q?'كام سؤال سريع يتأكدوا إنك فهمت. خد وقتك.':'الجزء ده بيشرح «'+_p+'» على كروت قصيرة. امشي كارت كارت، وفي الآخر سؤال بيتأكد إنك فهمت.')))+'</p>'+cropHTML(s)+nxt.replace('>التالي<','>'+(_r?'شوف الإجابة':(_q?'يلا نختبر':'يلا نبدأ'))+'<'); }
   else if(s.t==='checkpoint'){ const doneN=S.slice(0,idx).filter(x=>x.t==='learn').length;
     h+='<div class="big">☕</div><h2>محطة استراحة</h2><div class="pl-sec-sub">خلّصت '+doneN+' كارت شرح. خد نفس، لو حابب وقفة دقيقة وقف، وبعدين كمّل.</div>'+nxt.replace('>التالي<','>كمّل<'); }
-  else if(s.t==='rule'){ h+='<div class="pl-rule"><div class="pl-rule-h">'+IC.pin+' القاعدة بالعامية</div><div class="pl-rule-b">'+s.h+'</div></div>'+nxt; }
+  else if(s.t==='rule'){ const _ri=(window.STEPS?window.STEPS.indexOf(s):-1)+1; const _x=(window.DK_EXPLAIN||{})[LID+'|'+_ri]; const _exh=_x?explainHTML(_x,null):'';
+    h+=_exh+'<div class="pl-rule"><div class="pl-rule-h">'+IC.pin+' القاعدة بالعامية</div><div class="pl-rule-b">'+s.h+'</div></div>'+nxt; }
   else if(s.t==='mc'||s.t==='tf'){
     h+='<div class="pl-q">'+s.q+'</div>';
     if(s.hint) h+='<div class="pl-hintbox"><button type="button" class="pl-hintbtn" id="plhint">'+IC.hint+' إزاي أحل السؤال؟</button><div class="pl-hintbody" id="plhintbody" hidden>'+s.hint+'</div></div>';

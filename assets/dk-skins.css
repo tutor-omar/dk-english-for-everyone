@@ -112,3 +112,15 @@ html[data-skin="comic"] .pl-play{box-shadow:4px 4px 0 #141414!important;border:3
 #zskin button[aria-pressed="true"]{border-color:var(--dk-blue,#0088D0);box-shadow:0 0 0 2px color-mix(in srgb,var(--dk-blue,#0088D0) 30%,transparent)}
 #zskin button:focus-visible{outline:3px solid var(--dk-blue,#0088D0);outline-offset:2px}
 html[data-skin="night"] #zskin button{background:var(--dk-card);color:var(--dk-ink)}
+
+/* ---------- explanation block: English first, Arabic translation under it ---------- */
+.pl-ex{margin:4px 0 10px}
+.pl-ex-en{font-family:var(--font-en,'Nunito',sans-serif);direction:ltr;text-align:left;unicode-bidi:isolate;
+  font-size:20px;line-height:1.6;font-weight:700;color:var(--dk-ink,#10202E);
+  background:var(--dk-blue-l,#E3F0FA);border-radius:14px;padding:14px 16px;margin-bottom:8px}
+.pl-ex-ar{font-size:18px;line-height:1.95;color:var(--dk-ink-2,#44586B);padding:0 4px}
+.pl-ex-more{margin:6px 0 12px}
+.pl-ex-more>summary{cursor:pointer;font-weight:800;font-size:15px;color:var(--dk-blue-d,#0069A8);padding:6px 0}
+.pl-ex-more .pl-text{margin-top:6px;border-top:1px dashed var(--dk-line,#D6E2EC);padding-top:10px}
+html[data-skin="night"] .pl-ex-en{background:var(--dk-blue-l,#1B3040);color:var(--dk-ink,#E8F1F8)}
+html[data-skin="comic"] .pl-ex-en{border:3px solid #141414}
