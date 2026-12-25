@@ -34,7 +34,8 @@ window.DK = {
     { n: 24, title: "Joining sentences", lessons: [ { id: "dk-24", title: "Joining sentences", pages: [88,89,90,91] } ] },
     { n: 25, title: "Describing places", lessons: [ { id: "dk-25", title: "Describing places", pages: [92,93,94,95,96,97] } ] },
     { n: 26, title: "Giving reasons", lessons: [ { id: "dk-26", title: "Giving reasons", pages: [98,99] } ] },
-    { n: 27, soon: true, title: "باقي الوحدات (٢٧–٤٨)" }
+    { n: 27, title: "Around the house", lessons: [ { id: "dk-27", title: "Around the house", pages: [100,101] } ] },
+    { n: 28, soon: true, title: "باقي الوحدات (٢٨–٤٨)" }
   ],
   papers: []
 };
