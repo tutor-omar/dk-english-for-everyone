@@ -14,7 +14,9 @@ window.DK = {
     { n: 4, title: "Family and animals", lessons: [ { id: "dk-04", title: "Family and animals", pages: [22,23] } ] },
     { n: 5, title: "Things you have", lessons: [ { id: "dk-05", title: "Things you have", pages: [24,25,26,27] } ] },
     { n: 6, title: "Using apostrophes", lessons: [ { id: "dk-06", title: "Using apostrophes", pages: [28,29] } ] },
-    { n: 7, soon: true, title: "باقي الوحدات (٧–٤٨)" }
+    { n: 7, title: "Everyday things", lessons: [ { id: "dk-07", title: "Everyday things", pages: [30,31] } ] },
+    { n: 8, title: "Talking about your things", lessons: [ { id: "dk-08", title: "Talking about your things", pages: [32,33,34,35] } ] },
+    { n: 9, soon: true, title: "باقي الوحدات (٩–٤٨)" }
   ],
   papers: []
 };
