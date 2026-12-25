@@ -27,7 +27,8 @@ window.DK = {
     { n: 17, title: "Simple questions", lessons: [ { id: "dk-17", title: "Simple questions", pages: [62,63,64,65] } ] },
     { n: 18, title: "Answering questions", lessons: [ { id: "dk-18", title: "Answering questions", pages: [66,67] } ] },
     { n: 19, title: "Asking questions", lessons: [ { id: "dk-19", title: "Asking questions", pages: [68,69,70,71,72,73] } ] },
-    { n: 20, soon: true, title: "باقي الوحدات (٢٠–٤٨)" }
+    { n: 20, title: "مفردات — أماكن في البلد", lessons: [ { id: "dk-20", title: "مفردات — أماكن في البلد", pages: [74,75] } ] },
+    { n: 21, soon: true, title: "باقي الوحدات (٢١–٤٨)" }
   ],
   papers: []
 };
