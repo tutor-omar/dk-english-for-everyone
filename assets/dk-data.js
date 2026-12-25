@@ -11,7 +11,8 @@ window.DK = {
     { n: 1, title: "Introducing yourself", lessons: [ { id: "dk-01", title: "Introducing yourself" , pages: [12,13,14,15] } ] },
     { n: 2, title: "Countries & nationalities", lessons: [ { id: "dk-02", title: "Countries & nationalities" , pages: [16,17] } ] },
     { n: 3, title: "Talking about yourself", lessons: [ { id: "dk-03", title: "Talking about yourself" , pages: [18,19,20,21] } ] },
-    { n: 4, soon: true, title: "باقي الوحدات (٤–٤٨)" }
+    { n: 4, title: "Family and animals", lessons: [ { id: "dk-04", title: "Family and animals", pages: [22,23] } ] },
+    { n: 5, soon: true, title: "باقي الوحدات (٥–٤٨)" }
   ],
   papers: []
 };
