@@ -12,7 +12,14 @@ def wrap_ar(s):
         return (lead or '')+ (WRAP % core) + (trail or '')
     return LAT.sub(rep,s)
 out={}
-files=sorted(glob.glob('/downloads/u[0-9]*.json'))
+import os as _os
+_all=glob.glob('/downloads/u[0-9]*.json')
+# لو الوحدة وصلت أكتر من مرة، ناخد أحدث ملف (نسخة منقّحة)
+_by={}
+for f in _all:
+    u=_os.path.basename(f).split('-')[0]
+    if u not in _by or _os.path.getmtime(f) > _os.path.getmtime(_by[u]): _by[u]=f
+files=sorted(_by.values(), key=lambda f:_os.path.basename(f))
 for f in files:
     d=json.load(io.open(f,encoding='utf-8'))
     for c in d.get('cards',[]):
