@@ -6,7 +6,7 @@ def wrap(s):
     out=[]
     for p in re.split(r'(<[^>]+>)',s):
         if p.startswith('<'): out.append(p); continue
-        out.append(re.sub(r"%s(?:%s%s)*"%(LAT,SEP,LAT), lambda m:'<bdi>%s</bdi>'%m.group(0), p))
+        out.append(re.sub(r"[A-Za-z][A-Za-z0-9'\u2019\.\-]*(?:[\s,\.;:!?/]+[A-Za-z][A-Za-z0-9'\u2019\.\-]*)*", lambda m:'<span dir="ltr" style="unicode-bidi:isolate">'+m.group(0)+'</span>', p))
     return ''.join(out)
 def add_audio(unit):
     d='audio/u%d'%unit; ent={}
