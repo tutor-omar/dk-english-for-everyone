@@ -20,7 +20,9 @@ window.DK = {
     { n: 10, title: "Talking about your job", lessons: [ { id: "dk-10", title: "Talking about your job", pages: [38,39,40,41] } ] },
     { n: 11, title: "Telling the time", lessons: [ { id: "dk-11", title: "Telling the time", pages: [42,43] } ] },
     { n: 12, title: "Daily routines", lessons: [ { id: "dk-12", title: "Daily routines", pages: [44,45] } ] },
-    { n: 13, soon: true, title: "باقي الوحدات (١٣–٤٨)" }
+    { n: 13, title: "The present simple", lessons: [ { id: "dk-13", title: "The present simple", pages: [46,47,48,49] } ] },
+    { n: 14, title: "Describing your week", lessons: [ { id: "dk-14", title: "Describing your week", pages: [50,51,52,53] } ] },
+    { n: 15, soon: true, title: "باقي الوحدات (١٥–٤٨)" }
   ],
   papers: []
 };
