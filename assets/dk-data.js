@@ -28,7 +28,8 @@ window.DK = {
     { n: 18, title: "Answering questions", lessons: [ { id: "dk-18", title: "Answering questions", pages: [66,67] } ] },
     { n: 19, title: "Asking questions", lessons: [ { id: "dk-19", title: "Asking questions", pages: [68,69,70,71,72,73] } ] },
     { n: 20, title: "مفردات — أماكن في البلد", lessons: [ { id: "dk-20", title: "مفردات — أماكن في البلد", pages: [74,75] } ] },
-    { n: 21, soon: true, title: "باقي الوحدات (٢١–٤٨)" }
+    { n: 21, title: "Talking about your town", lessons: [ { id: "dk-21", title: "Talking about your town", pages: [76,77,78,79] } ] },
+    { n: 22, soon: true, title: "باقي الوحدات (٢٢–٤٨)" }
   ],
   papers: []
 };
