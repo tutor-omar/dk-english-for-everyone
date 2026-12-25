@@ -40,8 +40,30 @@
       '<button type="button" data-z="-">A−</button><span id="dk-zval">١٠٠٪</span>'+
       '<button type="button" data-z="+">A+</button><button type="button" data-z="0">الأصل</button></div>'+
       '</div>';
-    dkSetInit(); dkSearchInit();
+    dkSetInit(); dkSearchInit(); dkBurgerInit();
   };
+  /* موبايل: زرار قائمة بيفتح كل لينكات النافيجيشن بضغطة واحدة */
+  function dkBurgerInit(){
+    var h=document.getElementById('dk-top'); if(!h||document.getElementById('dk-burger')) return;
+    var nav=h.querySelector('.dk-nav'), setb=h.querySelector('#dk-setbtn'), wrap=h.querySelector('.wrap');
+    if(!nav||!wrap) return;
+    var b=document.createElement('button');
+    b.type='button'; b.id='dk-burger'; b.className='dk-burger';
+    b.setAttribute('aria-label','القائمة'); b.setAttribute('aria-expanded','false');
+    b.innerHTML='<span></span><span></span><span></span>';
+    var panel=document.createElement('div');
+    panel.id='dk-menu'; panel.className='dk-menu'; panel.hidden=true;
+    panel.innerHTML=[].map.call(nav.querySelectorAll('a'),function(a){
+      return '<a href="'+a.getAttribute('href')+'"'+(a.classList.contains('on')?' class="on"':'')+'>'+a.innerHTML+'</a>';
+    }).join('');
+    wrap.insertBefore(b,setb||null);
+    h.appendChild(panel);
+    function close(){ panel.hidden=true; b.setAttribute('aria-expanded','false'); b.classList.remove('open'); }
+    b.onclick=function(e){ e.stopPropagation(); var open=panel.hidden; panel.hidden=!open; b.setAttribute('aria-expanded',String(open)); b.classList.toggle('open',open); };
+    panel.addEventListener('click',function(e){ if(e.target.tagName==='A') close(); });
+    document.addEventListener('click',function(e){ if(!panel.hidden && !panel.contains(e.target) && e.target!==b && !b.contains(e.target)) close(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+  }
   function dkSearchInit(){
     var q=document.getElementById('dk-q'), res=document.getElementById('dk-sres');
     if(!q||!res||q.__w) return; q.__w=1;
