@@ -165,3 +165,16 @@ html body #player .pl-count{display:inline-flex!important;align-items:center!imp
 html body #player .pl-top{background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important;justify-content:flex-end!important;gap:8px!important;min-height:0!important}
 html body #player .pl-top .pl-bar{display:none!important}
 html body #player .pl-count{background:#EBF0F4!important;text-decoration:none!important;color:#0069A8!important}
+
+/* book page tab */
+.dk-tabs{display:flex;gap:8px;margin:14px 0 4px}
+.dk-tab{padding:9px 16px;border-radius:999px;border:1px solid var(--dk-line);background:#fff;font-family:inherit;font-weight:800;font-size:15px;color:#0069A8;cursor:pointer}
+.dk-tab.on{background:var(--dk-blue);color:#fff;border-color:var(--dk-blue)}
+.dk-book{display:none}
+.dk-book.on{display:block}
+.dk-book-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.dk-book-bar button,.dk-book-bar a{padding:9px 14px;border-radius:12px;border:1px solid var(--dk-line);background:#fff;color:#0069A8;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;text-decoration:none}
+.dk-book-bar button:disabled{opacity:.42;cursor:default}
+.dk-book-lbl{font-weight:800;color:#44586B;font-size:15px;margin-inline-end:auto}
+.dk-book-stage{overflow:auto;max-height:78vh;background:#EBF0F4;border:1px solid var(--dk-line);border-radius:16px;padding:8px;-webkit-overflow-scrolling:touch}
+.dk-book-stage img{display:block;margin:0 auto;width:100%;max-width:none;border-radius:10px}

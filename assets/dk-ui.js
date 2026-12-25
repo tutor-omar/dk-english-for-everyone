@@ -65,3 +65,51 @@
 (function(){function fix(){var lh=document.getElementById('lhead');if(!lh)return;var cur=getComputedStyle(lh).backgroundColor;if(cur==='rgb(0, 136, 208)')return;lh.style.setProperty('background','#0088D0','important');lh.style.setProperty('background-image','none','important');lh.style.setProperty('color','#fff','important');}
 function go(){fix();var lh=document.getElementById('lhead');if(lh&&window.MutationObserver)new MutationObserver(fix).observe(lh,{attributes:true,attributeFilter:['style']});}
 if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);})();
+
+/* DK: «صفحة الكتاب» tab — the book's own page inside the lesson (lazy loaded) */
+(function(){
+  function pagesFor(id){ var out=null; ((window.DK||{}).units||[]).forEach(function(u){(u.lessons||[]).forEach(function(l){ if(l.id===id&&l.pages&&l.pages.length) out=l.pages; });}); return out; }
+  function num(n){ return (typeof dkNum==='function')?dkNum(n):String(n); }
+  function pad(n){ return ('000'+n).slice(-3); }
+  function init(){
+    try{
+      var id=(location.search.match(/[?&]id=([^&]+)/)||[])[1]; id=id?decodeURIComponent(id):'';
+      var pages=pagesFor(id); if(!pages) return;
+      var head=document.getElementById('lhead'), player=document.getElementById('player');
+      if(!head||!player||document.getElementById('dk-book')) return;
+      var tabs=document.createElement('div'); tabs.className='dk-tabs';
+      tabs.innerHTML='<button type="button" class="dk-tab on" data-t="content">المحتوى</button><button type="button" class="dk-tab" data-t="book">صفحة الكتاب</button>';
+      head.parentNode.insertBefore(tabs, head.nextSibling);
+      var box=document.createElement('div'); box.className='dk-book'; box.id='dk-book';
+      box.innerHTML='<div class="dk-book-bar"><span class="dk-book-lbl" id="dkb-lbl"></span>'+
+        '<button type="button" id="dkb-prev">→ الصفحة السابقة</button><button type="button" id="dkb-next">الصفحة اللي بعدها ←</button>'+
+        '<button type="button" id="dkb-zin">تكبير +</button><button type="button" id="dkb-zout">تصغير −</button>'+
+        '<a id="dkb-dl" href="#" download>تنزيل الصفحة</a></div>'+
+        '<div class="dk-book-stage" id="dkb-stage"><img id="dkb-img" alt="صفحة من كتاب DK" decoding="async"></div>';
+      player.parentNode.insertBefore(box, player.nextSibling);
+      var i=0, zoom=100;
+      var img=box.querySelector('#dkb-img'), lbl=box.querySelector('#dkb-lbl'), st=box.querySelector('#dkb-stage'),
+          dl=box.querySelector('#dkb-dl'), pv=box.querySelector('#dkb-prev'), nx=box.querySelector('#dkb-next');
+      function src(n){ return 'assets/pages/page-'+pad(n)+'.jpg'; }
+      function paint(){
+        img.style.width=zoom+'%';
+        lbl.textContent='صفحة '+num(pages[i])+' من '+num(pages[pages.length-1]);
+        dl.setAttribute('href',src(pages[i])); dl.setAttribute('download','page-'+pad(pages[i])+'.jpg');
+        pv.disabled=(i===0); nx.disabled=(i===pages.length-1);
+      }
+      function show(n){ if(n<0||n>=pages.length) return; i=n; img.src=src(pages[i]); paint(); st.scrollTop=0; }
+      function tab(which){
+        var onBook=(which==='book');
+        box.classList.toggle('on',onBook); player.style.display=onBook?'none':'';
+        tabs.querySelectorAll('.dk-tab').forEach(function(b){ b.classList.toggle('on',b.dataset.t===which); });
+        if(onBook && !img.getAttribute('src')) show(0);
+      }
+      tabs.addEventListener('click',function(e){ var b=e.target.closest('.dk-tab'); if(b) tab(b.dataset.t); });
+      pv.onclick=function(){ show(i-1); }; nx.onclick=function(){ show(i+1); };
+      box.querySelector('#dkb-zin').onclick=function(){ zoom=Math.min(400,zoom+25); paint(); };
+      box.querySelector('#dkb-zout').onclick=function(){ zoom=Math.max(50,zoom-25); paint(); };
+      if(/[?&]tab=book/.test(location.search)) tab('book'); else paint();
+    }catch(e){ window.__dkbook=String(e); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();

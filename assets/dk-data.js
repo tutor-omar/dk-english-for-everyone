@@ -8,9 +8,9 @@ window.DK = {
     org: "tutor-omar"
   },
   units: [
-    { n: 1, title: "Introducing yourself", lessons: [ { id: "dk-01", title: "Introducing yourself" } ] },
-    { n: 2, title: "Countries & nationalities", lessons: [ { id: "dk-02", title: "Countries & nationalities" } ] },
-    { n: 3, title: "Talking about yourself", lessons: [ { id: "dk-03", title: "Talking about yourself" } ] },
+    { n: 1, title: "Introducing yourself", lessons: [ { id: "dk-01", title: "Introducing yourself" , pages: [12,13,14,15] } ] },
+    { n: 2, title: "Countries & nationalities", lessons: [ { id: "dk-02", title: "Countries & nationalities" , pages: [16,17] } ] },
+    { n: 3, title: "Talking about yourself", lessons: [ { id: "dk-03", title: "Talking about yourself" , pages: [18,19,20,21] } ] },
     { n: 4, soon: true, title: "باقي الوحدات (٤–٤٨)" }
   ],
   papers: []
