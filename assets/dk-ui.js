@@ -37,8 +37,10 @@
       '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'+
       '<span>Aa</span></button>'+
       '<div class="dk-setpanel" id="dk-setpanel" hidden>'+
+      '<div class="dk-srow"><span class="dk-sl">التكبير</span>'+
       '<button type="button" data-z="-">A−</button><span id="dk-zval">١٠٠٪</span>'+
       '<button type="button" data-z="+">A+</button><button type="button" data-z="0">الأصل</button></div>'+
+      '</div>'+
       '</div>';
     dkSetInit(); dkSearchInit(); dkBurgerInit();
   };
@@ -107,7 +109,22 @@
     ap();
     var b=document.getElementById('dk-setbtn'),p=document.getElementById('dk-setpanel');
     if(!b||!p||b.__w)return; b.__w=1;
-    b.onclick=function(){p.hidden=!p.hidden;};
+    var top=document.getElementById('dk-top');
+    if(top&&p.parentNode!==top) top.appendChild(p);
+    function shut(){ p.hidden=true; b.setAttribute('aria-expanded','false'); }
+    b.setAttribute('aria-expanded','false');
+    function place(){
+      var vw=document.documentElement.clientWidth;
+      if(vw<=760){ p.style.left=''; p.style.right=''; return; }
+      var r=b.getBoundingClientRect(), pw=p.offsetWidth||284;
+      var right=Math.max(12,Math.min(vw-r.right, vw-12-pw));
+      p.style.right=Math.round(right)+'px'; p.style.left='auto';
+    }
+    b.onclick=function(e){ e.stopPropagation(); var open=p.hidden; p.hidden=!open; b.setAttribute('aria-expanded',String(open)); if(open) place(); };
+    window.addEventListener('resize',function(){ if(!p.hidden) place(); });
+    p.addEventListener('click',function(e){ e.stopPropagation(); });
+    document.addEventListener('click',function(e){ if(!p.hidden && !p.contains(e.target) && !b.contains(e.target)) shut(); });
+    document.addEventListener('keydown',function(e){ if((e.key==='Escape'||e.key==='Esc') && !p.hidden) shut(); });
     p.querySelectorAll('button').forEach(function(x){
       x.onclick=function(){
         var d=x.getAttribute('data-z');

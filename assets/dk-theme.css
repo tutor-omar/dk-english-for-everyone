@@ -151,11 +151,20 @@ html body #player .pl-count{display:inline-flex!important;align-items:center!imp
 /* settings (zoom) control in the header */
 .dk-setbtn{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:2px solid var(--dk-line);background:#fff;color:var(--dk-blue-d);font:800 14px/1 var(--font);cursor:pointer}
 .dk-setbtn:hover{background:var(--dk-blue-l)}
-.dk-setpanel{flex:1 1 100%;order:9;display:flex;gap:8px;align-items:center;justify-content:center;padding:8px 0 10px;flex-wrap:wrap}
+.dk-setpanel{position:absolute;top:calc(100% + 8px);right:12px;left:auto;width:284px;display:block;padding:12px;background:#fff;border:1px solid #CFE4F3;border-radius:14px;box-shadow:0 16px 34px -14px rgba(0,30,60,.45);z-index:60}
+.dk-srow{display:flex;align-items:center;gap:6px}
+.dk-srow .dk-sl{font:800 13px/1 var(--font);color:var(--dk-ink-2,#44586B);margin-inline-end:auto}
+.dk-srow #dk-zval{font:800 14px/1 var(--font);color:var(--dk-ink-2,#44586B);min-width:44px;text-align:center}
+html[data-skin="night"] .dk-setpanel{background:#12293C;border-color:#22384C}
+html[data-skin="night"] .dk-setpanel button{background:#12293C;color:#E8F1F8;border-color:#22384C}
+html[data-skin="night"] .dk-setpanel button:hover{background:#1B3040;border-color:#FFC24B}
+html[data-skin="night"] .dk-srow .dk-sl,html[data-skin="night"] .dk-srow #dk-zval{color:#9FB6C9}
+html[data-skin="album"] .dk-setpanel{background:#fff;border-color:#EAD9C4}
+@media(max-width:760px){.dk-setpanel{left:12px;right:12px;width:auto;top:calc(100% + 8px)}}
 .dk-setpanel[hidden]{display:none!important}
-.dk-setpanel button{min-width:56px;padding:8px 14px;border-radius:12px;border:2px solid var(--dk-line);background:#fff;color:var(--dk-ink);font:800 15px/1 var(--font);cursor:pointer}
+.dk-setpanel button{min-width:0;padding:7px 10px;border-radius:10px;border:1.5px solid var(--dk-line);background:#fff;color:var(--dk-ink);font:800 14px/1 var(--font);cursor:pointer}
 .dk-setpanel button:hover{background:var(--dk-blue-l);border-color:var(--dk-blue)}
-.dk-setpanel #dk-zval{font:800 15px/1 var(--font);color:var(--dk-ink-2);min-width:52px;text-align:center}
+
 .dk-top .wrap{flex-wrap:wrap}
 
 /* header: logo + settings on the first row, nav on the second */

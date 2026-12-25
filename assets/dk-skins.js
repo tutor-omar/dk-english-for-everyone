@@ -17,7 +17,7 @@
   apply(fromUrl()||saved()||'default');
 
   function build(){
-    var panel=document.getElementById('zpanel');
+    var panel=document.getElementById('dk-setpanel')||document.getElementById('zpanel');
     if(!panel||document.getElementById('zskin')) return !!(panel&&document.getElementById('zskin'));
     var wrap=document.createElement('div'); wrap.id='zskin';
     var lab=document.createElement('span'); lab.className='zsl'; lab.textContent='المظهر والخط:'; wrap.appendChild(lab);

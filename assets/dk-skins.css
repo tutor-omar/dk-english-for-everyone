@@ -102,11 +102,11 @@ html[data-skin="comic"] .pl-next,
 html[data-skin="comic"] .pl-play{box-shadow:4px 4px 0 #141414!important;border:3px solid #141414!important}
 
 /* ---------- switcher UI (lives inside the settings popover) ---------- */
-#zskin{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;flex:1 1 100%;padding:6px 0 2px}
-#zskin .zsl{font:inherit;font-weight:800;font-size:.86rem;color:var(--dk-ink-2,#44586B);opacity:.85;margin-inline-end:2px}
-#zskin button{display:inline-flex;align-items:center;gap:7px;font:inherit;font-weight:800;font-size:.88rem;
-  padding:7px 12px;border-radius:999px;cursor:pointer;border:2px solid var(--dk-line,#D6E2EC);
-  background:var(--dk-card,#fff);color:var(--dk-ink,#10202E);white-space:nowrap}
+#zskin{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;padding:10px 0 0;margin-top:10px;border-top:1px solid var(--dk-line,#E4EDF5)}
+#zskin .zsl{grid-column:1/-1;font:800 13px/1 var(--font);color:var(--dk-ink-2,#44586B);opacity:.9;margin-bottom:2px}
+#zskin button{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:800;font-size:.8rem;
+  padding:7px 8px;border-radius:10px;cursor:pointer;border:1.5px solid var(--dk-line,#D6E2EC);
+  background:var(--dk-card,#fff);color:var(--dk-ink,#10202E);white-space:nowrap;justify-content:flex-start;min-width:0}
 #zskin button .sw{display:inline-flex;gap:3px}
 #zskin button .sw i{width:10px;height:10px;border-radius:50%;display:block}
 #zskin button[aria-pressed="true"]{border-color:var(--dk-blue,#0088D0);box-shadow:0 0 0 2px color-mix(in srgb,var(--dk-blue,#0088D0) 30%,transparent)}
