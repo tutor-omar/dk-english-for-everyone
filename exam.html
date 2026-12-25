@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان | DK English for Everyone · Level 1</title>
+<link rel="stylesheet" href="assets/player.css?v=239">
+<link rel="stylesheet" href="assets/dk-theme.css?v=239">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="assets/dk-skins.css?v=239">
+<style>
+body[data-page="exam"] .wrap{max-width:760px}
+.ex-ttl{font-size:15px;font-weight:900;color:#456;margin:0 0 8px}
+.ex-top{display:flex;align-items:center;gap:10px;margin:14px 0 10px;font-weight:800;color:var(--dk-ink,#123)}
+.ex-bar{flex:1;height:10px;border-radius:99px;background:#e3eef7;overflow:hidden}
+.ex-bar i{display:block;height:100%;background:var(--dk-blue,#0088D0);border-radius:99px;transition:width .25s}
+.ex-count{font-size:14px;color:#456;white-space:nowrap}
+.ex-card{background:#fff;border:1px solid var(--dk-line,#d7e6f2);border-radius:20px;padding:16px;box-shadow:0 2px 10px rgba(0,60,100,.06)}
+.ex-imgwrap{background:#fff;border:1px solid #e0ebf4;border-radius:14px;padding:8px;margin:0 0 12px;text-align:center}
+.ex-img{max-width:100%;height:auto;border-radius:10px;display:inline-block}
+.ex-rev .ex-img{max-width:110px;margin-top:8px}
+.ex-q{font-size:19px;line-height:1.7;font-weight:700;margin-bottom:12px;color:var(--dk-ink,#123)}
+.ex-opt{display:block;width:100%;text-align:start;font:inherit;font-size:17px;padding:12px 14px;margin:8px 0;border:2px solid #d7e6f2;background:#fff;border-radius:14px;cursor:pointer;color:inherit}
+.ex-opt:hover{border-color:#9cc6e4}
+.ex-opt.sel{border-color:var(--dk-blue,#0088D0);background:#eaf5fd;box-shadow:0 0 0 3px rgba(0,136,208,.12)}
+.ex-opt.ok{border-color:#0a9;background:#e9f8f3}
+.ex-opt.no{border-color:#e05252;background:#fdecec}
+.ex-nav{display:flex;gap:10px;margin-top:14px}
+.ex-nav button{flex:1;font:inherit;font-weight:800;padding:13px;border-radius:14px;border:0;cursor:pointer}
+.ex-next{background:var(--dk-blue,#0088D0);color:#fff;box-shadow:0 5px 0 #0069a8}
+.ex-back{background:#eef4f9;color:#234}
+.ex-next[disabled]{opacity:.45;box-shadow:none;cursor:not-allowed}
+.ex-res{text-align:center;padding:8px 4px}
+.ex-score{font-size:52px;font-weight:900;line-height:1.1;color:var(--dk-blue,#0088D0)}
+.ex-score small{font-size:22px;color:#789}
+.ex-msg{font-size:18px;font-weight:800;margin:6px 0 14px}
+.ex-rev{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.ex-rev .it{border:1px solid #e0ebf4;border-radius:14px;padding:10px 12px;background:#fbfdff}
+.ex-rev .it.bad{border-color:#f0c9c9;background:#fff8f8}
+.ex-rev .h{font-weight:800;font-size:15px;display:flex;gap:8px;align-items:flex-start}
+.ex-rev .m{font-size:14px;color:#4a5b68;margin-top:6px;line-height:1.7}
+.ex-rev a{color:var(--dk-blue-d,#0069A8);font-weight:800;text-decoration:none}
+.ex-actions{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.ex-actions a,.ex-actions button{display:block;text-align:center;font:inherit;font-weight:800;padding:14px;border-radius:16px;border:2px solid var(--dk-blue,#0088D0);background:#fff;color:var(--dk-blue-d,#0069A8);text-decoration:none;cursor:pointer}
+.ex-actions .pri{background:var(--dk-blue,#0088D0);color:#fff;border-color:var(--dk-blue,#0088D0);box-shadow:0 5px 0 #0069a8}
+.ex-warn{background:#fff6e5;border:1px solid #f0d9a8;color:#7a5a10;border-radius:14px;padding:10px 12px;font-weight:700;font-size:14px;margin-bottom:10px}
+html[data-skin="night"] .ex-card,html[data-skin="night"] .ex-opt{background:#12202b;color:#e7eef4;border-color:#26394a}
+html[data-skin="night"] .ex-opt.sel{background:#173347;border-color:#4aa8e0}
+html[data-skin="night"] .ex-rev .it{background:#12202b;border-color:#26394a}
+</style>
+</head>
+<body data-page="exam">
+<header class="dk-top" id="dk-top"></header>
+<main class="wrap"><div id="ex"></div></main>
+<footer class="dk-foot">DK English for Everyone · Level 1</footer>
+<script src="assets/dk-data.js?v=239"></script>
+<script src="assets/dk-exams.js?v=239"></script>
+<script src="assets/dk-ui.js?v=239"></script>
+<script>
+dkNav("exams");
+(function(){
+  var AR="٠١٢٣٤٥٦٧٨٩";
+  function ar(n){ return String(n).replace(/\d/g,function(d){return AR[+d];}); }
+  var Q=new URLSearchParams(location.search), key=Q.get('u')||'';
+  var EX=window.DK_EXAMS||{}, papers=EX.papers||{}, qs=key==='final'?EX.final:papers[key];
+  var host=document.getElementById('ex');
+  var unitTitle='';
+  try{ (window.DK.units||[]).forEach(function(u){ if('dk-'+String(u.n).padStart(2,'0')===key) unitTitle=u.title; }); }catch(e){}
+  if(!qs||!qs.length){ host.innerHTML='<div class="ex-card ex-res"><div class="ex-msg">الامتحان ده مش موجود.</div><a class="dk-btn" href="exams.html">كل الامتحانات</a></div>'; return; }
+  document.title='امتحان '+(key==='final'?'الكتاب كله':'الوحدة '+ar(+key.split('-')[1]))+' | DK English for Everyone';
+  var ans=new Array(qs.length).fill(-1), i=0, done=false, t0=Date.now();
+  function best(){ try{ return JSON.parse(localStorage.getItem('dk.exam.best')||'{}'); }catch(e){ return {}; } }
+  function saveBest(s,t){ try{ var b=best(), cur=b[key]; if(!cur||s>cur.s){ b[key]={s:s,t:t,ts:Date.now()}; localStorage.setItem('dk.exam.best',JSON.stringify(b)); } }catch(e){} }
+  var TITLE=key==='final'?'امتحان شامل — الكتاب كله':('امتحان الوحدة '+ar(+key.split('-')[1])+(unitTitle?' · '+unitTitle:''));
+  function head(){
+    var pct=Math.round(i/qs.length*100);
+    return '<div class="ex-top"><a href="exams.html" aria-label="خروج" style="text-decoration:none;font-size:20px">✕</a>'+
+      '<div class="ex-bar"><i style="width:'+pct+'%"></i></div><div class="ex-count">سؤال '+ar(i+1)+' من '+ar(qs.length)+'</div></div>';
+  }
+  function render(){
+    if(done) return;
+    var q=qs[i];
+    var h='<div class="ex-card"><div class="ex-ttl">'+TITLE+'</div>'+head()+
+      (q.img?'<div class="ex-imgwrap"><img class="ex-img" src="'+q.img+'" alt="صورة من الكتاب" loading="eager"></div>':'')+
+      '<div class="ex-q">'+q.q+'</div>';
+    for(var k=0;k<q.o.length;k++){
+      h+='<button class="ex-opt'+(ans[i]===k?' sel':'')+'" data-k="'+k+'">'+q.o[k]+'</button>';
+    }
+    h+='<div class="ex-nav">'+(i>0?'<button class="ex-back" id="exb">السابق</button>':'')+
+       '<button class="ex-next" id="exn"'+(ans[i]<0?' disabled':'')+'>'+(i===qs.length-1?'سلّم الامتحان':'التالي')+'</button></div></div>';
+    host.innerHTML=h;
+    host.querySelectorAll('.ex-opt').forEach(function(b){ b.onclick=function(){ ans[i]=+b.dataset.k; render(); }; });
+    var bn=document.getElementById('exn'); if(bn) bn.onclick=function(){ if(ans[i]<0) return; if(i===qs.length-1) finish(); else { i++; render(); window.scrollTo(0,0); } };
+    var bb=document.getElementById('exb'); if(bb) bb.onclick=function(){ if(i>0){ i--; render(); window.scrollTo(0,0); } };
+  }
+  function finish(){
+    done=true;
+    var sc=0; qs.forEach(function(q,k){ if(ans[k]===q.a) sc++; });
+    saveBest(sc,qs.length);
+    var pct=Math.round(sc/qs.length*100);
+    var msg=pct>=90?'ممتاز! الوحدة دي في جيبك':(pct>=70?'كويس جدًا — كمّل كده':(pct>=50?'مقبول، محتاج مراجعة سريعة':'محتاج ترجع للدرس تاني'));
+    var h='<div class="ex-card"><div class="ex-res"><div class="ex-score">'+ar(sc)+'<small>/'+ar(qs.length)+'</small></div><div class="ex-msg">'+msg+'</div>'+
+      '<div class="ex-count">'+ar(pct)+'٪ · وقتك '+ar(Math.max(1,Math.round((Date.now()-t0)/60000)))+' دقيقة</div></div>';
+    var wrong=[];
+    h+='<div class="ex-rev">';
+    qs.forEach(function(q,k){
+      var ok=ans[k]===q.a; if(!ok) wrong.push(k);
+      h+='<div class="it'+(ok?'':' bad')+'"><div class="h"><span>'+(ok?'✅':'❌')+'</span><span>'+ar(k+1)+'. '+q.q+'</span></div>';
+      if(!ok){
+        function txt(v){ return String(v||'').replace(/<[^>]+>/g,' ').replace(/[\s\u00a0]+/g,' ').trim(); }
+        var xx=(q.x||'').replace(/^\s*(صح|الإجابة|الجواب)\s*[:：]\s*/,'');
+        var xt=txt(xx).replace(/[\s.:،,]+$/,''), ot=txt(q.o[q.a]).replace(/[\s.:،,]+$/,'');
+        if(!xt || (ot && xt.replace(/\s/g,'').indexOf(ot.replace(/\s/g,''))===0 && xt.replace(/\s/g,'').length-ot.replace(/\s/g,'').length<8)) xx='';
+        if(q.img) h+='<img class="ex-img" src="'+q.img+'" alt="">';
+      h+='<div class="m" dir="auto">إجابتك: '+(ans[k]>=0?q.o[ans[k]]:'<i>سايب</i>')+'<br>الصح: <b>'+q.o[q.a]+'</b>'+(xx?'<br>'+xx:'')+'</div>';
+      }
+      h+='<div class="m"><a href="lesson.html?id='+q.l+'">راجع الشرح في الدرس ←</a></div></div>';
+    });
+    h+='</div><div class="ex-actions"><button class="pri" id="exagain">أعد الامتحان</button><a href="exams.html">كل الامتحانات</a></div></div>';
+    host.innerHTML=h;
+    document.getElementById('exagain').onclick=function(){ ans=new Array(qs.length).fill(-1); i=0; done=false; t0=Date.now(); render(); window.scrollTo(0,0); };
+    window.scrollTo(0,0);
+  }
+  render();
+})();
+</script>
+<script src="assets/dk-skins.js?v=239" defer></script>
+</body>
+</html>

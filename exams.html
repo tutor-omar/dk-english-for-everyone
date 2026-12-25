@@ -4,33 +4,62 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الامتحانات | DK English for Everyone · Level 1</title>
-<link rel="stylesheet" href="assets/player.css?v=226">
-<link rel="stylesheet" href="assets/dk-theme.css?v=226">
+<link rel="stylesheet" href="assets/player.css?v=239">
+<link rel="stylesheet" href="assets/dk-theme.css?v=239">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="stylesheet" href="assets/dk-skins.css?v=226">
+<link rel="stylesheet" href="assets/dk-skins.css?v=239">
+<style>
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.ex-p{display:block;background:#fff;border:1px solid var(--dk-line,#d7e6f2);border-radius:18px;padding:14px;text-decoration:none;color:inherit;box-shadow:0 2px 8px rgba(0,60,100,.05)}
+.ex-p:hover{border-color:#9cc6e4}
+.ex-p .n{font-size:13px;font-weight:800;color:#5a7183}
+.ex-p .t{font-size:16px;font-weight:800;margin:4px 0 6px;line-height:1.45}
+.ex-p .s{font-size:13px;color:#3c7;font-weight:800}
+.ex-p .s.none{color:#93a5b2;font-weight:700}
+.ex-final{grid-column:1/-1;background:linear-gradient(135deg,#0088D0,#00b39b);color:#fff;border:0}
+.ex-final .n,.ex-final .s,.ex-final .s.none{color:#e8f6ff}
+html[data-skin="night"] .ex-p{background:#12202b;border-color:#26394a}
+html[data-skin="night"] .ex-p .n{color:#9db4c5}
+</style>
 </head>
 <body data-page="exams">
 <header class="dk-top" id="dk-top"></header>
 <main class="wrap">
   <section class="dk-sec">
     <h2>الامتحانات</h2>
-    <p class="sub">ورقة لكل وحدة، وورقة للكتاب كله.</p>
-    <div id="dk-papers" class="dk-grid"></div>
-    <div class="dk-soonbox"><div class="big">🕓</div><h3>الامتحانات — قريب</h3><p>أوراق الامتحانات بتتضاف واحدة واحدة. لحد ما توصل، ذاكر من الوحدات.</p><a class="dk-btn" href="units.html">روح للوحدات</a></div>
+    <p class="sub">امتحان قصير لكل وحدة: ١٠ أسئلة من كروت الدرس نفسها. بتشوف نتيجتك في الآخر، وكل سؤال غلط بيوديك للشرح بتاعه.</p>
+    <div id="dk-papers" class="ex-grid"></div>
   </section>
 </main>
 <footer class="dk-foot">DK English for Everyone · Level 1</footer>
-<script src="assets/dk-data.js?v=226"></script>
-<script src="assets/dk-ui.js?v=226"></script>
+<script src="assets/dk-data.js?v=239"></script>
+<script src="assets/dk-exams.js?v=239"></script>
+<script src="assets/dk-ui.js?v=239"></script>
 <script>
 dkNav("exams");
-var host=document.getElementById("dk-papers");
-(DK.papers||[]).forEach(function(p){
-  var a=document.createElement("a");a.className="dk-card";a.href="exam.html?p="+encodeURIComponent(p.id);
-  a.innerHTML="<h3>"+p.title+"</h3><p>"+p.count+" سؤال · "+p.minutes+" دقيقة</p>";host.appendChild(a);
-});
+(function(){
+  var AR="٠١٢٣٤٥٦٧٨٩";
+  function ar(n){ return String(n).replace(/\d/g,function(d){return AR[+d];}); }
+  var host=document.getElementById('dk-papers'), EX=window.DK_EXAMS||{}, P=EX.papers||{};
+  var best={}; try{ best=JSON.parse(localStorage.getItem('dk.exam.best')||'{}'); }catch(e){}
+  (DK.units||[]).forEach(function(u){
+    var id='dk-'+String(u.n).padStart(2,'0'), p=P[id]; if(!p||!p.length) return;
+    var b=best[id];
+    var a=document.createElement('a'); a.className='ex-p'; a.href='exam.html?u='+id;
+    a.innerHTML='<div class="n">الوحدة '+ar(u.n)+'</div><div class="t">'+u.title+'</div>'+
+      '<div class="s'+(b?'':' none')+'">'+(b?('أحسن نتيجة '+ar(b.s)+'/'+ar(b.t)):(ar(p.length)+' أسئلة · ابدأ'))+'</div>';
+    host.appendChild(a);
+  });
+  if(EX.final&&EX.final.length){
+    var b=best['final'];
+    var f=document.createElement('a'); f.className='ex-p ex-final'; f.href='exam.html?u=final';
+    f.innerHTML='<div class="n">امتحان شامل</div><div class="t">الكتاب كله — ٣١ وحدة</div>'+
+      '<div class="s'+(b?'':' none')+'">'+(b?('أحسن نتيجة '+ar(b.s)+'/'+ar(b.t)):(ar(EX.final.length)+' سؤال من كل الوحدات · ابدأ'))+'</div>';
+    host.appendChild(f);
+  }
+})();
 </script>
-<script src="assets/dk-skins.js?v=226" defer></script>
+<script src="assets/dk-skins.js?v=239" defer></script>
 </body>
 </html>
