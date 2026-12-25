@@ -1,0 +1,18 @@
+/* DK English for Everyone — Course Book Level 1 Beginner
+   بيانات الشكل فقط. وكيل المحتوى بيستبدل units/lessons بالوحدات والدروس الحقيقية،
+   وبيحط خطوات كل درس في DK_LESSONS["<lesson id>"] = [ ...نفس شكل STEPS في عدب... ] */
+window.DK = {
+  book: {
+    title: "DK English for Everyone — Course Book Level 1 Beginner",
+    short: "DK English for Everyone · Level 1",
+    org: "tutor-omar"
+  },
+  units: [
+    { n: 1, title: "Introducing yourself", lessons: [ { id: "dk-01", title: "Introducing yourself" } ] },
+    { n: 2, title: "Countries & nationalities", lessons: [ { id: "dk-02", title: "Countries & nationalities" } ] },
+    { n: 3, title: "Talking about yourself", lessons: [ { id: "dk-03", title: "Talking about yourself" } ] },
+    { n: 4, soon: true, title: "باقي الوحدات (٤–٤٨)" }
+  ],
+  papers: []
+};
+window.DK_LESSONS = window.DK_LESSONS || {};

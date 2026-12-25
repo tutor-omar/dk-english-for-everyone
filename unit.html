@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وحدة | DK English for Everyone · Level 1</title>
+<link rel="stylesheet" href="assets/dk-theme.css">
+</head>
+<body data-page="unit">
+<header class="dk-top" id="dk-top"></header>
+<main class="wrap">
+  <section class="dk-sec">
+    <h2 id="u-title">الوحدة</h2>
+    <p class="sub" id="u-sub"></p>
+    <div id="u-list" class="dk-grid"></div>
+  </section>
+</main>
+<footer class="dk-foot">DK English for Everyone · Level 1</footer>
+<script src="assets/dk-data.js"></script>
+<script src="assets/dk-ui.js"></script>
+<script>
+dkNav("units");
+var n=parseInt((location.search.match(/[?&]u=(\d+)/)||[])[1]||"1",10);
+var u=(DK.units||[]).filter(function(x){return x.n===n;})[0];
+if(!u){document.getElementById("u-title").textContent="الوحدة مش موجودة";}
+else{
+  document.getElementById("u-title").textContent="الوحدة "+dkNum(u.n)+(u.title?" · "+u.title:"");
+  document.getElementById("u-sub").textContent=u.placeholder?"الشكل جاهز — العنوان والدروس بييجوا من وكيل المحتوى.":"";
+  var host=document.getElementById("u-list");
+  (u.lessons||[]).forEach(function(l,i){
+    var a=document.createElement("a");a.className="dk-card"+(l.title?"":" is-soon");
+    a.href="lesson.html?id="+encodeURIComponent(l.id);
+    a.innerHTML='<h3><span class="num">'+(i+1)+'</span>'+(l.title||"درس "+(i+1))+'</h3><p>'+(l.title?"افتح الدرس":"المحتوى لسه"+"")+'</p>';
+    host.appendChild(a);
+  });
+}
+</script>
+</body>
+</html>
