@@ -410,7 +410,9 @@ function speakBox(id){
 }
 function cropFor(sec){ try{ const m=(window.DK_CROPS||{})[LID]; if(!m) return null; for(let i=0;i<m.length;i++){ if(m[i].sec===sec) return m[i]; } }catch(e){} return null; }
 function cropHTML(s){
-  const mm=String(s.h||'').match(/(\d+\.\d+)/); if(!mm) return '';
+  /* section headings may number the exercise in Arabic-Indic digits (٥.٣) */
+  const hh=String(s.h||'').replace(/[\u0660-\u0669]/g,d=>String(d.charCodeAt(0)-0x0660));
+  const mm=hh.match(/(\d+\.\d+)/); if(!mm) return '';
   const c=cropFor(mm[1]); if(!c) return '';
   const imgs=c.imgs||[c.img], ws=c.w||[0];
   let im='';
