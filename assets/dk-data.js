@@ -18,7 +18,9 @@ window.DK = {
     { n: 8, title: "Talking about your things", lessons: [ { id: "dk-08", title: "Talking about your things", pages: [32,33,34,35] } ] },
     { n: 9, title: "Jobs", lessons: [ { id: "dk-09", title: "Jobs", pages: [36,37] } ] },
     { n: 10, title: "Talking about your job", lessons: [ { id: "dk-10", title: "Talking about your job", pages: [38,39,40,41] } ] },
-    { n: 11, soon: true, title: "باقي الوحدات (١١–٤٨)" }
+    { n: 11, title: "Telling the time", lessons: [ { id: "dk-11", title: "Telling the time", pages: [42,43] } ] },
+    { n: 12, title: "Daily routines", lessons: [ { id: "dk-12", title: "Daily routines", pages: [44,45] } ] },
+    { n: 13, soon: true, title: "باقي الوحدات (١٣–٤٨)" }
   ],
   papers: []
 };

@@ -189,3 +189,6 @@ html body #player .pl-text>div:first-child{font-weight:800;color:#44586B}
 
 /* one counter only: the «كارت ١ من ٤٩» chip above the card */
 html body #player .pl-top .pl-count{display:none!important}
+
+/* DK: the «عربي ⬇» jump button is an adab leftover; every unit looks the same without it */
+html body #player .pl-ar{display:none!important}
