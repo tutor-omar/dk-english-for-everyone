@@ -133,3 +133,14 @@ html[data-skin="comic"] .pl-ex-en{border:3px solid #141414}
 .pl-offbtn:disabled{opacity:.6;cursor:default}
 .pl-offbtn:hover{border-color:var(--dk-blue,#0088D0);color:var(--dk-blue-d,#0069A8)}
 @media (max-width:420px){.pl-offrow{justify-content:center}.pl-offbtn{font-size:13px;padding:8px 12px}}
+
+/* ---------- wide screens: one header row, one chips row ---------- */
+@media (min-width:701px){
+  .dk-top .wrap{flex-wrap:nowrap!important;gap:14px;min-height:64px}
+  .dk-logo{flex:0 0 auto}
+  .dk-nav{flex:0 0 auto;flex-wrap:nowrap!important;margin-inline-start:0}
+  .dk-search{flex:1 1 320px;max-width:460px;margin-inline-start:auto}
+  .dk-setbtn{flex:0 0 auto}
+}
+.dk-prow{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.dk-prow .dk-pc{flex:0 0 auto}
