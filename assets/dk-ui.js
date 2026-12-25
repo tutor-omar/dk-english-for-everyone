@@ -104,7 +104,16 @@
   function arNum(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]});}
   function dkSetInit(){
     var K='dk_site_zoom';
-    var z=Math.min(1.4,parseFloat(localStorage.getItem(K))||1);
+    /* one zoom value, several keys: the legacy settings widget in app.js stores
+       LS_KEY+':site_zoom' while the DK header stored 'dk_site_zoom'. Read them
+       all and write them all so the two never disagree again. */
+    function zkeys(){ var a=[K,'site_zoom'];
+      try{ for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i);
+        if(/site_zoom$/.test(k)&&a.indexOf(k)<0) a.push(k); } }catch(e){}
+      return a; }
+    function zsave(v){ zkeys().forEach(function(k){ try{ localStorage.setItem(k,String(v)); }catch(e){} }); }
+    function zread(){ var ks=zkeys(); for(var i=0;i<ks.length;i++){ var v=parseFloat(localStorage.getItem(ks[i])); if(v) return Math.min(1.4,Math.max(.8,v)); } return 1; }
+    var z=zread(); zsave(z);
     function ap(){document.documentElement.style.zoom=(z===1?'':String(z));var v=document.getElementById('dk-zval');if(v)v.textContent=arNum(Math.round(z*100))+'٪';}
     ap();
     var b=document.getElementById('dk-setbtn'),p=document.getElementById('dk-setpanel');
@@ -130,7 +139,7 @@
         var d=x.getAttribute('data-z');
         if(d==='+')z=Math.min(1.4,z+0.1); else if(d==='-')z=Math.max(0.8,z-0.1); else z=1;
         z=Math.round(z*100)/100;
-        try{localStorage.setItem(K,String(z))}catch(e){}
+        zsave(z);
         ap();
       };
     });
@@ -138,7 +147,22 @@
 })();
 
 /* DK: the adab band sets its colour inline; force DK blue and keep it forced */
-(function(){function fix(){var lh=document.getElementById('lhead');if(!lh)return;var cur=getComputedStyle(lh).backgroundColor;if(cur==='rgb(0, 136, 208)'&&!document.documentElement.hasAttribute('data-skin'))return;lh.style.setProperty('background','var(--dk-blue,#0088D0)','important');lh.style.setProperty('background-image','none','important');lh.style.setProperty('color','var(--dk-on-blue,#fff)','important');}
+(function(){var busy=false, want=null;
+/* Expected band colour for the active theme, measured once on a probe element
+   (comparing inline strings is unreliable once var() is involved). */
+function expected(){ if(want) return want;
+  var p=document.createElement('span');
+  p.style.cssText='position:absolute;left:-9999px;top:0;width:1px;height:1px;background:var(--dk-blue,#0088D0)';
+  document.body.appendChild(p); want=getComputedStyle(p).backgroundColor; p.remove(); return want; }
+function fix(){ var lh=document.getElementById('lhead'); if(!lh||busy) return;
+  /* idempotent: stop as soon as the band already paints the theme blue, otherwise
+     the MutationObserver below re-fires on its own write and the page locks up. */
+  if(getComputedStyle(lh).backgroundColor===expected()) return;
+  busy=true;
+  try{ lh.style.setProperty('background','var(--dk-blue,#0088D0)','important');
+       lh.style.setProperty('background-image','none','important');
+       lh.style.setProperty('color','var(--dk-on-blue,#fff)','important'); }
+  finally{ busy=false; } }
 function go(){fix();var lh=document.getElementById('lhead');if(lh&&window.MutationObserver)new MutationObserver(fix).observe(lh,{attributes:true,attributeFilter:['style']});}
 if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);})();
 
@@ -356,7 +380,11 @@ if(document.readyState!=='loading')go();else document.addEventListener('DOMConte
         if(cur!==lastI){ lastI=cur; seen[cur]=1; try{ localStorage.setItem(KEY,JSON.stringify(seen)); }catch(e){} }
         if(p!==lastP){ lastP=p;
           chips.forEach(function(b,k){ b.classList.toggle('on',k===p); b.setAttribute('aria-current',k===p?'true':'false'); });
-          var cb=chips[p]; if(cb&&cb.scrollIntoView){ try{ cb.scrollIntoView({block:'nearest',inline:'center'}); }catch(e){} }
+          /* scroll the chip row sideways only: scrollIntoView also scrolls the
+             page vertically, which pushed the header off screen at 130% zoom */
+          var cb=chips[p];
+          if(cb){ try{ var box=cb.parentNode;
+            if(box&&box.scrollWidth>box.clientWidth){ box.scrollLeft=cb.offsetLeft-box.clientWidth/2+cb.clientWidth/2; } }catch(e){} }
         }
       }
       chips.forEach(function(b){
