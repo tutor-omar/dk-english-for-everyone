@@ -489,9 +489,10 @@
     return out;
   }
 
-  function plan(steps, lessonId) {
+  function plan(steps, lessonId, rnd) {
     if (!steps || !steps.length) return [];
-    var rnd = mulberry32(hash(String(lessonId || 'dk')) || 7);
+    /* بذرة جديدة كل مرة: كانت ثابتة (hash(lessonId)) فاللعبة كانت بتتكرر حرفيًا. */
+    if (!rnd) rnd = mulberry32((Date.now() ^ hash(String(lessonId || 'dk'))) >>> 0);
     var parts = splitParts(steps);
 
     var allCards = [];
@@ -644,10 +645,9 @@
     opts = opts || {};
     opts.steps = opts.steps || window.__plSteps || window.STEPS || [];
     opts.lessonId = opts.lessonId || window.LESSON_ID || '';
-    var rounds = plan(opts.steps, opts.lessonId);
+    var rnd = mulberry32(((Date.now() % 1e9) ^ hash(opts.lessonId || '')) >>> 0);
+    var rounds = plan(opts.steps, opts.lessonId, rnd);
     if (!rounds.length) return null;
-
-    var rnd = mulberry32((Date.now() % 1e9) ^ hash(opts.lessonId || ''));
     var state = {
       i: 0, score: 0, streak: 0, firstTry: 0, answered: 0, scored: 0,
       queue: rounds.slice(), done: [], picked: null, revealed: false, requeued: {}
