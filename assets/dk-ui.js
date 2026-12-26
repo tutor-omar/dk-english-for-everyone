@@ -239,6 +239,18 @@ if(document.readyState!=='loading')go();else document.addEventListener('DOMConte
       var rail=document.createElement('button'); rail.type='button'; rail.className='dk-bk-rail';
       rail.innerHTML='صفحة الدرس'; rail.setAttribute('aria-label','افتح صفحة الدرس');
       document.body.appendChild(rail); document.body.classList.add('has-rail');
+      /* حماية ٢٧٢: لو الدرس مفيهوش صفحة متاحة فعلاً، تاب صفحة الدرس كله يتشال */
+      (function(){
+        var probe=new Image();
+        probe.onerror=function(){
+          try{ if(pane.parentNode) pane.parentNode.removeChild(pane); }catch(e){}
+          try{ if(rail.parentNode) rail.parentNode.removeChild(rail); }catch(e){}
+          document.body.classList.remove('has-rail');
+          var c=document.getElementById('dk-bk-chip'); if(c&&c.parentNode) c.parentNode.removeChild(c);
+          window.__dkNoPages=id;
+        };
+        probe.src=src(pages[0]);
+      })();
 
       /* ---- full-screen reader ---- */
       var fs=document.createElement('div'); fs.className='dk-bk-fs'; fs.id='dkb-fs'; fs.hidden=true;
@@ -407,7 +419,9 @@ if(document.readyState!=='loading')go();else document.addEventListener('DOMConte
       var row=''; /* شريحة صفحة الدرس بتتحط الأول في آخر الدالة */
       for(var q=0;q<parts.length;q++) row+='<button type="button" class="dk-pc" data-k="'+parts[q].k+'">'+parts[q].label+'</button>';
       /* لعبة الكلمات بقت كارت حقيقي جوه كارت النهاية — مفيش شريحة هنا */
-      row='<button type="button" class="dk-pc dk-bk-chip" id="dk-bk-chip">صفحة الدرس</button>'+row;
+      var lid=(location.search.match(/[?&]id=([^&]+)/)||[])[1]||''; lid=lid?decodeURIComponent(lid):'';
+      var hasPg=false; ((window.DK||{}).units||[]).forEach(function(u){(u.lessons||[]).forEach(function(l){ if(l.id===lid&&l.pages&&l.pages.length) hasPg=true; });});
+      if(hasPg) row='<button type="button" class="dk-pc dk-bk-chip" id="dk-bk-chip">صفحة الدرس</button>'+row;
       host.innerHTML='<div class="dk-prow" id="dk-prow">'+row+'</div>';
       player.parentNode.insertBefore(host,player);
 
