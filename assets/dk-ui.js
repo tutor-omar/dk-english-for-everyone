@@ -238,7 +238,12 @@ if(document.readyState!=='loading')go();else document.addEventListener('DOMConte
         'background:linear-gradient(100deg,#eef3f7 30%,#f9fcfe 50%,#eef3f7 70%);background-size:200% 100%;animation:dkb-shine 1.4s linear infinite;'+
         'color:#44607a;font-weight:800;font-size:15px;text-align:center;padding:20px}'+
         '.dk-bk-load i{width:26px;height:26px;border-radius:50%;border:3px solid #cfe0ee;border-top-color:#0069A8;display:block;animation:dkb-spin .9s linear infinite}'+
-        '.dk-bk-load small{font-weight:600;font-size:13px;color:#6b8399}</style>'+
+        '.dk-bk-load small{font-weight:600;font-size:13px;color:#6b8399}'+
+        '@media (max-width:999px){'+
+          'html body .dk-bk-pane{height:auto !important;max-height:100vh !important;top:0 !important;bottom:auto !important}'+
+          'html body .dk-bk-pane .dk-book-stage{flex:0 0 auto !important;height:auto !important;max-height:none !important;display:block !important;overflow:visible !important}'+
+          'html body .dk-bk-pane .dk-book-stage img{width:100% !important;height:auto !important;max-height:none !important;max-width:none !important;object-fit:contain !important}'+
+        '}</style>'+
         '<div class="dk-book-stage" id="dkb-stage" style="position:relative"><img id="dkb-img" alt="صفحة من كتاب DK" decoding="async">'+
         '<div class="dk-bk-load" id="dkb-load"><i></i><span>بتحمّل صفحة الكتاب…</span><small>الصورة كبيرة، ثانية وتظهر</small></div></div>';
       document.body.appendChild(pane);
@@ -276,8 +281,8 @@ if(document.readyState!=='loading')go();else document.addEventListener('DOMConte
       function prefetch(k){ [k+1,k-1].forEach(function(j){ if(j>=0&&j<pages.length){ var im=new Image(); im.decoding='async'; im.src=srcSmall(pages[j]); } }); }
       function show(n){ if(n<0||n>=pages.length) return; i=n;
         if(loadEl){ loadEl.style.display='flex'; loadEl.innerHTML='<i></i><span>بتحمّل صفحة الكتاب…</span><small>الصورة كبيرة، ثانية وتظهر</small>'; }
-        img.style.visibility='hidden'; img.dataset.fb='';
-        img.onload=function(){ if(loadEl) loadEl.style.display='none'; img.style.visibility=''; prefetch(i); };
+        img.style.visibility='hidden'; img.dataset.fb=''; st.style.minHeight='62vh';
+        img.onload=function(){ if(loadEl) loadEl.style.display='none'; img.style.visibility=''; st.style.minHeight=''; prefetch(i); };
         img.onerror=function(){ if(img.dataset.fb!=='1'){ img.dataset.fb='1'; img.src=srcBig(pages[i]); return; }
           if(loadEl){ loadEl.innerHTML='<span>الصفحة مش راضية تتحمّل. اضغط «التالية» وحاول تاني.</span>'; } };
         img.src=srcSmall(pages[i]);
