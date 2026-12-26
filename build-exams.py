@@ -17,6 +17,115 @@ PIC = {
 
 AUX = ('is','are','was','were','am','has','have','had','do','does','did','can','will')
 # أسئلة مكتوبة بإيد من محتوى الوحدة نفسها (مش من تمرين موجود)
+# صور أسئلة ملهاش «Picture N» في نصها — مربوطة بكارت الدرس مباشرة (من صفحات الكتاب)
+AU_MAP = {
+    ('dk-01', 18): {'id': 'u1-5-1-uk', 'f': 'u1/b1_c_1_5_1_uk.mp3', 's': 0, 'e': 4.7},
+    ('dk-01', 19): {'id': 'u1-5-2-us', 'f': 'u1/b1_c_1_5_2_us.mp3', 's': 0, 'e': 6.03},
+    ('dk-01', 20): {'id': 'u1-5-3-us', 'f': 'u1/b1_c_1_5_3_us.mp3', 's': 0, 'e': 3.21},
+    ('dk-01', 21): {'id': 'u1-5-4-uk', 'f': 'u1/b1_c_1_5_4_uk.mp3', 's': 0, 'e': 6.3},
+    ('dk-01', 22): {'id': 'u1-5-5-uk', 'f': 'u1/b1_c_1_5_5_uk.mp3', 's': 0, 'e': 5.62},
+    ('dk-01', 23): {'id': 'u1-5-6-us', 'f': 'u1/b1_c_1_5_6_us.mp3', 's': 0, 'e': 2.30},
+    ('dk-02', 3): {'id': 'u2-1-argentina-us', 'f': 'u2/b1_c_2_1_argentina_us.mp3', 's': 0, 'e': 2.48},
+    ('dk-02', 4): {'id': 'u2-1-austria-us', 'f': 'u2/b1_c_2_1_austria_us.mp3', 's': 0, 'e': 1.33},
+    ('dk-02', 5): {'id': 'u2-1-canada-us', 'f': 'u2/b1_c_2_1_canada_us.mp3', 's': 0, 'e': 1.93},
+    ('dk-02', 6): {'id': 'u2-1-czechrepublic-us', 'f': 'u2/b1_c_2_1_czechrepublic_us.mp3', 's': 0, 'e': 2.38},
+    ('dk-02', 7): {'id': 'u2-1-france-us', 'f': 'u2/b1_c_2_1_france_us.mp3', 's': 0, 'e': 2.06},
+    ('dk-02', 8): {'id': 'u2-1-greece-us', 'f': 'u2/b1_c_2_1_greece_us.mp3', 's': 0, 'e': 2.12},
+    ('dk-02', 9): {'id': 'u2-1-indonesia-us', 'f': 'u2/b1_c_2_1_indonesia_us.mp3', 's': 0, 'e': 2.43},
+    ('dk-02', 10): {'id': 'u2-1-mexico-us', 'f': 'u2/b1_c_2_1_mexico_us.mp3', 's': 0, 'e': 2.19},
+    ('dk-02', 11): {'id': 'u2-1-netherlands-us', 'f': 'u2/b1_c_2_1_netherlands_us.mp3', 's': 0, 'e': 2.30},
+    ('dk-02', 12): {'id': 'u2-1-pakistan-us', 'f': 'u2/b1_c_2_1_pakistan_us.mp3', 's': 0, 'e': 2.38},
+    ('dk-02', 13): {'id': 'u2-1-poland-us', 'f': 'u2/b1_c_2_1_poland_us.mp3', 's': 0, 'e': 1.91},
+    ('dk-02', 14): {'id': 'u2-1-republicofireland-us', 'f': 'u2/b1_c_2_1_republicofireland_us.mp3', 's': 0, 'e': 3.45},
+    ('dk-02', 15): {'id': 'u2-1-singapore-us', 'f': 'u2/b1_c_2_1_singapore_us.mp3', 's': 0, 'e': 2.33},
+    ('dk-02', 16): {'id': 'u2-1-southafrica-us', 'f': 'u2/b1_c_2_1_southafrica_us.mp3', 's': 0, 'e': 2.66},
+    ('dk-02', 17): {'id': 'u2-1-spain-us', 'f': 'u2/b1_c_2_1_spain_us.mp3', 's': 0, 'e': 2.06},
+    ('dk-02', 18): {'id': 'u2-1-thailand-us', 'f': 'u2/b1_c_2_1_thailand_us.mp3', 's': 0, 'e': 2.14},
+    ('dk-02', 19): {'id': 'u2-1-unitedarabemirates-us', 'f': 'u2/b1_c_2_1_unitedarabemirates_us.mp3', 's': 0, 'e': 5.9},
+    ('dk-02', 20): {'id': 'u2-1-unitedstatesoamerica-us', 'f': 'u2/b1_c_2_1_unitedstatesoamerica_us.mp3', 's': 0, 'e': 5.3},
+    ('dk-02', 24): {'id': 'u2-2-american-uk', 'f': 'u2/b1_c_2_2_american_uk.mp3', 's': 0, 'e': 2.14},
+    ('dk-02', 25): {'id': 'u2-2-canadian-uk', 'f': 'u2/b1_c_2_2_canadian_uk.mp3', 's': 0, 'e': 2.14},
+    ('dk-02', 26): {'id': 'u2-2-mexican-uk', 'f': 'u2/b1_c_2_2_mexican_uk.mp3', 's': 0, 'e': 2.14},
+    ('dk-02', 27): {'id': 'u2-2-brazilian-uk', 'f': 'u2/b1_c_2_2_brazilian_uk.mp3', 's': 0, 'e': 2.3},
+    ('dk-02', 28): {'id': 'u2-2-argentinian-uk', 'f': 'u2/b1_c_2_2_argentinian_uk.mp3', 's': 0, 'e': 2.56},
+    ('dk-02', 29): {'id': 'u2-2-british-uk', 'f': 'u2/b1_c_2_2_british_uk.mp3', 's': 0, 'e': 2.04},
+    ('dk-02', 30): {'id': 'u2-2-french-uk', 'f': 'u2/b1_c_2_2_french_uk.mp3', 's': 0, 'e': 2.14},
+    ('dk-02', 31): {'id': 'u2-2-russian-uk', 'f': 'u2/b1_c_2_2_russian_uk.mp3', 's': 0, 'e': 1.99},
+    ('dk-02', 32): {'id': 'u2-2-spanish-uk', 'f': 'u2/b1_c_2_2_spanish_uk.mp3', 's': 0, 'e': 2.12},
+    ('dk-02', 33): {'id': 'u2-2-portuguese-uk', 'f': 'u2/b1_c_2_2_portuguese_uk.mp3', 's': 0, 'e': 2.38},
+    ('dk-03', 10): {'id': 'u3-4-one-uk', 'f': 'u3/b1_c_3_4_one_uk.mp3', 's': 0, 'e': 1.78},
+    ('dk-03', 11): {'id': 'u3-4-four-uk', 'f': 'u3/b1_c_3_4_four_uk.mp3', 's': 0, 'e': 1.67},
+    ('dk-03', 12): {'id': 'u3-4-seven-uk', 'f': 'u3/b1_c_3_4_seven_uk.mp3', 's': 0, 'e': 1.96},
+    ('dk-03', 13): {'id': 'u3-4-ten-uk', 'f': 'u3/b1_c_3_4_ten_uk.mp3', 's': 0, 'e': 1.83},
+    ('dk-03', 14): {'id': 'u3-4-thirteen-uk', 'f': 'u3/b1_c_3_4_thirteen_uk.mp3', 's': 0, 'e': 2.06},
+    ('dk-03', 15): {'id': 'u3-4-sixteen-uk', 'f': 'u3/b1_c_3_4_sixteen_uk.mp3', 's': 0, 'e': 2.14},
+    ('dk-03', 16): {'id': 'u3-4-nineteen-uk', 'f': 'u3/b1_c_3_4_nineteen_uk.mp3', 's': 0, 'e': 2.19},
+    ('dk-03', 17): {'id': 'u3-4-twentytwo-uk', 'f': 'u3/b1_c_3_4_twentytwo_uk.mp3', 's': 0, 'e': 2.22},
+    ('dk-03', 18): {'id': 'u3-4-fifty-uk', 'f': 'u3/b1_c_3_4_fifty_uk.mp3', 's': 0, 'e': 1.96},
+    ('dk-03', 19): {'id': 'u3-4-eighty-uk', 'f': 'u3/b1_c_3_4_eighty_uk.mp3', 's': 0, 'e': 1.83},
+    ('dk-03', 42): {'id': 'u3-8-1-us', 'f': 'u3/b1_c_3_8_1_us.mp3', 's': 0, 'e': 3.84},
+    ('dk-03', 43): {'id': 'u3-8-2-us', 'f': 'u3/b1_c_3_8_2_us.mp3', 's': 0, 'e': 5.15},
+    ('dk-03', 44): {'id': 'u3-8-3-uk', 'f': 'u3/b1_c_3_8_3_uk.mp3', 's': 0, 'e': 4.26},
+    ('dk-03', 45): {'id': 'u3-8-4-uk', 'f': 'u3/b1_c_3_8_4_uk.mp3', 's': 0, 'e': 5.15},
+    ('dk-03', 46): {'id': 'u3-8-5-us', 'f': 'u3/b1_c_3_8_5_us.mp3', 's': 0, 'e': 5.8},
+    ('dk-03', 47): {'id': 'u3-8-6-uk', 'f': 'u3/b1_c_3_8_6_uk.mp3', 's': 0, 'e': 6.97},
+    ('dk-03', 48): {'id': 'u3-8-7-uk', 'f': 'u3/b1_c_3_8_7_uk.mp3', 's': 0, 'e': 6.64},
+    ('dk-21', 59): {'id': 'u21-11-1-uk', 'f': 'u21/b1_c_21_11_1_uk.mp3', 's': 0, 'e': 16.67},
+    ('dk-21', 60): {'id': 'u21-11-2-us', 'f': 'u21/b1_c_21_11_2_us.mp3', 's': 0, 'e': 19.17},
+    ('dk-21', 61): {'id': 'u21-11-3-us', 'f': 'u21/b1_c_21_11_3_us.mp3', 's': 0, 'e': 22.54},
+    ('dk-21', 62): {'id': 'u21-11-4-us', 'f': 'u21/b1_c_21_11_4_us.mp3', 's': 0, 'e': 16.67},
+    ('dk-24', 22): {'id': 'u24-4-1-us', 'f': 'u24/b1_c_24_4_1_us.mp3', 's': 0, 'e': 6.74},
+    ('dk-24', 23): {'id': 'u24-4-2-us', 'f': 'u24/b1_c_24_4_2_us.mp3', 's': 0, 'e': 13.98},
+    ('dk-24', 24): {'id': 'u24-4-3-uk', 'f': 'u24/b1_c_24_4_3_uk.mp3', 's': 0, 'e': 5.07},
+    ('dk-24', 25): {'id': 'u24-4-4-us', 'f': 'u24/b1_c_24_4_4_us.mp3', 's': 0, 'e': 8.33},
+}
+
+PIC_Q = {
+    ('dk-25', 16): 'assets/img/u25/house-busy.jpg',
+    ('dk-25', 18): 'assets/img/u25/house-horrible.jpg',
+    ('dk-25', 19): 'assets/img/u25/house-beautiful.jpg',
+    # ٢٤.٤ — اسمع وطابق الأماكن: الصور المرقّمة (١–٤) والمحروف (A–E) من صفحة ٨٩
+    ('dk-24', 22): 'assets/img/u24/match24-4.jpg',
+    ('dk-24', 23): 'assets/img/u24/match24-4.jpg',
+    ('dk-24', 24): 'assets/img/u24/match24-4.jpg',
+    ('dk-24', 25): 'assets/img/u24/match24-4.jpg',
+}
+
+# نصوص أسئلة اتصلّحت من الكتاب (كارت الدرس → نص السؤال)
+STEM_FIX = {
+    # ٢٣ — الأمر من المصدر (صفحة ٨٤: 23.1 / 23.2 / 23.3)
+    ('dk-23', 4):  '<div class="ex-qt"><span dir="rtl">حوّل المصدر لأمر:</span> <bdi dir="ltr">to stop</bdi></div>',
+    ('dk-23', 5):  '<div class="ex-qt"><span dir="rtl">حوّل المصدر لأمر:</span> <bdi dir="ltr">to help</bdi></div>',
+    ('dk-23', 8):  '<div class="ex-qt"><span dir="rtl">حوّل المصدر لأمر:</span> <bdi dir="ltr">to be careful</bdi></div>',
+    ('dk-23', 9):  '<div class="ex-qt"><span dir="rtl">حوّل المصدر لأمر:</span> <bdi dir="ltr">to give that to me</bdi></div>',
+    # ٢٣ — النفي (صفحة ٨٧: 23.8 / 23.9)
+    ('dk-23', 58): '<div class="ex-qt"><span dir="rtl">حوّلها لنفي:</span> <bdi dir="ltr">turn right</bdi></div>',
+    ('dk-23', 59): '<div class="ex-qt"><span dir="rtl">حوّلها لنفي:</span> <bdi dir="ltr">go straight ahead</bdi></div>',
+    ('dk-23', 62): '<div class="ex-qt"><span dir="rtl">حوّلها لنفي:</span> <bdi dir="ltr">eat that cake</bdi></div>',
+    ('dk-23', 63): '<div class="ex-qt"><span dir="rtl">حوّلها لنفي:</span> <bdi dir="ltr">sit there</bdi></div>',
+    # ٢٣ — الاتجاهات: النص العربي بيقول المطلوب، والبلانك اللي قدامه مالوش لازمة
+    ('dk-23', 23): '<div class="ex-qt"><span dir="rtl">اختار التعبير الصح: تمشي على طول</span></div>',
+    ('dk-23', 24): '<div class="ex-qt"><span dir="rtl">اختار التعبير الصح: تلف يمين</span></div>',
+    # ٢٤ — طابق المكان اللي اتقال (صفحة ٨٩)
+    ('dk-24', 22): '<div class="ex-qt"><span dir="rtl">جملة ١ — اختار المكان اللي اتقال:</span></div>',
+    ('dk-24', 23): '<div class="ex-qt"><span dir="rtl">جملة ٢ — اختار المكان اللي اتقال:</span></div>',
+    ('dk-24', 24): '<div class="ex-qt"><span dir="rtl">جملة ٣ — اختار المكان اللي اتقال:</span></div>',
+    ('dk-24', 25): '<div class="ex-qt"><span dir="rtl">جملة ٤ — اختار المكان اللي اتقال:</span></div>',
+    # ٦ — الملكية: المؤشر بقى عربي، فالإنجليزي مبقاش فيه الإجابة
+    ('dk-06', 37): '<div class="ex-qt"><bdi dir="ltr">This is ___ house.</bdi> <span dir="rtl">البيت بتاع ولاد خالتها — حطّ الملكية صح:</span></div>',
+}
+
+# أسئلة اتشالت: مفيش صورة تصلح ليها أو مش ممكن تتحل زي ما هي
+DROP_Q = {
+    ('dk-10', 47),   # «What number is picture C?» — محتاج تسجيل 10.9 كامل (٦ مقاطع) مش موجود كمقطع واحد
+    # ١٧.٥ — «which picture — A or B?» الكتاب فيه صورتين بس، والخيار التالت كان متكمّل من برّه السؤال
+    ('dk-17', 18), ('dk-17', 19), ('dk-17', 20),
+    ('dk-17', 21), ('dk-17', 22), ('dk-17', 23),
+}
+
+# أسئلة اتصلّحت من الكتاب ولازم تظهر في ورقة وحدتها (مش تسيب مكانها للترتيب الثابت)
+PINNED = {('dk-25', 16), ('dk-25', 18), ('dk-25', 19), ('dk-24', 22), ('dk-21', 61)}
+
 def _oe(x):
     return '<span class="bi-oe" dir="ltr"><span dir="ltr" style="unicode-bidi:isolate">' + x + '</span></span>'
 
@@ -35,6 +144,63 @@ EXTRA_QS = {
          'o': ['night', 'morning', 'afternoon']},
     ],
 }
+
+
+# صوت أسئلة الاستماع في الامتحانات (سؤال → مقطع من ملف موجود في الريبو)
+
+# نصوص أسئلة اتصلّحت من الكتاب (كارت الدرس → نص السؤال)
+STEM_FIX = {
+    # ٢٣ — الأمر من المصدر (صفحة ٨٤: 23.1 / 23.2 / 23.3)
+    ('dk-23', 4):  '<div class="ex-qt"><span dir="rtl">حوّل المصدر لأمر:</span> <bdi dir="ltr">to stop</bdi></div>',
+    ('dk-23', 5):  '<div class="ex-qt"><span dir="rtl">حوّل المصدر لأمر:</span> <bdi dir="ltr">to help</bdi></div>',
+    ('dk-23', 8):  '<div class="ex-qt"><span dir="rtl">حوّل المصدر لأمر:</span> <bdi dir="ltr">to be careful</bdi></div>',
+    ('dk-23', 9):  '<div class="ex-qt"><span dir="rtl">حوّل المصدر لأمر:</span> <bdi dir="ltr">to give that to me</bdi></div>',
+    # ٢٣ — النفي (صفحة ٨٧: 23.8 / 23.9)
+    ('dk-23', 58): '<div class="ex-qt"><span dir="rtl">حوّلها لنفي:</span> <bdi dir="ltr">turn right</bdi></div>',
+    ('dk-23', 59): '<div class="ex-qt"><span dir="rtl">حوّلها لنفي:</span> <bdi dir="ltr">go straight ahead</bdi></div>',
+    ('dk-23', 62): '<div class="ex-qt"><span dir="rtl">حوّلها لنفي:</span> <bdi dir="ltr">eat that cake</bdi></div>',
+    ('dk-23', 63): '<div class="ex-qt"><span dir="rtl">حوّلها لنفي:</span> <bdi dir="ltr">sit there</bdi></div>',
+    # ٢٣ — الاتجاهات: النص العربي بيقول المطلوب، والبلانك اللي قدامه مالوش لازمة
+    ('dk-23', 23): '<div class="ex-qt"><span dir="rtl">اختار التعبير الصح: تمشي على طول</span></div>',
+    ('dk-23', 24): '<div class="ex-qt"><span dir="rtl">اختار التعبير الصح: تلف يمين</span></div>',
+    # ٢٤ — طابق المكان اللي اتقال (صفحة ٨٩)
+    ('dk-24', 22): '<div class="ex-qt"><span dir="rtl">جملة ١ — اختار المكان اللي اتقال:</span></div>',
+    ('dk-24', 23): '<div class="ex-qt"><span dir="rtl">جملة ٢ — اختار المكان اللي اتقال:</span></div>',
+    ('dk-24', 24): '<div class="ex-qt"><span dir="rtl">جملة ٣ — اختار المكان اللي اتقال:</span></div>',
+    ('dk-24', 25): '<div class="ex-qt"><span dir="rtl">جملة ٤ — اختار المكان اللي اتقال:</span></div>',
+    # ٦ — الملكية: المؤشر بقى عربي، فالإنجليزي مبقاش فيه الإجابة
+    ('dk-06', 37): '<div class="ex-qt"><bdi dir="ltr">This is ___ house.</bdi> <span dir="rtl">البيت بتاع ولاد خالتها — حطّ الملكية صح:</span></div>',
+}
+
+# أسئلة اتشالت: مفيش صورة تصلح ليها أو مش ممكن تتحل زي ما هي
+DROP_Q = {
+    ('dk-10', 47),   # «What number is picture C?» — محتاج تسجيل 10.9 كامل (٦ مقاطع) مش موجود كمقطع واحد
+    # ١٧.٥ — «which picture — A or B?» الكتاب فيه صورتين بس، والخيار التالت كان متكمّل من برّه السؤال
+    ('dk-17', 18), ('dk-17', 19), ('dk-17', 20),
+    ('dk-17', 21), ('dk-17', 22), ('dk-17', 23),
+}
+
+def _oe(x):
+    return '<span class="bi-oe" dir="ltr"><span dir="ltr" style="unicode-bidi:isolate">' + x + '</span></span>'
+
+EXTRA_QS = {
+    'dk-07': [
+        {'i': 900, 'a': 0,
+         'q': '<div class="ex-qt">You use it to call someone. It is a \u2026 <span dir="rtl">إيه اللي بتستخدمه عشان تكلم حد؟</span></div>',
+         'o': ['phone', 'mirror', 'keys']},
+    ],
+    'dk-12': [
+        {'i': 900, 'a': 0,
+         'q': '<div class="ex-qt">12 pm, in the middle of the day, is called \u2026 <span dir="rtl">١٢ الضهر في نص اليوم اسمه إيه؟</span></div>',
+         'o': ['noon', 'dusk', 'dawn']},
+        {'i': 901, 'a': 0,
+         'q': '<div class="ex-qt">It is dark and you are in bed. It is \u2026 <span dir="rtl">وقت الليل وإنت نايم، الوقت ده اسمه؟</span></div>',
+         'o': ['night', 'morning', 'afternoon']},
+    ],
+}
+
+
+# صوت أسئلة الاستماع في الامتحانات (سؤال → مقطع من ملف موجود في الريبو)
 
 def pic_frame(qtext):
     m = re.search(r'Picture\s*\d+\s*[:：]?\s*', qtext, re.I) or re.search(r'صورة\s*[٠-٩\d]+\s*[:：]?\s*', qtext)
@@ -142,6 +308,8 @@ def candidates(lid, cards, dropped):
     out = []
     for i, c in enumerate(cards):
         if c.get('t') not in ('mc', 'tf'): continue
+        if (lid, i) in DROP_Q: continue
+        if (lid, i) in STEM_FIX: c = dict(c, q=STEM_FIX[(lid, i)])
         opts = c.get('opts') if c.get('t') == 'mc' else (c.get('tfo') or ['صح', 'غلط'])
         if not opts or len(opts) < 2: continue
         a = c.get('ans')
@@ -164,6 +332,8 @@ def candidates(lid, cards, dropped):
             keep = frame and ts[a].lower() not in frame.lower() and len(frame.split()) <= 8
             body = ('صورة — <span dir="ltr" style="unicode-bidi:isolate">%s</span>' % frame) if keep else p['ask']
             q = '<div class="ex-qt">' + body + '</div>'
+        if (lid, i) in PIC_Q:
+            img = PIC_Q[(lid, i)]
         # الخيارات اللي بتبدأ بفعل مساعد ناقص: نكمّل الفاعل من نص السؤال
         subj = subject_before_blank(txt(q))
         if not subj and any(needs_subject(t) for t in ts):
@@ -218,14 +388,22 @@ def candidates(lid, cards, dropped):
                 dropped.append((lid, i, 'الإجابة مكتوبة في نص السؤال')); continue
         ex = c.get('ex')
         q = sanitize_paths(q); img = sanitize_paths(img)
+        au = AU_MAP.get((lid, i))
         opts_final = [sanitize_paths(o) for o in opts_final]
-        out.append({'l': lid, 'i': i, 'q': q, 'img': img, 'o': opts_final, 'a': a,
-                    'x': ex[0] if isinstance(ex, list) and ex else None})
+        rec = {'l': lid, 'i': i, 'q': q, 'img': img, 'o': opts_final, 'a': a,
+               'x': ex[0] if isinstance(ex, list) and ex else None}
+        if au: rec['au'] = au
+        out.append(rec)
     NUMRE = re.compile(r'^(<div[^>]*>)((?:\s*<[^>]+>\s*)*)\s*(?:\d{1,2}\s*[).\-]\s*|[A-Za-z]\s*[).]\s*)')
     for qq in EXTRA_QS.get(lid, []):
         out.append({'l': lid, 'i': qq['i'], 'q': qq['q'], 'img': None,
                     'o': [_oe(x) for x in qq['o']], 'a': qq['a'], 'x': None})
     _nf = 0
+    NUMINLINE = re.compile(r'\s*رقم\s*[٠-٩0-9]+\s*[—–\-]\s*')
+    for q2 in out:
+        if NUMINLINE.search(q2['q']):
+            q2['q'] = NUMINLINE.sub(' ', q2['q'])
+            q2['numfix'] = True; _nf += 1
     NUMSEARCH = re.compile(r'(<div[^>]*>)((?:\s*<[^>]+>\s*)*)\s*(?:\d{1,2}\s*[).\-]\s*|[A-Za-z]\s*[).]\s*)')
     for q2 in out:
         m3 = NUMSEARCH.search(q2['q'])
@@ -287,19 +465,104 @@ def candidates(lid, cards, dropped):
         kept.append(q2)
     return kept
 
-def paper(pool, n, seed):
-    r = mulberry32(seed)
-    p = pool[:]
-    for i in range(len(p) - 1, 0, -1):
-        j = int(r() * (i + 1)); p[i], p[j] = p[j], p[i]
+def fnv(s):
+    """هاش ثابت للنص — نفس المفتاح دايمًا، مش بيتأثر بترتيب القايمة."""
+    h = 2166136261
+    for b in str(s).encode('utf-8'):
+        h ^= b
+        h = (h * 16777619) & 0xFFFFFFFF
+    return h
+
+
+def qkey(seed, q):
+    """مفتاح ثابت لكل سؤال: إصلاح سؤال مش بيغيّر ترتيب الباقي."""
+    return fnv('%s|%s|%s' % (seed, q['l'], q['i']))
+
+
+def paper(pool, n, seed, lid=None):
+    """اختيار ثابت: ترتيب بمفتاح لكل سؤال بدل خلط القايمة كلها."""
+    keyed = sorted(pool, key=lambda q: qkey(seed, q))
+    chosen = keyed[:n]
+    if lid:
+        pinned = [q for q in keyed if (lid, q['i']) in PINNED]
+        rest = [q for q in keyed if (lid, q['i']) not in PINNED]
+        chosen = pinned + rest[:max(0, n - len(pinned))]
+        chosen.sort(key=lambda q: qkey(seed, q))
     out = []
-    for q in p[:n]:
-        o = q['o'][:]; idx = list(range(len(o)))
+    for q in chosen:
+        r = mulberry32(fnv('%s|opts|%s|%s' % (seed, q['l'], q['i'])))
+        o = q['o'][:]
+        idx = list(range(len(o)))
         for i in range(len(idx) - 1, 0, -1):
             j = int(r() * (i + 1)); idx[i], idx[j] = idx[j], idx[i]
-        out.append({'q': q['q'], 'img': q['img'], 'o': [o[k] for k in idx],
-                    'a': idx.index(q['a']), 'x': q['x'], 'l': q['l'], 'i': q['i']})
+        rec = {'q': q['q'], 'img': q['img'], 'o': [o[k] for k in idx],
+               'a': idx.index(q['a']), 'x': q['x'], 'l': q['l'], 'i': q['i']}
+        if q.get('au'): rec['au'] = q['au']
+        out.append(rec)
     return out
+
+
+def final_paper(allq, n, seed):
+    """الشامل: سؤال من كل وحدة + سؤالين بصورة + ٣ استماع على الأقل، كله بمفاتيح ثابتة."""
+    keyed = sorted(allq, key=lambda q: qkey(seed, q))
+    picked = []
+    seen = set()
+
+    def take(q):
+        k = (q['l'], q['i'])
+        if k in seen or len(picked) >= n: return False
+        seen.add(k); picked.append(q); return True
+
+    # ١) ضمانات: صورتين + ٣ استماع
+    for q in keyed:
+        if len([x for x in picked if x.get('img')]) >= 2: break
+        if q.get('img'): take(q)
+    for q in keyed:
+        if len([x for x in picked if x.get('au')]) >= 3: break
+        if q.get('au'): take(q)
+    # ٢) سؤال واحد من كل وحدة (بترتيب المفتاح الثابت)
+    by_unit = {}
+    for q in keyed:
+        by_unit.setdefault(q['l'], []).append(q)
+    for lid in sorted(by_unit, key=lambda l: qkey(seed, by_unit[l][0])):
+        if len(picked) >= n: break
+        for q in by_unit[lid]:
+            if take(q): break
+    # ٣) لو لسه فيه مكان، كمّل من الترتيب الثابت
+    for q in keyed:
+        if len(picked) >= n: break
+        take(q)
+    order = {id(q): i for i, q in enumerate(keyed)}
+    picked.sort(key=lambda q: order.get(id(q), 0))
+    out = []
+    for q in picked:
+        r = mulberry32(fnv('%s|opts|%s|%s' % (seed, q['l'], q['i'])))
+        o = q['o'][:]
+        idx = list(range(len(o)))
+        for i in range(len(idx) - 1, 0, -1):
+            j = int(r() * (i + 1)); idx[i], idx[j] = idx[j], idx[i]
+        rec = {'q': q['q'], 'img': q['img'], 'o': [o[k] for k in idx],
+               'a': idx.index(q['a']), 'x': q['x'], 'l': q['l'], 'i': q['i']}
+        if q.get('au'): rec['au'] = q['au']
+        out.append(rec)
+    return out
+
+
+def pic_guard(papers, final):
+    """شرطين دائمين: سؤال بيذكر صورة لازم يكون معاه صورة، وسؤال بيذكر تسجيل لازم يكون معاه مقطع."""
+    bad = []
+    for k in list(papers) + ['final']:
+        P = final if k == 'final' else papers[k]
+        for i, q in enumerate(P, 1):
+            stem = txt(q.get('q'))
+            has_img = bool(q.get('img')) or '<img' in (q.get('q') or '')
+            has_au = bool(q.get('au'))
+            if re.search(r'الصورة|picture', stem, re.I) and not has_img:
+                bad.append((k, i, 'سؤال صورة من غير صورة'))
+            if re.search(r'اسمع|استمع|تسجيل|recording|listen', stem, re.I) and not has_au:
+                bad.append((k, i, 'سؤال استماع من غير مقطع'))
+    return bad
+
 
 def selftest(papers, final):
     """لكل سؤال: النص الصح موجود، الخيارات مختلفة، والصحيح بيتحسب صح والباقي غلط."""
@@ -336,11 +599,12 @@ def main():
     for lid in sorted(L):
         pool = candidates(lid, L[lid], dropped)
         allq += pool
-        data['papers'][lid] = paper(pool, min(10, len(pool)), seed=int(lid.split('-')[1]) * 7919 + 13)
-    data['final'] = paper(allq, 30, seed=20260808)
+        data['papers'][lid] = paper(pool, min(10, len(pool)), seed=int(lid.split('-')[1]) * 7919 + 13, lid=lid)
+    data['final'] = final_paper(allq, 30, seed=20260808)
     open('assets/dk-exams.js', 'w', encoding='utf-8').write(
         'window.DK_EXAMS=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
     rows, ok, bad = selftest(data['papers'], data['final'])
+    gbad = pic_guard(data['papers'], data['final'])
     lines = ['سيلف-تست أوراق الامتحانات', '']
     lines += ['%-7s %-3s %s' % r for r in rows]
     from collections import Counter
@@ -350,11 +614,16 @@ def main():
     lines += ['  %-38s %d' % (k, v) for k, v in cnt.most_common()]
     lines += ['', 'تفصيل كل سؤال اتشال:']
     lines += ['  %s|%s  %s' % d for d in dropped]
+    lines += ['', 'فحص الصورة والتسجيل (شرطين دائمين): %s' % ('نضيف' if not gbad else 'فيه %d مشكلة' % len(gbad))]
+    lines += ['  %s|%s  %s' % g for g in gbad]
     rep = '\n'.join(lines)
     open('/downloads/exam-selftest.txt', 'w', encoding='utf-8').write(rep + '\n')
     print('papers', len(data['papers']), 'questions', sum(len(v) for v in data['papers'].values()),
           'final', len(data['final']), '| self-test ok', ok, 'bad', bad, '| dropped', len(dropped))
     if bad: print('\n'.join(l for l in lines if 'فشل' in l or '؛' in l))
+    if gbad:
+        print('!! فحص الصورة/التسجيل فشل في %d سؤال:' % len(gbad))
+        for g in gbad[:10]: print('   %s|%s  %s' % g)
 
 if __name__ == '__main__':
     main()

@@ -56,6 +56,24 @@
   function wordKey(w) {
     return norm(w).replace(/^(a|an|the) /, '');
   }
+  /* دور على صورة المفردات: الكلمة زي ما هي، أو بديلها، أو أي جزء بعد الشرطة المائلة، أو المفرد */
+  function wgLookup(M, word, alt) {
+    if (!M) return null;
+    var cands = [];
+    function add(w) { if (w && String(w).trim()) cands.push(String(w).trim()); }
+    add(word); add(alt);
+    cands.slice().forEach(function (w) { w.split(/\s*\/\s*/).forEach(add); });
+    cands.slice().forEach(function (w) {
+      if (/ies$/i.test(w)) add(w.slice(0, -3) + 'y');
+      else if (/(ch|sh|x|ss)es$/i.test(w)) add(w.slice(0, -2));
+      else if (/[^s]s$/i.test(w)) add(w.slice(0, -1));
+    });
+    for (var i = 0; i < cands.length; i++) {
+      var k = wordKey(cands[i]);
+      if (k && M[k]) return M[k];
+    }
+    return null;
+  }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
@@ -185,13 +203,25 @@
     if (!isWordish(word)) return null;
     if (!AR_RE.test(meaning) || meaning.length > 70) return null;
     if (alt && !isWordish(alt)) alt = null;
-    return {
+    var card = {
       word: word,
       alt: alt,
       ar: meaning,
       img: img ? img.getAttribute('src') : null,
       a: step.a || null
     };
+    /* صورة المفردات المعتمدة (manifest.json) بتحل مكان صورة الكارت لو موجودة.
+       لو الكلمة مالهاش مقطع صوتي خاص بيها، بنشيل الصوت خالص عشان مانشغّلش صوت كارت مشترك. */
+    var WGI = window.DK_WG_IMAGES || null;
+    if (WGI) {
+      var ov = wgLookup(WGI, word, alt);
+      if (ov) {
+        if (ov.f) card.img = ov.f;
+        card.a = ov.au || null;
+        card.wg = 1;
+      }
+    }
+    return card;
   }
 
   /* سؤال من الدرس نفسه (mc) */
