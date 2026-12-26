@@ -224,7 +224,7 @@ if(document.readyState!=='loading')go();else document.addEventListener('DOMConte
       var tabs=null;
 
       var pane=document.createElement('aside'); pane.className='dk-bk-pane'; pane.id='dk-book';
-      pane.innerHTML='<div class="dk-bk-head"><b style="flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:start">صفحة الكتاب</b>'+
+      pane.innerHTML='<div class="dk-bk-head"><b>صفحة الكتاب</b>'+
         '<button type="button" class="dk-ico" id="dkb-zout" aria-label="تصغير">−</button>'+
         '<button type="button" class="dk-ico" id="dkb-zin" aria-label="تكبير">+</button>'+
         '<button type="button" class="dk-ico" id="dkb-openfs" aria-label="ملء الشاشة">⤢</button>'+
@@ -233,19 +233,7 @@ if(document.readyState!=='loading')go();else document.addEventListener('DOMConte
         '<div class="dk-book-bar"><button type="button" id="dkb-prev" aria-label="الصفحة السابقة">‹ السابقة</button>'+
         '<span class="dk-book-lbl" id="dkb-lbl"></span>'+
         '<button type="button" id="dkb-next" aria-label="الصفحة اللي بعدها">التالية ›</button></div>'+
-        '<style>@keyframes dkb-shine{0%{background-position:200% 0}100%{background-position:-200% 0}}@keyframes dkb-spin{to{transform:rotate(360deg)}}'+
-        '.dk-bk-load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;'+
-        'background:linear-gradient(100deg,#eef3f7 30%,#f9fcfe 50%,#eef3f7 70%);background-size:200% 100%;animation:dkb-shine 1.4s linear infinite;'+
-        'color:#44607a;font-weight:800;font-size:15px;text-align:center;padding:20px}'+
-        '.dk-bk-load i{width:26px;height:26px;border-radius:50%;border:3px solid #cfe0ee;border-top-color:#0069A8;display:block;animation:dkb-spin .9s linear infinite}'+
-        '.dk-bk-load small{font-weight:600;font-size:13px;color:#6b8399}'+
-        '@media (max-width:999px){'+
-          'html body .dk-bk-pane{height:auto !important;max-height:100vh !important;top:0 !important;bottom:auto !important}'+
-          'html body .dk-bk-pane .dk-book-stage{flex:0 0 auto !important;height:auto !important;max-height:none !important;display:block !important;overflow:visible !important}'+
-          'html body .dk-bk-pane .dk-book-stage img{width:100% !important;height:auto !important;max-height:none !important;max-width:none !important;object-fit:contain !important}'+
-        '}</style>'+
-        '<div class="dk-book-stage" id="dkb-stage" style="position:relative"><img id="dkb-img" alt="صفحة من كتاب DK" decoding="async">'+
-        '<div class="dk-bk-load" id="dkb-load"><i></i><span>بتحمّل صفحة الكتاب…</span><small>الصورة كبيرة، ثانية وتظهر</small></div></div>';
+        '<div class="dk-book-stage" id="dkb-stage"><img id="dkb-img" alt="صفحة من كتاب DK" decoding="async"></div>';
       document.body.appendChild(pane);
 
       var rail=document.createElement('button'); rail.type='button'; rail.className='dk-bk-rail';
@@ -267,27 +255,16 @@ if(document.readyState!=='loading')go();else document.addEventListener('DOMConte
           dl=pane.querySelector('#dkb-dl'), pv=pane.querySelector('#dkb-prev'), nx=pane.querySelector('#dkb-next');
       var fsi=fs.querySelector('#dkfs-img'), fsl=fs.querySelector('#dkfs-lbl'),
           fst=fs.querySelector('#dkfs-stage'), fpv=fs.querySelector('#dkfs-prev'), fnx=fs.querySelector('#dkfs-next');
-      function srcSmall(n){ return 'assets/pages/w1200/page-'+pad(n)+'.webp?v=261'; }
-      function srcBig(n){ return 'assets/pages/page-'+pad(n)+'.jpg?v=101'; }
+      function src(n){ return 'assets/pages/page-'+pad(n)+'.jpg?v=101'; }
       function paint(){
         img.style.maxWidth=zoom+'%';
         lbl.textContent='صفحة '+num(pages[i]);
-        dl.setAttribute('href',srcBig(pages[i])); dl.setAttribute('download','page-'+pad(pages[i])+'.jpg');
+        dl.setAttribute('href',src(pages[i])); dl.setAttribute('download','page-'+pad(pages[i])+'.jpg');
         pv.disabled=(i===0); nx.disabled=(i===pages.length-1);
         fsl.textContent='صفحة '+num(pages[i])+' · '+num(i+1)+' من '+num(pages.length);
         fpv.disabled=(i===0); fnx.disabled=(i===pages.length-1);
       }
-      var loadEl=pane.querySelector('#dkb-load');
-      function prefetch(k){ [k+1,k-1].forEach(function(j){ if(j>=0&&j<pages.length){ var im=new Image(); im.decoding='async'; im.src=srcSmall(pages[j]); } }); }
-      function show(n){ if(n<0||n>=pages.length) return; i=n;
-        if(loadEl){ loadEl.style.display='flex'; loadEl.innerHTML='<i></i><span>بتحمّل صفحة الكتاب…</span><small>الصورة كبيرة، ثانية وتظهر</small>'; }
-        img.style.visibility='hidden'; img.dataset.fb=''; st.style.minHeight='62vh';
-        img.onload=function(){ if(loadEl) loadEl.style.display='none'; img.style.visibility=''; st.style.minHeight=''; prefetch(i); };
-        img.onerror=function(){ if(img.dataset.fb!=='1'){ img.dataset.fb='1'; img.src=srcBig(pages[i]); return; }
-          if(loadEl){ loadEl.innerHTML='<span>الصفحة مش راضية تتحمّل. اضغط «التالية» وحاول تاني.</span>'; } };
-        img.src=srcSmall(pages[i]);
-        fsi.src=srcBig(pages[i]);
-        reset(); paint(); st.scrollTop=0; }
+      function show(n){ if(n<0||n>=pages.length) return; i=n; img.src=src(pages[i]); fsi.src=src(pages[i]); reset(); paint(); st.scrollTop=0; }
       function open(on){
         document.body.classList.toggle('bk-open',on);
         if(tabs) tabs.querySelectorAll('.dk-tab').forEach(function(b){ b.classList.toggle('on', on?b.dataset.t==='book':b.dataset.t==='content'); });
@@ -433,10 +410,6 @@ if(document.readyState!=='loading')go();else document.addEventListener('DOMConte
       row='<button type="button" class="dk-pc dk-bk-chip" id="dk-bk-chip">صفحة الكتاب</button>'+row;
       host.innerHTML='<div class="dk-prow" id="dk-prow">'+row+'</div>';
       player.parentNode.insertBefore(host,player);
-      try{ var pr=host.querySelector('#dk-prow');
-        if(pr){ var m='linear-gradient(to right,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)';
-          pr.style.paddingInline='14px'; pr.style.scrollPaddingInline='14px';
-          pr.style.webkitMaskImage=m; pr.style.maskImage=m; } }catch(e){}
 
       var lesson=(location.search.match(/[?&]id=([^&]+)/)||[])[1]||'';
       var KEY='dk_seen_'+lesson, seen={};
@@ -575,6 +548,8 @@ function dkStopAudio(){ try{ if(window.__dkStopAudio) window.__dkStopAudio(); }c
     if(document.body.getAttribute('data-page')!=='home') return;
     var D=window.DK||{units:[]};
     var last=rd('dk_last'), units=rd('dk_units')||{};
+    /* مصدر واحد: اللاعب بيكتب dk.last — لو dk_last فاضي نقرا منه عشان الشاشتين ما يتناقضوش */
+    if((!last||!last.id)){ try{ var _lid=localStorage.getItem('dk.last'); if(_lid){ var _u=null,_t='',_n=0; ((window.DK||{}).units||[]).forEach(function(u){ (u.lessons||[]).forEach(function(l){ if(l.id===_lid){ _u=u; _t=l.title||l.id; _n=u.n; } }); }); if(_lid) last={id:_lid,unit:_n,title:_t}; } }catch(e){} }
     var live=(D.units||[]).filter(function(u){return !u.soon;});
     var total=live.length, started=Object.keys(units).length;
     var prog=document.querySelector('.dk-prog i');
@@ -585,9 +560,9 @@ function dkStopAudio(){ try{ if(window.__dkStopAudio) window.__dkStopAudio(); }c
     var sec=document.createElement('section'); sec.className='dk-sec dk-cont-sec';
     var href,t1,t2;
     if(last&&last.id){
-      href='lesson.html?id='+encodeURIComponent(last.id)+'&card='+Math.max(0,(last.card||1)-1);
+      href='lesson.html?id='+encodeURIComponent(last.id)+(last.card?('&card='+Math.max(0,(last.card||1)-1)):'');
       t1='الوحدة '+(last.unit?dkNum(last.unit):'')+(last.title?' · <span dir="ltr" style="unicode-bidi:isolate;display:inline-block">'+last.title+'</span>':'');
-      t2='واقف عند كارت '+dkNum(last.card)+' من '+dkNum(last.total);
+      t2=(last.card?('واقف عند كارت '+dkNum(last.card)+' من '+dkNum(last.total)):'آخر درس فتحته — كمّل من هنا');
     } else {
       var u0=live[0]||{}, l0=(u0.lessons||[])[0]||{};
       href=l0.id?('lesson.html?id='+encodeURIComponent(l0.id)):'units.html';

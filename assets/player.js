@@ -115,7 +115,7 @@ function __exPick(list, want){
     var plain=function(x){ return x.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim(); };
     var isOK=function(x){ return /^(صح|✅|true|right|correct)\b/i.test(plain(x)); };
     var isNo=function(x){ return /^(غلط|❌|false|wrong|incorrect)\b/i.test(plain(x)); };
-    if(want==='ok'){ for(var i=0;i<L.length;i++) if(isOK(L[i])) return L[i]; return L[0]||''; }
+    if(want==='ok'){ for(var i=0;i<L.length;i++) if(isOK(L[i])) return L[i].replace(/^\s*(?:<[^>]*>\s*)*(?:صح|✅)[:：]?\s*/,''); return (L[0]||'').replace(/^\s*(?:<[^>]*>\s*)*(?:صح|✅)[:：]?\s*/,''); }
     for(var j=0;j<L.length;j++) if(isNo(L[j])) return L[j];
     return L.length>1?(L[1]||''):'';
   }catch(e){ return ''; }
@@ -386,11 +386,13 @@ function hoistNav(){ const gh=document.getElementById('plghost'); const real=doc
   if(gh){ const cb=document.querySelector('#plc #plfb button'); const gn=gh.querySelector('.pl-next');
     /* «التالي» مفتوح دايمًا: التنقل حر على كل الكروت، مفيش بوابة استماع أو إجابة */
     if(gn){ gn.disabled=false; gn.style.opacity='1'; gn.style.pointerEvents='auto';
-      gn.onclick=cb?(()=>{cb.click();}):(()=>{ unlocked=true; sfx('click'); go(idx+1); }); } return; }
+      if(cb){ gn.style.display='none'; } else { gn.style.display=''; }
+      /* «التالي» تحت = كارت واحد بالظبط، ومش بيغطي على «كمّل» */
+      gn.onclick=()=>{ unlocked=true; sfx('click'); go(1); }; } return; }
   const g=document.createElement('div'); g.className='pl-nav'; g.id='plghost';
   g.innerHTML=(idx>0?'<button class="pl-back" aria-label="رجوع">→ السابق</button>':'')+'<button class="pl-next">التالي</button>';
   const b=g.querySelector('.pl-back'); if(b) b.onclick=()=>{ unlocked=true; sfx('click'); if(idx>0){ idx--; back=true; render(); scrollTo(0,0);} };
-  const gx=g.querySelector('.pl-next'); gx.onclick=()=>{ const cb=document.querySelector('#plc #plfb button'); if(cb) cb.click(); };
+  const gx=g.querySelector('.pl-next'); gx.onclick=()=>{ unlocked=true; sfx('click'); go(1); };
   document.body.appendChild(g); }
 if(!window.__navObs){ window.__navObs=1; const go=()=>{ try{ if(document.getElementById('plc')) hoistNav(); }catch(e){} }; new MutationObserver(()=>{ clearTimeout(window.__navT); window.__navT=setTimeout(go,30); }).observe(document.body,{childList:true,subtree:true}); }
 function bandUI(){ try{ const h=document.getElementById('lhead'); if(!h) return; let ring=h.querySelector('.lh-ring'); if(!ring){ ring=document.createElement('div'); ring.className='lh-ring'; ring.innerHTML='<i></i><b></b>'; h.appendChild(ring); }

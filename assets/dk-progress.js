@@ -49,6 +49,24 @@
   function units(){
     var host=document.getElementById('dk-units'); if(!host) return;
     var done=readDone(), lastId=last();
+    var allL=lessons(), lastL=lastId?findLesson(lastId):null;
+    function unitState(n){
+      var ls=allL.filter(function(x){ return x.unit.n===n; });
+      var d=ls.filter(function(x){ return done[x.lesson.id]; }).length;
+      if(ls.length && d===ls.length) return 'done';
+      if(lastL && lastL.unit.n===n) return 'here';
+      if(d>0) return 'here';
+      return '';
+    }
+    host.querySelectorAll('a[href*="unit.html?u="]').forEach(function(a){
+      if(a.querySelector('.dk-done')||a.querySelector('.dk-here')) return;
+      var m2=/u=(\d+)/.exec(a.getAttribute('href')); if(!m2) return;
+      var st=unitState(+m2[1]); if(!st) return;
+      var t2=document.createElement('span'); t2.className=(st==='done'?'dk-done':'dk-here');
+      t2.textContent=(st==='done'?'✓ خلصت':'· إنت هنا');
+      t2.style.cssText='margin-inline-start:8px;font-size:.82em;font-weight:800;color:'+(st==='done'?'var(--dk-ok,#009880)':'var(--dk-blue-d,#0069A8)');
+      a.appendChild(t2);
+    });
     host.querySelectorAll('a[href*="lesson.html?id="]').forEach(function(a){
       var m=/id=([^&]+)/.exec(a.getAttribute('href')); if(!m) return;
       var id=decodeURIComponent(m[1]);
