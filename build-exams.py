@@ -19,6 +19,11 @@ AUX = ('is','are','was','were','am','has','have','had','do','does','did','can','
 # أسئلة مكتوبة بإيد من محتوى الوحدة نفسها (مش من تمرين موجود)
 # صور أسئلة ملهاش «Picture N» في نصها — مربوطة بكارت الدرس مباشرة (من صفحات الكتاب)
 AU_MAP = {
+    ('dk-11', 22): {'id': 'u11-4-1-us', 'f': 'u11/b1_c_11_4_1_us.mp3', 's': 0, 'e': 3.49},
+    ('dk-11', 23): {'id': 'u11-4-2-uk', 'f': 'u11/b1_c_11_4_2_uk.mp3', 's': 0, 'e': 4.41},
+    ('dk-11', 24): {'id': 'u11-4-3-usuk', 'f': 'u11/b1_c_11_4_3_usuk.mp3', 's': 0, 'e': 5.86},
+    ('dk-11', 25): {'id': 'u11-4-4-us', 'f': 'u11/b1_c_11_4_4_us.mp3', 's': 0, 'e': 4.63},
+    ('dk-11', 26): {'id': 'u11-4-5-uk', 'f': 'u11/b1_c_11_4_5_uk.mp3', 's': 0, 'e': 6.54},
     ('dk-01', 18): {'id': 'u1-5-1-uk', 'f': 'u1/b1_c_1_5_1_uk.mp3', 's': 0, 'e': 4.7},
     ('dk-01', 19): {'id': 'u1-5-2-us', 'f': 'u1/b1_c_1_5_2_us.mp3', 's': 0, 'e': 6.03},
     ('dk-01', 20): {'id': 'u1-5-3-us', 'f': 'u1/b1_c_1_5_3_us.mp3', 's': 0, 'e': 3.21},
@@ -321,7 +326,11 @@ def candidates(lid, cards, dropped):
         if len(set(ts)) < len(ts):
             dropped.append((lid, i, 'خيارين بنفس النص')); continue
         q, img = c.get('q', ''), None
-        opts_final = opts[:]
+        def strip_oa(o):
+            if not isinstance(o, str): return o
+            o2 = re.sub(r'<span class="bi-oa"[^>]*>.*?</span>', '', o, flags=re.S)
+            return re.sub(r'\s+', ' ', o2).strip() if o2 != o else o
+        opts_final = [strip_oa(o) for o in opts]
         n = pic_no(txt(q))
         if n is not None:
             p = PIC.get(lid)
@@ -601,8 +610,15 @@ def main():
         allq += pool
         data['papers'][lid] = paper(pool, min(10, len(pool)), seed=int(lid.split('-')[1]) * 7919 + 13, lid=lid)
     data['final'] = final_paper(allq, 30, seed=20260808)
-    open('assets/dk-exams.js', 'w', encoding='utf-8').write(
-        'window.DK_EXAMS=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    payload = 'window.DK_EXAMS=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n'
+    if '--no-write' in sys.argv:
+        out = None
+        for a in sys.argv:
+            if a.startswith('--out='): out = a.split('=', 1)[1]
+        if out:
+            open(out, 'w', encoding='utf-8').write(payload)
+    else:
+        open('assets/dk-exams.js', 'w', encoding='utf-8').write(payload)
     rows, ok, bad = selftest(data['papers'], data['final'])
     gbad = pic_guard(data['papers'], data['final'])
     lines = ['سيلف-تست أوراق الامتحانات', '']

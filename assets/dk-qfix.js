@@ -78,60 +78,7 @@
       if(ni<0) ni=keep.findIndex(function(o){return o.k===ansTxt;});
       if(ni>=0) x.ans=ni;
     });
-    /* ---- pass 3: four options — same exercise first, then mutations of the answer ---- */
-    function stem(q){ var t=txt(q); var m=t.match(/^(.{4,60}?[:?])/); return (m?m[1]:t.slice(0,40)).toLowerCase().replace(/\s+/g,' '); }
-    function shape(o){ var n=txt(o).split(/\s+/).filter(Boolean).length; return n>=4?'4+':String(n); }
-    function mutations(ansHtml){
-      var t=txt(ansHtml), out=[];
-      if(!/[A-Za-z]/.test(t)) return out;
-      var cont={"I'm":"I am","you're":"you are","he's":"he is","she's":"she is","it's":"it is","we're":"we are","they're":"they are","isn't":"is not","aren't":"are not","don't":"do not","doesn't":"does not","can't":"can not","name's":"name is"};
-      var inv={}; Object.keys(cont).forEach(function(k){ inv[cont[k]]=k; });
-      Object.keys(cont).forEach(function(k){ if(t.indexOf(k)>=0) out.push(t.replace(k,cont[k])); });
-      Object.keys(inv).forEach(function(k){ var re=new RegExp('\\b'+k.replace(/ /g,' ')+'\\b','i'); if(re.test(t)) out.push(t.replace(re,inv[k])); });
-      [[' is ',' are '],[' are ',' is '],[' am ',' is '],[' is ',' am '],[' a ',' the '],[' the ',' a '],[' my ',' your '],[' your ',' my ']].forEach(function(pr){
-        if(t.indexOf(pr[0])>=0) out.push(t.replace(pr[0],pr[1]));
-      });
-      var w=t.replace(/[.!?]+$/,'').split(/\s+/);
-      if(w.length>=3){ var s2=w.slice(); var a=s2[s2.length-1], b=s2[s2.length-2]; s2[s2.length-1]=b; s2[s2.length-2]=a; out.push(s2.join(' ')+(/[.!?]$/.test(t)?t.slice(-1):'')); }
-      if(w.length>=3) out.push(w.slice(0,-1).join(' ')+(/[.!?]$/.test(t)?t.slice(-1):''));
-      var seen={}, res=[];
-      out.forEach(function(x){ var k=key(x); if(k&&!seen[k]&&k!==key(t)){ seen[k]=1; res.push(x); } });
-      return res;
-    }
-    var byStem={};
-    S.forEach(function(x){ if(x.t!=='mc'||!x.opts) return; var k=stem(x.q); byStem[k]=byStem[k]||[]; x.opts.forEach(function(o){ if(byStem[k].indexOf(o)<0) byStem[k].push(o); }); });
-    var secOf=[], s2=0, poolsAll=[];
-    S.forEach(function(x){ if(x.t==='section'){ s2++; } secOf.push(s2); });
-    S.forEach(function(x){ if(x.t==='mc'&&x.opts) x.opts.forEach(function(o){ if(poolsAll.indexOf(o)<0) poolsAll.push(o); }); });
-    S.forEach(function(x,i){
-      if(x.t!=='mc'||!x.opts) return;
-      if(x.opts.length>=4) return;
-      var have={}; x.opts.forEach(function(o){ have[key(o)]=1; });
-      var correct=key(x.opts[x.ans]);
-      var shp=shape(x.opts[x.ans]);
-      function take(o){
-        var k=key(o);
-        if(shape(o)!==shp) return false;
-        if(!k||have[k]||k===correct) return false;
-        if(AR.test(k)&&!/[A-Za-z]/.test(k)) return false;
-        x.opts.push(o); have[k]=1; stats.padded++;
-        if(x.ex&&x.ex.length){
-          var wrongFb=x.ex.find(function(e){return /^\s*غلط|^\s*✗|wrong/i.test(txt(e));})||('غلط: ده مش الاختيار الصح. '+txt(x.ex[x.ans]||'').replace(/^صح:\s*/,''));
-          x.ex.push(wrongFb);
-        }
-        return x.opts.length>=4;
-      }
-      var st=byStem[stem(x.q)]||[];
-      for(var j=0;j<st.length && x.opts.length<4;j++) take(st[j]);
-      if(x.opts.length<4 && shp!=='1'){
-        var muts=mutations(x.opts[x.ans]);
-        for(var m=0;m<muts.length && x.opts.length<4;m++) take(muts[m]);
-      }
-      if(x.opts.length<4){
-        var pool=(poolsAll||[]);
-        for(var p2=0;p2<pool.length && x.opts.length<4;p2++){ if(secOf[p2]!==undefined){} take(pool[p2]); }
-      }
-    });
+    /* pass 3 (تكميل الاختيارات لأربعة) اتشال: كان بيحشو خيارات من أسئلة تانية. الخيارات تيجي من الكتاب بس. */
     window.__dkQStats=stats;
     return stats;
   };

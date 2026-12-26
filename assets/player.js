@@ -108,6 +108,38 @@ function cleanWrong(txt,correct){
   }catch(e){ return String(txt||''); }
 }
 window.__cleanWrong=cleanWrong;
+/* شرح الإجابة: ex[] مش مضمون إنه مرتب حسب الاختيارات — بنجيب سطر «صح» لسطر الإجابة الصح، وسطر «غلط» لسطر الغلط */
+function __exPick(list, want){
+  try{
+    var L=(list||[]).map(function(x){ return String(x==null?'':x); });
+    var plain=function(x){ return x.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim(); };
+    var isOK=function(x){ return /^(صح|✅|true|right|correct)\b/i.test(plain(x)); };
+    var isNo=function(x){ return /^(غلط|❌|false|wrong|incorrect)\b/i.test(plain(x)); };
+    if(want==='ok'){ for(var i=0;i<L.length;i++) if(isOK(L[i])) return L[i]; return L[0]||''; }
+    for(var j=0;j<L.length;j++) if(isNo(L[j])) return L[j];
+    return L.length>1?(L[1]||''):'';
+  }catch(e){ return ''; }
+}
+window.__exPick=__exPick;
+/* تشغيل تمرين استماع كامل: كارت عنده مصفوفة مقاطع بيشغّلهم ورا بعض */
+document.addEventListener('click', function(e){
+  var b = e.target && e.target.closest ? e.target.closest('.pl-all') : null;
+  if(!b || !b.dataset.list) return;
+  e.preventDefault();
+  var list = b.dataset.list.split('|'), i = 0;
+  var pi = b.querySelector('.pl-pi'), pt = b.querySelector('.pl-pt');
+  function step(){
+    if(i >= list.length){ if(pi) pi.textContent='▶'; if(pt) pt.textContent='شغّل التمرين كله ('+list.length+' مقاطع)'; return; }
+    if(pt) pt.textContent='مقطع '+(i+1)+' من '+list.length;
+    if(pi) pi.textContent='❚❚';
+    try{ A.src = clipUrl(list[i]); A.playbackRate = speed; }catch(err){ i++; return step(); }
+    A.onended = function(){ i++; setTimeout(step, 260); };
+    A.play().catch(function(){});
+  }
+  step();
+});
+
+
 
 function explainHTML(ex,orig){
   if(!ex) return null;
@@ -205,6 +237,11 @@ if(!window.__dkAutoRetry){ window.__dkAutoRetry=1;
 }
 window.__dkStopAudio=stopAudio;
 function audioBox(id){
+  if(Array.isArray(id)){
+    var list=id.filter(function(k){ try{ return hasClip(k); }catch(e){ return false; } });
+    if(!list.length) return '';
+    return '<div class="pl-audio pl-yt"><div class="pl-row"><button class="pl-play pl-all" data-list="'+list.join('|')+'"><span class="pl-pi">▶</span><span class="pl-pt">شغّل التمرين كله ('+list.length+' مقاطع)</span></button></div></div>';
+  }
   if(!hasClip(id)) return '';
   return '<div class="pl-audio pl-yt"><div class="pl-row"><button class="pl-skip" data-d="-3" aria-label="رجوع ٣ ثواني">'+IC.b3+' \u0663 \u062b</button><button class="pl-play" aria-label="تشغيل الصوت"><span class="pl-pi">▶</span><span class="pl-pt">شغّل</span></button><button class="pl-skip" data-d="3" aria-label="تقدّم ٣ ثواني">\u0663 \u062b '+IC.f3+'</button><span class="pl-spds">'+[0.75,1,1.25].map(v=>'<button class="pl-spd'+(speed===v?' on':'')+'" data-s="'+v+'">'+v+'×</button>').join('')+'</span><button class="pl-ar" aria-label="روح للنص العربي">عربي ⬇</button></div><div class="pl-seekrow"><span class="pl-t pl-cur">0:00</span><div class="pl-wave pl-track" role="slider" aria-label="شريط الصوت" tabindex="0"><i></i><b class="pl-knob"></b></div><span class="pl-t pl-dur">--:--</span></div></div>';
 }
@@ -313,7 +350,7 @@ function review(q0){
     root.innerHTML=h;
     root.querySelectorAll('.pl-opt').forEach(b=>b.onclick=()=>{
       const k=+b.dataset.k, fb=document.getElementById('plfb'); unlocked=true; ac();
-      if(k===ans){ b.classList.add('right'); sfx('right'); burst(b); if(window.__dkPraise) window.__dkPraise(); const q=st(); const key=LID+':rv:'+S.indexOf(o); if(!q.sx[key]){ q.sx[key]=1; save(q); xp(3); }
+      if(k===ans){ b.classList.add('right'); try{window.__dkExMark&&window.__dkExMark(true);}catch(e){} sfx('right'); burst(b); if(window.__dkPraise) window.__dkPraise(); const q=st(); const key=LID+':rv:'+S.indexOf(o); if(!q.sx[key]){ q.sx[key]=1; save(q); xp(3); }
         fb.innerHTML='<div class="pl-fb ok">✅ صح! '+(o.why?'<div style="font-size:17px;font-weight:600;margin-top:4px">'+o.why+'</div>':'')+'<button class="pl-next" id="plgo">كمّل</button></div>';
         document.getElementById('plgo').onclick=()=>{ sfx('click'); qi++; one(); scrollTo(0,0); };
       } else { sfx('wrong'); b.classList.add('wrong'); const oix=(o.t==='tf'?k:idxs0[k]); fb.innerHTML='<div class="pl-fb no">❌ لأ، '+((o.ex&&o.ex[oix])?o.ex[oix]:'جرّب تاني')+'<div style="font-weight:800;margin-top:6px">جرّب اختيار تاني 👆</div></div>'; setTimeout(()=>{b.classList.remove('wrong');b.style.opacity=.45;b.disabled=true;},420); }
@@ -488,13 +525,13 @@ if(s.t==='write'&&s.a){ const nv0=document.getElementById('plnavw'); if(nv0) nv0
       if(done) return; const k=+b.dataset.k;
       const ok=s.t==='tf'? ((k===0)===s.ans) : (k===dA);
       const fb=document.getElementById('plfb');
-      unlocked=true; ac(); if(ok){ done=true; b.classList.add('right'); const q=st(); q.combo=(q.combo||0)+1; save(q); if(q.combo>=3&&tries===0) sfx('combo',q.combo); else sfx('right');
+      unlocked=true; ac(); if(ok){ done=true; b.classList.add('right'); try{window.__dkExMark&&window.__dkExMark(true);}catch(e){} const q=st(); q.combo=(q.combo||0)+1; save(q); if(q.combo>=3&&tries===0) sfx('combo',q.combo); else sfx('right');
         burst(b); const pts=tries===0?10:4; if(!q.sx[LID+':'+idx]){ q.sx[LID+':'+idx]=1; save(q); xp(pts, tries===0&&q.combo>=3?'🔥':''); }
         fb.innerHTML='<div class="pl-fb ok">✅ صح! '+(s.why?'<div style="font-size:17px;font-weight:600;margin-top:4px">'+s.why+'</div>':'')+'<button class="pl-next" id="plgo">كمّل</button></div>';
         document.getElementById('plgo').onclick=()=>{ sfx('jump'); go(1); };
       } else { sfx('wrong'); tries++; if(missed.indexOf(s)<0){ missed.push(s); try{ const _q=st(); _q.sr=_q.sr||{}; const _id=LID+':'+S.indexOf(s); if(!_q.sr[_id]){ _q.sr[_id]={st:0,due:Date.now()}; save(_q); } }catch(e){} } b.classList.add('wrong'); const q=st(); q.combo=0; save(q);
         if(s.ex){ done=true; card.querySelectorAll('.pl-opt').forEach(o=>{ o.disabled=true; if(+o.dataset.k===(s.t==='tf'?(s.ans?0:1):dA)) o.classList.add('right'); });
-          const ra=(s.t==='tf'?(s.ans?0:1):s.ans); fb.innerHTML='<div class="pl-fb no"><div style="font-weight:800">'+IC.cross+' إجابتك مش صح</div><div style="font-size:17px;margin:6px 0">'+((window.__cleanWrong?window.__cleanWrong(s.ex[oi(k)]||'', s.ex[(s.t==='tf'?(s.ans?0:1):s.ans)]||''):(s.ex[oi(k)]||'')))+'</div></div><div class="pl-fb ok"><div style="font-weight:800">✅ الإجابة الصح</div><div style="font-size:17px;margin:6px 0">'+(s.why||s.ex[ra]||'')+'</div><div style="font-size:13px;color:#666">📘 الشرح من إعداد الموقع</div><button class="pl-next" id="plgo">فهمت، كمّل</button></div>';
+          const ra=(s.t==='tf'?(s.ans?0:1):s.ans); fb.innerHTML='<div class="pl-fb no"><div style="font-weight:800">'+IC.cross+' إجابتك مش صح</div><div style="font-size:17px;margin:6px 0">'+((window.__cleanWrong?window.__cleanWrong(window.__exPick(s.ex,'no'), window.__exPick(s.ex,'ok')):window.__exPick(s.ex,'no')))+'</div></div><div class="pl-fb ok"><div style="font-weight:800">✅ الإجابة الصح</div><div style="font-size:17px;margin:6px 0">'+(s.why||window.__exPick(s.ex,'ok')||'')+'</div><div style="font-size:13px;color:#666">📘 الشرح من إعداد الموقع</div><button class="pl-next" id="plgo">فهمت، كمّل</button></div>';
           document.getElementById('plgo').onclick=()=>{ sfx('jump'); go(1); };
         } else { fb.innerHTML='<div class="pl-fb no">❌ لأ، جرّب تاني</div>'; setTimeout(()=>{b.classList.remove('wrong');b.style.opacity=.45;b.disabled=true;},420); } }
     });
@@ -510,7 +547,7 @@ if(s.t==='write'&&s.a){ const nv0=document.getElementById('plnavw'); if(nv0) nv0
   }
   if(s.t==='end'){
     try{ if(!document.getElementById('plnextlesson')){ const na=[].filter.call(document.querySelectorAll('.navrow a[href]'),function(a){return /بعده/.test(a.textContent)})[0]; const pf=document.getElementById('plfin'); if(na&&pf){ const nx=document.createElement('a'); nx.id='plnextlesson'; nx.className='pl-btn2'; nx.href=na.getAttribute('href'); nx.textContent='الدرس التالي ←'; nx.style.cssText='display:block;text-align:center;margin-top:10px;text-decoration:none'; pf.parentNode.insertBefore(nx,pf.nextSibling); } } }catch(e){}
-    try{ fetch(SITE_ROOT+'assets/lessonexam.json').then(r=>r.ok?r.json():null).then(j=>{ const id=j&&j[LID]; const f=document.getElementById('plfin'); if(!id||!f||document.getElementById('plexam')) return; const x=document.createElement('a'); x.id='plexam'; x.className='pl-btn2'; x.href='../exams.html#'+encodeURIComponent(id); x.textContent='📝 امتحان الدرس'; x.style.cssText='display:block;text-align:center;margin-top:10px;text-decoration:none'; f.parentNode.insertBefore(x,f.nextSibling); }).catch(()=>{}); }catch(e){}
+    try{ fetch(SITE_ROOT+'assets/lessonexam.json').then(r=>r.ok?r.json():null).then(j=>{ const id=j&&j[LID]; const f=document.getElementById('plfin'); if(!id||!f||document.getElementById('plexam')) return; const x=document.createElement('a'); x.id='plexam'; x.className='pl-btn2'; x.href='exam.html?u='+encodeURIComponent(id); x.textContent='📝 امتحان الدرس'; x.style.cssText='display:block;text-align:center;margin-top:10px;text-decoration:none'; f.parentNode.insertBefore(x,f.nextSibling); }).catch(()=>{}); }catch(e){}
     document.getElementById('plrest').onclick=()=>{ unlocked=true; sfx('click'); idx=0; gained=0; missed=[]; reviewed=false; PERM={}; render(); scrollTo(0,0); };
     document.getElementById('plquiz').onclick=()=>{ unlocked=true; sfx('click'); const qs=S.filter(x=>x.t==='mc'||x.t==='tf').slice();
       for(let i=qs.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=qs[i]; qs[i]=qs[j]; qs[j]=t; }

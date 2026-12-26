@@ -33,42 +33,29 @@
 </main>
 <footer class="dk-foot">DK English for Everyone · Level 1</footer>
 <script src="assets/dk-data.js?v=259"></script>
-<script src="assets/dk-explain.js?v=259"></script>
+<script>
+/* بنحمّل ملف الوحدة المفتوحة بس — مش الـ٣١ كلهم */
+(function(){
+  var q=location.search.match(/[?&]id=([^&]+)/);
+  var id=q?decodeURIComponent(q[1]):'';
+  var m=id.match(/^dk-(\d+)$/);
+  var src = m ? ('assets/dk-lessons-u'+parseInt(m[1],10)+'.js?v=259') : (id==='dk-demo' ? 'assets/dk-demo.js?v=259' : '');
+  if(src) document.write('<script src="'+src+'"><\/script>');
+})();
+</script>
+<script>
+/* الشرح بيتحمّل للوحدة المفتوحة بس */
+(function(){
+  var q=location.search.match(/[?&]id=([^&]+)/);
+  var id=q?decodeURIComponent(q[1]):'';
+  var m=id.match(/^dk-(\d+)$/);
+  if(m) document.write('<script src="assets/dk-explain-u'+parseInt(m[1],10)+'.js?v=259"><\/script>');
+})();
+</script>
 <script src="assets/dk-crops.js?v=259"></script>
 <script src="assets/dk-praise.js?v=259"></script>
 <script src="assets/dk-audio.js?v=259"></script>
 <script src="assets/dk-audio-seg.js?v=259"></script>
-<script src="assets/dk-lessons-u1.js?v=259"></script>
-<script src="assets/dk-lessons-u2.js?v=259"></script>
-<script src="assets/dk-lessons-u3.js?v=259"></script>
-<script src="assets/dk-lessons-u4.js?v=259"></script>
-<script src="assets/dk-lessons-u5.js?v=259"></script>
-<script src="assets/dk-lessons-u6.js?v=259"></script>
-<script src="assets/dk-lessons-u7.js?v=259"></script>
-<script src="assets/dk-lessons-u8.js?v=259"></script>
-<script src="assets/dk-lessons-u9.js?v=259"></script>
-<script src="assets/dk-lessons-u10.js?v=259"></script>
-<script src="assets/dk-lessons-u11.js?v=259"></script>
-<script src="assets/dk-lessons-u12.js?v=259"></script>
-<script src="assets/dk-lessons-u13.js?v=259"></script>
-<script src="assets/dk-lessons-u14.js?v=259"></script>
-<script src="assets/dk-lessons-u15.js?v=259"></script>
-<script src="assets/dk-lessons-u16.js?v=259"></script>
-<script src="assets/dk-lessons-u17.js?v=259"></script>
-<script src="assets/dk-lessons-u18.js?v=259"></script>
-<script src="assets/dk-lessons-u19.js?v=259"></script>
-<script src="assets/dk-lessons-u20.js?v=259"></script>
-<script src="assets/dk-lessons-u21.js?v=259"></script>
-<script src="assets/dk-lessons-u22.js?v=259"></script>
-<script src="assets/dk-lessons-u23.js?v=259"></script>
-<script src="assets/dk-lessons-u24.js?v=259"></script>
-<script src="assets/dk-lessons-u25.js?v=259"></script>
-<script src="assets/dk-lessons-u26.js?v=259"></script>
-<script src="assets/dk-lessons-u27.js?v=259"></script>
-<script src="assets/dk-lessons-u28.js?v=259"></script>
-<script src="assets/dk-lessons-u29.js?v=259"></script>
-<script src="assets/dk-lessons-u30.js?v=259"></script>
-<script src="assets/dk-lessons-u31.js?v=259"></script>
 <script src="assets/dk-ui.js?v=259"></script>
 <link rel="stylesheet" href="assets/dk-word-game.css?v=259">
 <script src="assets/dk-wg-images.js?v=259"></script>
