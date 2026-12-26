@@ -31,12 +31,12 @@ const S=(function(){ const raw=window.STEPS.filter(s=>!s.hide); const out=[]; le
   return out; })(), LID=window.LESSON_ID, M=window.AUDIO_MANIFEST||{audio:{},pdf:{}}; window.__plSteps=S;
 try{ localStorage.setItem('dk.last',LID); }catch(e){}
 try{ if(window.__dkQFix) window.__dkQFix(S); }catch(e){ window.__qfixErr=String(e); }
-/* ٣ أجزاء الدرس: شرح المحتوى / تمارين الدرس / واجب الدرس (مخفي لحد ما ملفاته توصل) */
+/* ٣ أجزاء الدرس: شرح المحتوى / تمارين كتاب الطالب / كتاب الواجب (مخفي لحد ما ملفاته توصل) */
 (function(){
   try{
     const EX={mc:1,tf:1,recall:1,write:1};
     const expl=[],exer=[],tail=[];
-    S.forEach(function(x){ if(x.t==='end') tail.push(x); else if(EX[x.t]&&!x.inline) exer.push(x); else expl.push(x); });
+    S.forEach(function(x){ if(x.t==='end') tail.push(x); else if(EX[x.t]) exer.push(x); else expl.push(x); });
     const pb=(window.DK_PRACTICE&&window.DK_PRACTICE[LID]&&window.DK_PRACTICE[LID].steps)||null;
     const ord=expl.concat(exer,tail);
     if(ord.length===S.length){ for(let i=0;i<ord.length;i++) S[i]=ord[i]; }
@@ -60,7 +60,7 @@ try{ const pq=new URLSearchParams(location.search).get('part'); if(NP>1&&pq&&/^\
 try{ if(NP>1){ const q0=st(); q0.np=q0.np||{}; if(q0.np[LID]!==NP){ q0.np[LID]=NP; save(q0); } } }catch(e){}
 function partsUI(){ if(NP<2) return; let bar=document.getElementById('plparts'); if(!bar){ bar=document.createElement('div'); bar.className='parts'; bar.id='plparts'; root.parentNode.insertBefore(bar,root); }
   const cp=pend?partOf(idx):partOf(idx), pd=(st().pd||{})[LID]||[]; let h='';
-  const NM=['شرح المحتوى','تمارين الدرس','واجب الدرس'];
+  const NM=['شرح المحتوى','تمارين كتاب الطالب','كتاب الواجب'];
   PARTS.forEach((r_,k)=>{ const done=pd.indexOf(k)>=0||k<cp; h+='<a href="?part='+(k+1)+'" data-p="'+k+'"'+(k===cp?' aria-current="page"':'')+'>'+(done&&k!==cp?'✓ ':'')+AR(k+1)+' · '+(NM[k]||('جزء '+(k+1)))+(k===cp?' <span class="pc">· إنت هنا</span>':'')+'</a>'; });
   if(!(window.__dkSplit&&window.__dkSplit.practice)) h+='<span class="pp-soon" aria-disabled="true">'+AR(3)+' · '+NM[2]+' <b>قريب</b></span>';
   try{ if(!PEEK){ const q1=st(); q1.pp=q1.pp||{}; if(q1.pp[LID]!==cp+1){ q1.pp[LID]=cp+1; save(q1); } } }catch(e){}
@@ -141,14 +141,22 @@ document.addEventListener('click', function(e){
 
 
 
+function isoRepairHTML(h){
+  if(!h||h.indexOf('<bdi')<0) return h;
+  var L='\\u00C0-\\u024F\\u1E00-\\u1EFF\\u0300-\\u036F';
+  var re1=new RegExp('(<bdi dir="ltr">)([^<]*)(</bdi>)(['+L+']+)([.!?,;:)\\]]?)','g');
+  var re2=new RegExp('(['+L+']+)(<bdi dir="ltr">)([^<]*)(</bdi>)','g');
+  var reJ=/<\/bdi><bdi dir="ltr">/g;
+  for(var i=0;i<5;i++){ var p=h; h=h.replace(re1,'$1$2$4$5$3').replace(re2,'$2$1$3$4').replace(reJ,''); if(h===p) break; }
+  return h;
+}
 function explainHTML(ex,orig){
   if(!ex) return null;
   const en=(ex.en||'').trim(), ar=(ex.ar||'').trim();
   if(!en&&!ar) return null;
-  const af=!!ex.arFirst; let h='<div class="pl-ex'+(af?' arfirst':'')+'">';
-  const enH=en?'<div class="pl-ex-en" dir="ltr" style="unicode-bidi:isolate">'+en+'</div>':'';
-  const arH=ar?'<div class="pl-ex-ar">'+ar+'</div>':'';
-  h+=(af?(arH+enH):(enH+arH));
+  let h='<div class="pl-ex">';
+  if(en) h+='<div class="pl-ex-en" dir="ltr" style="unicode-bidi:isolate">'+isoRepairHTML(en)+'</div>';
+  if(ar) h+='<div class="pl-ex-ar">'+isoRepairHTML(ar)+'</div>';
   h+='</div>';
   if(orig) h+='<details class="pl-ex-more"><summary>تفاصيل القاعدة</summary><div class="pl-text">'+orig+'</div></details>';
   return h;
@@ -237,15 +245,36 @@ if(!window.__dkAutoRetry){ window.__dkAutoRetry=1;
   document.addEventListener('pointerdown',h,true); document.addEventListener('keydown',h,true);
 }
 window.__dkStopAudio=stopAudio;
-function audioBox(id){
+function audioBox(id, label){
   if(Array.isArray(id)){
     var list=id.filter(function(k){ try{ return hasClip(k); }catch(e){ return false; } });
     if(!list.length) return '';
     return '<div class="pl-audio pl-yt"><div class="pl-row"><button class="pl-play pl-all" data-list="'+list.join('|')+'"><span class="pl-pi">▶</span><span class="pl-pt">شغّل التمرين كله ('+list.length+' مقاطع)</span></button></div></div>';
   }
   if(!hasClip(id)) return '';
-  return '<div class="pl-audio pl-yt"><div class="pl-row"><button class="pl-skip" data-d="-3" aria-label="رجوع ٣ ثواني">'+IC.b3+' \u0663 \u062b</button><button class="pl-play" aria-label="تشغيل الصوت"><span class="pl-pi">▶</span><span class="pl-pt">شغّل</span></button><button class="pl-skip" data-d="3" aria-label="تقدّم ٣ ثواني">\u0663 \u062b '+IC.f3+'</button><span class="pl-spds">'+[0.75,1,1.25].map(v=>'<button class="pl-spd'+(speed===v?' on':'')+'" data-s="'+v+'">'+v+'×</button>').join('')+'</span><button class="pl-ar" aria-label="روح للنص العربي">عربي ⬇</button></div><div class="pl-seekrow"><span class="pl-t pl-cur">0:00</span><div class="pl-wave pl-track" role="slider" aria-label="شريط الصوت" tabindex="0"><i></i><b class="pl-knob"></b></div><span class="pl-t pl-dur">--:--</span></div></div>';
+  return '<div class="pl-audio pl-yt">'+(label?('<div class="pl-aulabel" style="font-weight:800;color:#0069A8;font-size:14px;margin:0 0 6px">'+label+'</div>'):'')+'<div class="pl-row"><button class="pl-skip" data-d="-3" aria-label="رجوع ٣ ثواني">'+IC.b3+' \u0663 \u062b</button><button class="pl-play" aria-label="تشغيل الصوت"><span class="pl-pi">▶</span><span class="pl-pt">'+(label||'شغّل')+'</span></button><button class="pl-skip" data-d="3" aria-label="تقدّم ٣ ثواني">\u0663 \u062b '+IC.f3+'</button><span class="pl-spds">'+[0.75,1,1.25].map(v=>'<button class="pl-spd'+(speed===v?' on':'')+'" data-s="'+v+'">'+v+'×</button>').join('')+'</span><button class="pl-ar" aria-label="روح للنص العربي">عربي ⬇</button></div><div class="pl-seekrow"><span class="pl-t pl-cur">0:00</span><div class="pl-wave pl-track" role="slider" aria-label="شريط الصوت" tabindex="0"><i></i><b class="pl-knob"></b></div><span class="pl-t pl-dur">--:--</span></div></div>';
 }
+/* التعليق الصوتي (narr): عربي الأول وبعده الإنجليزي في نفس المقطع — زرار منفصل عن صوت التمرين */
+function narrBox(s){
+  if(!s || !s.narr) return '';
+  var v=String(s.narr);
+  var ST='display:flex;width:100%;justify-content:center;align-items:center;gap:8px;padding:11px 12px;border-radius:14px;border:2px solid #CFE4F3;background:#F4FAFF;color:#0069A8;font-weight:800;font-size:15px;cursor:pointer;box-sizing:border-box';
+  return '<div class="pl-audio pl-narr" style="margin:8px 0"><button class="pl-narrplay" style="'+ST+'" data-narr="'+v.replace(/"/g,'&quot;')+'" aria-label="اسمع الشرح">🎧 اسمع الشرح</button></div>';
+}
+var NARR_A=null;
+function playNarr(btn){
+  var v=btn.getAttribute('data-narr')||''; if(!v) return;
+  try{ if(NARR_A){ NARR_A.pause(); } }catch(e){}
+  var src=/[\/]|\.mp3(\?|$)/i.test(v) ? (v.charAt(0)==='/'?'':('audio/'+v.replace(/^audio\//,''))) : null;
+  try{ if(!src) src=clipUrl(v); }catch(e){ src=v; }
+  NARR_A=NARR_A||new Audio();
+  NARR_A.src=src; NARR_A.playbackRate=speed; NARR_A.play().catch(function(){});
+  btn.classList.add('playing'); setTimeout(function(){ btn.classList.remove('playing'); }, 800);
+}
+document.addEventListener('click', function(e){
+  var b=e.target && e.target.closest ? e.target.closest('.pl-narrplay') : null;
+  if(!b) return; e.preventDefault(); playNarr(b);
+});
 function fmtT(t){ if(!isFinite(t)||t<0) return '--:--'; t=Math.floor(t); return Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); }
 function uiTime(card){ if(!card) return; const id=card._aid; const live=A._id===id&&A.duration&&isFinite(A.duration); const d=live?A.duration:(card._dur||0); const c=live?A.currentTime:0;
   const bar=card.querySelector('.pl-wave i'), kn=card.querySelector('.pl-knob'), ce=card.querySelector('.pl-cur'), de=card.querySelector('.pl-dur'); const p=d?Math.min(100,c/d*100):0;
@@ -313,7 +342,7 @@ if(!window.__dkSpeak){ window.__dkSpeak=1;
     if(t.closest('.pl-sp-mine')){ if(box._url){ try{ if(box._au) box._au.pause(); box._au=new Audio(box._url); box._au.play(); }catch(x){} } return; }
     if(t.closest('.pl-sp-rec')){
       if(box._rec&&box._rec.state==='recording'){ try{box._rec.stop()}catch(x){} return; }
-      if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ msg.textContent='المتصفح ده مش بيسجّل صوت. تقدر تسمع صوت الدرس وتكمّل عادي.'; return; }
+      if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ msg.textContent='المتصفح ده مش بيسجّل صوت. تقدر تسمع صوت الكتاب وتكمّل عادي.'; return; }
       try{ if(window.__dkStopAudio) window.__dkStopAudio(); }catch(x){}
       navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
         const chunks=[]; const rec=new MediaRecorder(st); box._rec=rec;
@@ -324,11 +353,11 @@ if(!window.__dkSpeak){ window.__dkSpeak=1;
           if(box._url){ try{ URL.revokeObjectURL(box._url); }catch(x){} }
           box._url=URL.createObjectURL(b);
           if(mb) mb.disabled=false; if(rb) rb.textContent='🎤 سجّل تاني';
-          if(msg) msg.textContent='سجّلت. اسمع نفسك وقارن بصوت الدرس.';
+          if(msg) msg.textContent='سجّلت. اسمع نفسك وقارن بصوت الكتاب.';
         };
         rec.start(); if(rb) rb.textContent='⏹ وقّف التسجيل'; if(msg) msg.textContent='بيسجّل…';
       }).catch(function(){
-        if(msg) msg.textContent='الميكروفون مش مسموح. تقدر تسمع صوت الدرس وتكمّل عادي.';
+        if(msg) msg.textContent='الميكروفون مش مسموح. تقدر تسمع صوت الكتاب وتكمّل عادي.';
         if(rb) rb.disabled=false;
       });
     }
@@ -445,7 +474,7 @@ function speakBox(id){
   return '<div class="pl-speak" data-a="'+id+'"><div class="pl-sp-h">اتكلم إنجليزي: اسمع، سجّل صوتك، قارن</div>'+
     '<div class="pl-sp-row"><button type="button" class="pl-sp-rec">🎤 سجّل</button>'+
     '<button type="button" class="pl-sp-mine" disabled>▶ تسجيلك</button>'+
-    '<button type="button" class="pl-sp-book">🔊 صوت الدرس</button></div>'+
+    '<button type="button" class="pl-sp-book">🔊 صوت الكتاب</button></div>'+
     '<div class="pl-sp-msg" aria-live="polite"></div></div>';
 }
 function cropFor(sec){ try{ const m=(window.DK_CROPS||{})[LID]; if(!m) return null; for(let i=0;i<m.length;i++){ if(m[i].sec===sec) return m[i]; } }catch(e){} return null; }
@@ -456,7 +485,7 @@ function cropHTML(s){
   const c=cropFor(mm[1]); if(!c) return '';
   const imgs=c.imgs||[c.img], ws=c.w||[0], hs=c.hs||[];
   let im='';
-  for(let i=0;i<imgs.length;i++){ im+='<button type="button" class="pl-cropbtn" aria-label="افتح الصورة بالحجم الكامل"><img class="pl-crop" src="'+imgs[i]+'" alt="صفحة الدرس — القسم '+mm[1]+'"'+(ws[i]?(' width="'+ws[i]+'" height="'+(hs[i]||c.h)+'"'):'')+' loading="lazy"></button>'; }
+  for(let i=0;i<imgs.length;i++){ im+='<button type="button" class="pl-cropbtn" aria-label="افتح الصورة بالحجم الكامل"><img class="pl-crop" src="'+imgs[i]+'" alt="صفحة الكتاب — القسم '+mm[1]+'"'+(ws[i]?(' width="'+ws[i]+'" height="'+(hs[i]||c.h)+'"'):'')+' loading="lazy"></button>'; }
   if(c.cols) im='<div class="pl-cropgrid" style="--n:'+c.cols+'">'+im+'</div>';
   return '<figure class="pl-cropfig">'+im+
     '<figcaption><a href="#" class="pl-croplink" data-page="'+c.page+'">الصفحة كاملة</a></figcaption></figure>';
@@ -473,16 +502,16 @@ function render0(){
   h+='<div class="pl-card'+(back?' back':'')+(s.t==='section'?' pl-section':'')+(s.t==='end'?' pl-end':'')+'" id="plc">';
   if(s.t==='mc'||s.t==='tf') h+=exBar();
 
-  { const _au=(s.t==='learn')?null:(s.au||null); if(_au) h+=audioBox(_au); }  const nxt='<div class="pl-nav">'+(idx>0&&s.t!=='end'?'<button class="pl-back" aria-label="رجوع">→</button>':'')+'<button class="pl-next" id="plnext">التالي</button></div>';
-  if(s.t==='learn'){ const _ri=(window.STEPS?window.STEPS.indexOf(s):-1)+1; const _ex=(window.DK_EXPLAIN||{})[LID+'|'+_ri]; const _body=explainHTML(_ex,(LID==='dk-01')?null:s.h)||('<div class="pl-text">'+s.h+'</div>');
-    h+=audioBox(s.a)+_body+((LID==='dk-04'&&s.a)?speakBox(s.a):'')+nxt; }
+  { if(s.narr) h+=narrBox(s); const _au=(s.t==='learn')?null:(s.au||null); if(_au) h+=audioBox(_au, s.narr?'🎧 اسمع السؤال':null); }  const nxt='<div class="pl-nav">'+(idx>0&&s.t!=='end'?'<button class="pl-back" aria-label="رجوع">→</button>':'')+'<button class="pl-next" id="plnext">التالي</button></div>';
+  if(s.t==='learn'){ const _ri=(window.STEPS?window.STEPS.indexOf(s):-1)+1; const _ex=(window.DK_EXPLAIN||{})[LID+'|'+_ri]; const _body=explainHTML(_ex,s.h)||('<div class="pl-text">'+s.h+'</div>');
+    h+=(s.narr?narrBox(s):'')+audioBox(s.a, s.narr?'🎧 اسمع السؤال':null)+_body+((LID==='dk-04'&&s.a)?speakBox(s.a):'')+nxt; }
   else if(s.t==='section'){ const _t=s.h.replace(/^(<span class="em">.*?<\/span>\s*)+/,''), _r=/تذكّر واكتب/.test(s.h), _p=_t.replace(/<[^>]+>/g,'').trim(), _q=/^(الكويز|اختبر نفسك|Quiz)/i.test(_p);
     h+='<div class="big">'+(((document.querySelector('.lesson-head .emoji .em')||{}).textContent||'').trim()||IC.doc)+'</div><div class="pl-sec-kick">'+(_r?'تمرين قصير':(_q?'اختبار سريع':'بداية جزء جديد'))+'</div><h2>'+_t+'</h2>'+cropHTML(s)+((function(){const _ri=(window.STEPS?window.STEPS.indexOf(s):-1)+1;const _x=(window.DK_EXPLAIN||{})[LID+'|'+_ri];return _x?explainHTML(_x,null):'';})())+'<p class="pl-sec-sub">'+(s.sub?s.sub:(_r?'اقفل الصفحة وفكّر: إيه أهم فكرة في الجزء اللي فات؟ اكتبها في دماغك في سطر واحد، وبعدها شوف الإجابة.':(_q?'كام سؤال سريع يتأكدوا إنك فهمت. خد وقتك.':'الجزء ده بيشرح «'+_p+'» على كروت قصيرة. امشي كارت كارت، وفي الآخر سؤال بيتأكد إنك فهمت.')))+'</p>'+nxt.replace('>التالي<','>'+(_r?'شوف الإجابة':(_q?'يلا نختبر':'يلا نبدأ'))+'<'); }
   else if(s.t==='checkpoint'){ const doneN=S.slice(0,idx).filter(x=>x.t==='learn').length;
     h+='<div class="big">☕</div><h2>محطة استراحة</h2><div class="pl-sec-sub">خلّصت '+doneN+' كارت شرح. خد نفس، لو حابب وقفة دقيقة وقف، وبعدين كمّل.</div>'+nxt.replace('>التالي<','>كمّل<'); }
   else if(s.t==='rule'){ const _ri=(window.STEPS?window.STEPS.indexOf(s):-1)+1; const _x=(window.DK_EXPLAIN||{})[LID+'|'+_ri];
     const _box='<div class="pl-rule"><div class="pl-rule-h">'+IC.pin+' القاعدة بالعامية</div><div class="pl-rule-b">'+s.h+'</div></div>';
-    if(_x){ h+=explainHTML(_x,null)+((LID==='dk-01')?'':'<details class="pl-ex-more"><summary>تفاصيل القاعدة</summary>'+_box+'</details>')+nxt; }
+    if(_x){ h+=explainHTML(_x,null)+'<details class="pl-ex-more"><summary>تفاصيل القاعدة</summary>'+_box+'</details>'+nxt; }
     else { h+=_box+nxt; } }
   else if(s.t==='mc'||s.t==='tf'){
     h+='<div class="pl-q">'+s.q+'</div>';
