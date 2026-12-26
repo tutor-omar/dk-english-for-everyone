@@ -31,12 +31,12 @@ const S=(function(){ const raw=window.STEPS.filter(s=>!s.hide); const out=[]; le
   return out; })(), LID=window.LESSON_ID, M=window.AUDIO_MANIFEST||{audio:{},pdf:{}}; window.__plSteps=S;
 try{ localStorage.setItem('dk.last',LID); }catch(e){}
 try{ if(window.__dkQFix) window.__dkQFix(S); }catch(e){ window.__qfixErr=String(e); }
-/* ٣ أجزاء الدرس: شرح المحتوى / تمارين كتاب الطالب / كتاب الواجب (مخفي لحد ما ملفاته توصل) */
+/* ٣ أجزاء الدرس: شرح المحتوى / تمارين الدرس / واجب الدرس (مخفي لحد ما ملفاته توصل) */
 (function(){
   try{
     const EX={mc:1,tf:1,recall:1,write:1};
     const expl=[],exer=[],tail=[];
-    S.forEach(function(x){ if(x.t==='end') tail.push(x); else if(EX[x.t]) exer.push(x); else expl.push(x); });
+    S.forEach(function(x){ if(x.t==='end') tail.push(x); else if(EX[x.t]&&!x.inline) exer.push(x); else expl.push(x); });
     const pb=(window.DK_PRACTICE&&window.DK_PRACTICE[LID]&&window.DK_PRACTICE[LID].steps)||null;
     const ord=expl.concat(exer,tail);
     if(ord.length===S.length){ for(let i=0;i<ord.length;i++) S[i]=ord[i]; }
@@ -60,7 +60,7 @@ try{ const pq=new URLSearchParams(location.search).get('part'); if(NP>1&&pq&&/^\
 try{ if(NP>1){ const q0=st(); q0.np=q0.np||{}; if(q0.np[LID]!==NP){ q0.np[LID]=NP; save(q0); } } }catch(e){}
 function partsUI(){ if(NP<2) return; let bar=document.getElementById('plparts'); if(!bar){ bar=document.createElement('div'); bar.className='parts'; bar.id='plparts'; root.parentNode.insertBefore(bar,root); }
   const cp=pend?partOf(idx):partOf(idx), pd=(st().pd||{})[LID]||[]; let h='';
-  const NM=['شرح المحتوى','تمارين كتاب الطالب','كتاب الواجب'];
+  const NM=['شرح المحتوى','تمارين الدرس','واجب الدرس'];
   PARTS.forEach((r_,k)=>{ const done=pd.indexOf(k)>=0||k<cp; h+='<a href="?part='+(k+1)+'" data-p="'+k+'"'+(k===cp?' aria-current="page"':'')+'>'+(done&&k!==cp?'✓ ':'')+AR(k+1)+' · '+(NM[k]||('جزء '+(k+1)))+(k===cp?' <span class="pc">· إنت هنا</span>':'')+'</a>'; });
   if(!(window.__dkSplit&&window.__dkSplit.practice)) h+='<span class="pp-soon" aria-disabled="true">'+AR(3)+' · '+NM[2]+' <b>قريب</b></span>';
   try{ if(!PEEK){ const q1=st(); q1.pp=q1.pp||{}; if(q1.pp[LID]!==cp+1){ q1.pp[LID]=cp+1; save(q1); } } }catch(e){}
@@ -94,7 +94,7 @@ const A=new Audio(); A.preload='none'; window.__plAudio=()=>A; const PRE={};
 let unlocked=false, speed=1;
 let listen=false, listenI=-1; // listen mode: learn cards play one after another, no questions
 
-/* الشرح: إنجليزي وتحته ترجمة عربي (باتشات وكيل المحتوى)، وتفاصيل القاعدة من الكتاب تتحت في «تفاصيل» */
+/* الشرح: إنجليزي وتحته ترجمة عربي (باتشات وكيل المحتوى)، وتفاصيل القاعدة تتحت في «تفاصيل» */
 
 /* التغذية الراجعة: ما ينفعش نص «إجابتك مش صح» يقول الإجابة الصح — ده بيكرّر اللي تحت ويكون متناقض */
 function cleanWrong(txt,correct){
@@ -145,11 +145,12 @@ function explainHTML(ex,orig){
   if(!ex) return null;
   const en=(ex.en||'').trim(), ar=(ex.ar||'').trim();
   if(!en&&!ar) return null;
-  let h='<div class="pl-ex">';
-  if(en) h+='<div class="pl-ex-en" dir="ltr" style="unicode-bidi:isolate">'+en+'</div>';
-  if(ar) h+='<div class="pl-ex-ar">'+ar+'</div>';
+  const af=!!ex.arFirst; let h='<div class="pl-ex'+(af?' arfirst':'')+'">';
+  const enH=en?'<div class="pl-ex-en" dir="ltr" style="unicode-bidi:isolate">'+en+'</div>':'';
+  const arH=ar?'<div class="pl-ex-ar">'+ar+'</div>':'';
+  h+=(af?(arH+enH):(enH+arH));
   h+='</div>';
-  if(orig) h+='<details class="pl-ex-more"><summary>تفاصيل القاعدة من الكتاب</summary><div class="pl-text">'+orig+'</div></details>';
+  if(orig) h+='<details class="pl-ex-more"><summary>تفاصيل القاعدة</summary><div class="pl-text">'+orig+'</div></details>';
   return h;
 }
 
@@ -312,7 +313,7 @@ if(!window.__dkSpeak){ window.__dkSpeak=1;
     if(t.closest('.pl-sp-mine')){ if(box._url){ try{ if(box._au) box._au.pause(); box._au=new Audio(box._url); box._au.play(); }catch(x){} } return; }
     if(t.closest('.pl-sp-rec')){
       if(box._rec&&box._rec.state==='recording'){ try{box._rec.stop()}catch(x){} return; }
-      if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ msg.textContent='المتصفح ده مش بيسجّل صوت. تقدر تسمع صوت الكتاب وتكمّل عادي.'; return; }
+      if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ msg.textContent='المتصفح ده مش بيسجّل صوت. تقدر تسمع صوت الدرس وتكمّل عادي.'; return; }
       try{ if(window.__dkStopAudio) window.__dkStopAudio(); }catch(x){}
       navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
         const chunks=[]; const rec=new MediaRecorder(st); box._rec=rec;
@@ -323,11 +324,11 @@ if(!window.__dkSpeak){ window.__dkSpeak=1;
           if(box._url){ try{ URL.revokeObjectURL(box._url); }catch(x){} }
           box._url=URL.createObjectURL(b);
           if(mb) mb.disabled=false; if(rb) rb.textContent='🎤 سجّل تاني';
-          if(msg) msg.textContent='سجّلت. اسمع نفسك وقارن بصوت الكتاب.';
+          if(msg) msg.textContent='سجّلت. اسمع نفسك وقارن بصوت الدرس.';
         };
         rec.start(); if(rb) rb.textContent='⏹ وقّف التسجيل'; if(msg) msg.textContent='بيسجّل…';
       }).catch(function(){
-        if(msg) msg.textContent='الميكروفون مش مسموح. تقدر تسمع صوت الكتاب وتكمّل عادي.';
+        if(msg) msg.textContent='الميكروفون مش مسموح. تقدر تسمع صوت الدرس وتكمّل عادي.';
         if(rb) rb.disabled=false;
       });
     }
@@ -444,7 +445,7 @@ function speakBox(id){
   return '<div class="pl-speak" data-a="'+id+'"><div class="pl-sp-h">اتكلم إنجليزي: اسمع، سجّل صوتك، قارن</div>'+
     '<div class="pl-sp-row"><button type="button" class="pl-sp-rec">🎤 سجّل</button>'+
     '<button type="button" class="pl-sp-mine" disabled>▶ تسجيلك</button>'+
-    '<button type="button" class="pl-sp-book">🔊 صوت الكتاب</button></div>'+
+    '<button type="button" class="pl-sp-book">🔊 صوت الدرس</button></div>'+
     '<div class="pl-sp-msg" aria-live="polite"></div></div>';
 }
 function cropFor(sec){ try{ const m=(window.DK_CROPS||{})[LID]; if(!m) return null; for(let i=0;i<m.length;i++){ if(m[i].sec===sec) return m[i]; } }catch(e){} return null; }
@@ -455,7 +456,7 @@ function cropHTML(s){
   const c=cropFor(mm[1]); if(!c) return '';
   const imgs=c.imgs||[c.img], ws=c.w||[0], hs=c.hs||[];
   let im='';
-  for(let i=0;i<imgs.length;i++){ im+='<button type="button" class="pl-cropbtn" aria-label="افتح الصورة بالحجم الكامل"><img class="pl-crop" src="'+imgs[i]+'" alt="صفحة الكتاب — القسم '+mm[1]+'"'+(ws[i]?(' width="'+ws[i]+'" height="'+(hs[i]||c.h)+'"'):'')+' loading="lazy"></button>'; }
+  for(let i=0;i<imgs.length;i++){ im+='<button type="button" class="pl-cropbtn" aria-label="افتح الصورة بالحجم الكامل"><img class="pl-crop" src="'+imgs[i]+'" alt="صفحة الدرس — القسم '+mm[1]+'"'+(ws[i]?(' width="'+ws[i]+'" height="'+(hs[i]||c.h)+'"'):'')+' loading="lazy"></button>'; }
   if(c.cols) im='<div class="pl-cropgrid" style="--n:'+c.cols+'">'+im+'</div>';
   return '<figure class="pl-cropfig">'+im+
     '<figcaption><a href="#" class="pl-croplink" data-page="'+c.page+'">الصفحة كاملة</a></figcaption></figure>';
@@ -473,7 +474,7 @@ function render0(){
   if(s.t==='mc'||s.t==='tf') h+=exBar();
 
   { const _au=(s.t==='learn')?null:(s.au||null); if(_au) h+=audioBox(_au); }  const nxt='<div class="pl-nav">'+(idx>0&&s.t!=='end'?'<button class="pl-back" aria-label="رجوع">→</button>':'')+'<button class="pl-next" id="plnext">التالي</button></div>';
-  if(s.t==='learn'){ const _ri=(window.STEPS?window.STEPS.indexOf(s):-1)+1; const _ex=(window.DK_EXPLAIN||{})[LID+'|'+_ri]; const _body=explainHTML(_ex,s.h)||('<div class="pl-text">'+s.h+'</div>');
+  if(s.t==='learn'){ const _ri=(window.STEPS?window.STEPS.indexOf(s):-1)+1; const _ex=(window.DK_EXPLAIN||{})[LID+'|'+_ri]; const _body=explainHTML(_ex,(LID==='dk-01')?null:s.h)||('<div class="pl-text">'+s.h+'</div>');
     h+=audioBox(s.a)+_body+((LID==='dk-04'&&s.a)?speakBox(s.a):'')+nxt; }
   else if(s.t==='section'){ const _t=s.h.replace(/^(<span class="em">.*?<\/span>\s*)+/,''), _r=/تذكّر واكتب/.test(s.h), _p=_t.replace(/<[^>]+>/g,'').trim(), _q=/^(الكويز|اختبر نفسك|Quiz)/i.test(_p);
     h+='<div class="big">'+(((document.querySelector('.lesson-head .emoji .em')||{}).textContent||'').trim()||IC.doc)+'</div><div class="pl-sec-kick">'+(_r?'تمرين قصير':(_q?'اختبار سريع':'بداية جزء جديد'))+'</div><h2>'+_t+'</h2>'+cropHTML(s)+((function(){const _ri=(window.STEPS?window.STEPS.indexOf(s):-1)+1;const _x=(window.DK_EXPLAIN||{})[LID+'|'+_ri];return _x?explainHTML(_x,null):'';})())+'<p class="pl-sec-sub">'+(s.sub?s.sub:(_r?'اقفل الصفحة وفكّر: إيه أهم فكرة في الجزء اللي فات؟ اكتبها في دماغك في سطر واحد، وبعدها شوف الإجابة.':(_q?'كام سؤال سريع يتأكدوا إنك فهمت. خد وقتك.':'الجزء ده بيشرح «'+_p+'» على كروت قصيرة. امشي كارت كارت، وفي الآخر سؤال بيتأكد إنك فهمت.')))+'</p>'+nxt.replace('>التالي<','>'+(_r?'شوف الإجابة':(_q?'يلا نختبر':'يلا نبدأ'))+'<'); }
@@ -481,7 +482,7 @@ function render0(){
     h+='<div class="big">☕</div><h2>محطة استراحة</h2><div class="pl-sec-sub">خلّصت '+doneN+' كارت شرح. خد نفس، لو حابب وقفة دقيقة وقف، وبعدين كمّل.</div>'+nxt.replace('>التالي<','>كمّل<'); }
   else if(s.t==='rule'){ const _ri=(window.STEPS?window.STEPS.indexOf(s):-1)+1; const _x=(window.DK_EXPLAIN||{})[LID+'|'+_ri];
     const _box='<div class="pl-rule"><div class="pl-rule-h">'+IC.pin+' القاعدة بالعامية</div><div class="pl-rule-b">'+s.h+'</div></div>';
-    if(_x){ h+=explainHTML(_x,null)+'<details class="pl-ex-more"><summary>تفاصيل القاعدة من الكتاب</summary>'+_box+'</details>'+nxt; }
+    if(_x){ h+=explainHTML(_x,null)+((LID==='dk-01')?'':'<details class="pl-ex-more"><summary>تفاصيل القاعدة</summary>'+_box+'</details>')+nxt; }
     else { h+=_box+nxt; } }
   else if(s.t==='mc'||s.t==='tf'){
     h+='<div class="pl-q">'+s.q+'</div>';

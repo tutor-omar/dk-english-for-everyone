@@ -209,7 +209,7 @@ if(document.readyState!=='loading')go();else document.addEventListener('DOMConte
   };
 })();
 
-/* DK: «صفحة الكتاب» — book page in a LEFT PANEL (was a tab) + full-screen reader */
+/* DK: «صفحة الدرس» — book page in a LEFT PANEL (was a tab) + full-screen reader */
 (function(){
   function pagesFor(id){ var out=null; ((window.DK||{}).units||[]).forEach(function(u){(u.lessons||[]).forEach(function(l){ if(l.id===id&&l.pages&&l.pages.length) out=l.pages; });}); return out; }
   function num(n){ return (typeof dkNum==='function')?dkNum(n):String(n); }
@@ -224,7 +224,7 @@ if(document.readyState!=='loading')go();else document.addEventListener('DOMConte
       var tabs=null;
 
       var pane=document.createElement('aside'); pane.className='dk-bk-pane'; pane.id='dk-book';
-      pane.innerHTML='<div class="dk-bk-head"><b>صفحة الكتاب</b>'+
+      pane.innerHTML='<div class="dk-bk-head"><b>صفحة الدرس</b>'+
         '<button type="button" class="dk-ico" id="dkb-zout" aria-label="تصغير">−</button>'+
         '<button type="button" class="dk-ico" id="dkb-zin" aria-label="تكبير">+</button>'+
         '<button type="button" class="dk-ico" id="dkb-openfs" aria-label="ملء الشاشة">⤢</button>'+
@@ -233,11 +233,11 @@ if(document.readyState!=='loading')go();else document.addEventListener('DOMConte
         '<div class="dk-book-bar"><button type="button" id="dkb-prev" aria-label="الصفحة السابقة">‹ السابقة</button>'+
         '<span class="dk-book-lbl" id="dkb-lbl"></span>'+
         '<button type="button" id="dkb-next" aria-label="الصفحة اللي بعدها">التالية ›</button></div>'+
-        '<div class="dk-book-stage" id="dkb-stage"><img id="dkb-img" alt="صفحة من كتاب DK" decoding="async"></div>';
+        '<div class="dk-book-stage" id="dkb-stage"><img id="dkb-img" alt="صفحة من الدرس" decoding="async"></div>';
       document.body.appendChild(pane);
 
       var rail=document.createElement('button'); rail.type='button'; rail.className='dk-bk-rail';
-      rail.innerHTML='صفحة الكتاب'; rail.setAttribute('aria-label','افتح صفحة الكتاب');
+      rail.innerHTML='صفحة الدرس'; rail.setAttribute('aria-label','افتح صفحة الدرس');
       document.body.appendChild(rail); document.body.classList.add('has-rail');
 
       /* ---- full-screen reader ---- */
@@ -246,7 +246,7 @@ if(document.readyState!=='loading')go();else document.addEventListener('DOMConte
         '<button type="button" class="dk-fs-x" id="dkfs-x" aria-label="إغلاق ملء الشاشة">✕</button></div>'+
         '<button type="button" class="dk-fs-nav dk-fs-prev" id="dkfs-prev" aria-label="الصفحة السابقة">‹</button>'+
         '<button type="button" class="dk-fs-nav dk-fs-next" id="dkfs-next" aria-label="الصفحة اللي بعدها">›</button>'+
-        '<div class="dk-fs-stage" id="dkfs-stage"><img id="dkfs-img" alt="صفحة من كتاب DK" decoding="async"></div>'+
+        '<div class="dk-fs-stage" id="dkfs-stage"><img id="dkfs-img" alt="صفحة من الدرس" decoding="async"></div>'+
         '<div class="dk-fs-tip">اسحب بإصبعين للتكبير · دوس مرتين للتكبير</div>';
       document.body.appendChild(fs);
 
@@ -404,10 +404,10 @@ if(document.readyState!=='loading')go();else document.addEventListener('DOMConte
         return {k:k, label:short(S[k].h||('جزء '+(j+1)), j===0?0:1, used)};
       });
       var host=document.createElement('nav'); host.className='dk-parts'; host.id='dk-parts';
-      var row=''; /* شريحة صفحة الكتاب بتتحط الأول في آخر الدالة */
+      var row=''; /* شريحة صفحة الدرس بتتحط الأول في آخر الدالة */
       for(var q=0;q<parts.length;q++) row+='<button type="button" class="dk-pc" data-k="'+parts[q].k+'">'+parts[q].label+'</button>';
       /* لعبة الكلمات بقت كارت حقيقي جوه كارت النهاية — مفيش شريحة هنا */
-      row='<button type="button" class="dk-pc dk-bk-chip" id="dk-bk-chip">صفحة الكتاب</button>'+row;
+      row='<button type="button" class="dk-pc dk-bk-chip" id="dk-bk-chip">صفحة الدرس</button>'+row;
       host.innerHTML='<div class="dk-prow" id="dk-prow">'+row+'</div>';
       player.parentNode.insertBefore(host,player);
 
@@ -448,7 +448,7 @@ if(document.readyState!=='loading')go();else document.addEventListener('DOMConte
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
 })();
 
-/* وقف الصوت لما أي طبقة تتقفل (صفحة الكتاب / ملء الشاشة / الهينت) */
+/* وقف الصوت لما أي طبقة تتقفل (صفحة الدرس / ملء الشاشة / الهينت) */
 function dkStopAudio(){ try{ if(window.__dkStopAudio) window.__dkStopAudio(); }catch(e){} }
 
 /* ===== UX-A: شريط سفلي ثابت + أرقام عربية ===== */
