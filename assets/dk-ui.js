@@ -255,7 +255,7 @@ if(document.readyState!=='loading')go();else document.addEventListener('DOMConte
           dl=pane.querySelector('#dkb-dl'), pv=pane.querySelector('#dkb-prev'), nx=pane.querySelector('#dkb-next');
       var fsi=fs.querySelector('#dkfs-img'), fsl=fs.querySelector('#dkfs-lbl'),
           fst=fs.querySelector('#dkfs-stage'), fpv=fs.querySelector('#dkfs-prev'), fnx=fs.querySelector('#dkfs-next');
-      function src(n){ return 'assets/pages/page-'+pad(n)+'.jpg?v=101'; }
+      function src(n){ return 'assets/pages/page-'+pad(n)+'.jpg?v=290'; }
       function paint(){
         img.style.maxWidth=zoom+'%';
         lbl.textContent='صفحة '+num(pages[i]);
