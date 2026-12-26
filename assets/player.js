@@ -91,6 +91,9 @@ hint:'<svg viewBox="0 0 24 24" aria-hidden="true" style="'+w+'"><path d="M9 18h6
 load:'<svg viewBox="0 0 24 24" aria-hidden="true" style="'+w+'"><circle cx="12" cy="12" r="9" opacity=".25"/><path d="M21 12a9 9 0 00-9-9"/></svg>'
 };})();
 const A=new Audio(); A.preload='none'; window.__plAudio=()=>A; const PRE={};
+/* قاعدة واحدة: صوت واحد بس في نفس الوقت — أي تشغيل لصوت الكارت بيوقف الشرح، وأي شرح بيوقف صوت الكارت */
+A.addEventListener('play', function(){ try{ stopNarr(); }catch(e){} });
+window.__dkStopNarr=function(){ try{ stopNarr(); }catch(e){} };
 let unlocked=false, speed=1;
 let listen=false, listenI=-1; // listen mode: learn cards play one after another, no questions
 
@@ -126,6 +129,7 @@ document.addEventListener('click', function(e){
   var b = e.target && e.target.closest ? e.target.closest('.pl-all') : null;
   if(!b || !b.dataset.list) return;
   e.preventDefault();
+  try{ stopNarr(); }catch(e){}
   var list = b.dataset.list.split('|'), i = 0;
   var pi = b.querySelector('.pl-pi'), pt = b.querySelector('.pl-pt');
   function step(){
@@ -173,7 +177,7 @@ function listenFind(from){ for(let j=from;j<S.length;j++){ if(S[j].t==='learn') 
 function listenAdv(){ if(!listen||idx!==listenI) return; const i=listenI; setTimeout(()=>{ if(listen&&idx===i) listenNext(); },500); }
 function listenNext(){ const j=listenFind(idx+1); if(j<0){ listen=false; idx=S.length-1; } else idx=j; render(); const sc=()=>{ try{ const t=document.getElementById('plc'); if(t) window.scrollTo({top:Math.max(0,t.getBoundingClientRect().top+scrollY-90)}); }catch(e){} }; sc(); requestAnimationFrame(sc); setTimeout(sc,150); }
 function soundOn(){ return st().mute!==true; }
-function stopAudio(){ A.onplay=A.onplaying=A.onwaiting=A.onpause=A.onended=A.ontimeupdate=A.onerror=null; stopWA(); try{A.pause()}catch(e){} document.querySelectorAll('.pl-card.playing').forEach(c=>c.classList.remove('playing')); }
+function stopAudio(){ A.onplay=A.onplaying=A.onwaiting=A.onpause=A.onended=A.ontimeupdate=A.onerror=null; stopWA(); try{A.pause()}catch(e){} document.querySelectorAll('.pl-card.playing').forEach(c=>c.classList.remove('playing'));  try{ stopNarr(); }catch(e){} }
 let ctx=null;
 function ac(){ if(!ctx){ try{ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){} } if(ctx&&ctx.state==='suspended') ctx.resume(); return ctx; }
 function tone(f,t0,d,type,vol){ const c=ac(); if(!c) return; const o=c.createOscillator(), g=c.createGain(); o.type=type||'sine'; o.frequency.setValueAtTime(f,c.currentTime+t0);
@@ -224,6 +228,7 @@ function setPlayUI(btn,playing){
 }
 function playClip(id,card){
   if(!soundOn()||!hasClip(id)) return;
+  stopNarr();
   stopWA();
   A.onplay=A.onplaying=A.onwaiting=A.onpause=A.onended=A.ontimeupdate=A.onerror=null;
   const btn=card&&card.querySelector('.pl-play'); let failed=false;
@@ -274,6 +279,7 @@ function narrBox(s){
 }
 
 var NARR_A=null, NARR_BTN=null;
+function stopNarr(){ try{ if(NARR_A&&!NARR_A.paused) NARR_A.pause(); }catch(e){} try{ if(NARR_BTN) narrUI(NARR_BTN,'idle'); }catch(e){} }
 function narrUI(btn,state){
   if(!btn) return;
   btn.setAttribute('data-state',state);
@@ -287,6 +293,7 @@ function narrBar(btn,p){ try{ var b=btn&&btn.parentNode&&btn.parentNode.querySel
 function playNarr(btn){
   var v=btn.getAttribute('data-narr')||''; if(!v) return;
   if(NARR_A && NARR_BTN===btn && !NARR_A.paused){ try{ NARR_A.pause(); }catch(e){} narrUI(btn,'paused'); return; }
+  try{ stopAudio(); }catch(e){}
   try{ if(NARR_A) NARR_A.pause(); }catch(e){}
   if(NARR_BTN && NARR_BTN!==btn) narrUI(NARR_BTN,'idle');
   var src=/[\/]|\.mp3(\?|$)/i.test(v) ? (v.charAt(0)==='/'?'':('audio/'+v.replace(/^audio\//,''))) : null;
@@ -356,7 +363,7 @@ function wireAudio(card,id){
       const s1=st(); s1.mute=true; save(s1); try{ const mm=document.getElementById('plmute'); if(mm) mm.innerHTML=IC.mute; }catch(e){} }
     else { const s0=st(); if(s0.mute){ s0.mute=false; save(s0); try{ const mm=document.getElementById('plmute'); if(mm) mm.innerHTML=IC.vol; }catch(e){} } playClip(id,card); } };
   /* autoplay: الصوت بيدأ لوحده مع كل كارت مفتوح، إلا لو المستخدم وقّفه */
-  setTimeout(function(){ try{ if(card.isConnected&&card._aid===id&&soundOn()) playClip(id,card); }catch(e){} },60);
+  setTimeout(function(){ try{ if(card.isConnected&&card._aid===id&&soundOn()&&!card.querySelector('.pl-narrplay')) playClip(id,card); }catch(e){} },60);
 
 }
 /* بركة إنجليزي: pool بيتاخد منه عشوائي، بيشتغل فوق صوت المكافأة، وعمره ما بيغطي سؤال بيتقري */
@@ -529,7 +536,7 @@ function cropHTML(s){
   return '<figure class="pl-cropfig">'+im+
     '<figcaption><a href="#" class="pl-croplink" data-page="'+c.page+'">الصفحة كاملة</a></figcaption></figure>';
 }
-function render0(){ try{ if(NARR_A) NARR_A.pause(); }catch(e){}
+function render0(){ try{ stopNarr(); }catch(e){} try{ stopAudio(); }catch(e){}
   stopAudio();
   if(listen&&S[idx].t!=='learn'&&S[idx].t!=='end'&&S[idx].t!=='checkpoint'){ const j=listenFind(idx); if(j>=0) idx=j; else { listen=false; idx=S.length-1; } }
   if(S[idx].t==='end') listen=false;
@@ -579,7 +586,7 @@ function render0(){ try{ if(NARR_A) NARR_A.pause(); }catch(e){}
       if(_nb&&__auOk){ setTimeout(function(){ if(document.contains(_nb)) playNarr(_nb); },140); }
       else if(_nb&&!window.__narrTried){ window.__narrTried=true; setTimeout(function(){ if(document.contains(_nb)) playNarr(_nb); },160); } } }catch(e){}
   try{ const hb=document.getElementById('plhint'); if(hb){ hb.onclick=()=>{ const b=document.getElementById('plhintbody'); if(!b) return; b.hidden=!b.hidden; hb.classList.toggle('open',!b.hidden); sfx('click'); }; } }catch(e){}
-  document.getElementById('plmute').onclick=()=>{ const q=st(); q.mute=soundOn(); save(q); if(q.mute) stopAudio(); else { ac(); sfx('click'); } document.getElementById('plmute').innerHTML=soundOn()?IC.vol:IC.mute; };
+  document.getElementById('plmute').onclick=()=>{ const q=st(); q.mute=soundOn(); save(q); if(q.mute){ stopNarr(); stopAudio(); } else { ac(); sfx('click'); } document.getElementById('plmute').innerHTML=soundOn()?IC.vol:IC.mute; };
   if(s.t==='section'&&!back&&idx>0) sfx('power');
   if(s.t==='learn'&&unlocked) playClip(s.a,card);
   if(s.t==='learn'&&listen&&!hasClip(s.a)){ const i0=idx; setTimeout(()=>{ if(listen&&idx===i0) listenNext(); },3500); }
