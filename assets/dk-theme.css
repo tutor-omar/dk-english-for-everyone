@@ -252,7 +252,7 @@ body.bk-open .dk-bk-pane{transform:none}
 .dk-dot.cur{background:var(--dk-blue);transform:scale(1.35)}
 /* lesson parts bar: sticky chips, one per real lesson section */
 .dk-parts{position:sticky;top:calc(var(--dk-head) - 2px);z-index:26;background:var(--dk-bg);margin:0 0 8px;padding:8px 0 6px;border-bottom:1px solid var(--dk-line);box-shadow:0 6px 12px -7px rgba(0,20,40,.22)}
-.dk-prow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px;-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(to left,#000 calc(100% - 24px),transparent 100%)}
+.dk-prow{display:flex;flex-wrap:wrap;gap:8px;overflow:visible;padding-bottom:2px}
 .dk-prow::-webkit-scrollbar{display:none}
 .dk-pc{flex:0 0 auto;white-space:nowrap;border:1px solid var(--dk-line);background:#fff;color:var(--dk-ink-2);
   font-family:var(--font);font-size:14px;font-weight:700;padding:8px 13px;border-radius:999px;cursor:pointer;line-height:1.2}
@@ -330,7 +330,7 @@ body.bk-open .dk-bk-pane{transform:none}
 .dk-lnav a b,.dk-lnav a span,.dk-sres b,.dk-sres .s-t{unicode-bidi:plaintext}
 
 /* الشريط الجانبي «صفحة الكتاب» بياخد جُتر خاص بيه: صف الشرائح بيسيبلو مساحة فمفيش شريحة بتتقص */
-body.has-rail .dk-prow{padding-inline-end:34px;-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to left,#000 calc(100% - 26px),transparent 100%)}
+body.has-rail .dk-prow{padding-inline-end:34px}
 @media(max-width:760px){ body.has-rail .dk-prow{padding-inline-end:32px} }
 @media(max-width:760px){ .dk-bk-rail{display:none!important} }
 .dk-pc.dk-bk-chip{color:var(--dk-blue-d,#0069A8);border-color:#BBD8EC;background:#fff;font-weight:700}
@@ -394,6 +394,8 @@ body.dk-scrolled .dk-logo>span:not(.badge){display:none!important}
 }
 
 @media(max-width:760px){
+  /* الشرايط بتلتف على كذا سطر على الموبايل — لو فضلت sticky هتاكل الشاشة، فبتتحرك مع الصفحة */
+  .dk-parts{position:static}
   body.dk-scrolled .dk-nav a[href="index.html"]{display:none}
   body.dk-scrolled .dk-top .wrap{flex-wrap:nowrap!important;row-gap:0!important}
   body.dk-scrolled .dk-top .wrap .dk-logo{order:1}
