@@ -342,7 +342,7 @@ function review(q0){
     const o=queue[qi]; let opts, ans, idxs0=[0,1,2,3];
     if(o.t==='tf'){ opts=['صح','غلط']; ans=o.ans?0:1; }
     else { const idxs=o.opts.map((_,i)=>i); for(let i=idxs.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [idxs[i],idxs[j]]=[idxs[j],idxs[i]]; } opts=idxs.map(i=>o.opts[i]); ans=idxs.indexOf(o.ans); idxs0=idxs; }
-    let h='<div class="pl-top"><div class="pl-bar"><i style="width:'+Math.round(qi/queue.length*100)+'%"></i></div><div class="pl-count" dir="ltr">'+(qi+1)+' / '+queue.length+'</div></div>';
+    let h='<div class="pl-top"><div class="pl-bar"><i style="width:'+Math.round(qi/queue.length*100)+'%"></i></div><div class="pl-count">سؤال '+AR(qi+1)+' من '+AR(queue.length)+'</div></div>';
     var HDR=_isQuiz?['🎯','كويز الدرس','أسئلة من الدرس ده. مفيش إجابة بتظهر قبل ما تختار.']:['🔁','مراجعة الأخطاء','الأسئلة اللي غلطت فيها، حلّها صح قبل ما تخلّص.'];
     h+='<div class="pl-card" id="plc"><div class="big">'+HDR[0]+'</div><h2 style="margin:0 0 6px">'+HDR[1]+'</h2><div class="pl-hint" style="color:#666;margin-bottom:10px">'+HDR[2]+'</div><div class="pl-q">'+o.q+'</div>';
     opts.forEach((t,k)=>{ h+='<button class="pl-opt" data-k="'+k+'">'+t+'</button>'; });
@@ -490,8 +490,8 @@ function render0(){
     opts.forEach((o,k)=>{ h+='<button class="pl-opt" data-k="'+k+'">'+o+'</button>'; });
     h+='<div id="plfb" aria-live="polite"></div>';
   }
-  else if(s.t==='recall'){ h+='<div class="pl-q">'+s.q+'</div><div class="pl-hint" style="color:#666;margin-bottom:10px">اكتب إجابتك بإيدك الأول، وبعدين اضغط.</div><textarea class="pl-write" id="plrw" placeholder="اكتب إجابتك هنا… بتتحفظ عندك"></textarea><button class="pl-next" id="plshow" style="background:#0088D0;box-shadow:0 6px 0 #0069A8">الإجابة النموذجية</button><div id="plfb" aria-live="polite"></div>'; }
-  else if(s.t==='write'){ h+='<div class="pl-q">'+s.q+'</div>'+(s.a?'<div id="plmodel"></div>':'')+'<textarea class="pl-write" id="plw" placeholder="اكتب إجابتك هنا… بتتحفظ عندك"></textarea>'+MICBAR+(s.a?'<button class="pl-next" id="plsub" style="background:#0088D0;box-shadow:0 6px 0 #0069A8">سلّم إجابتي وقارنها</button><button class="pl-btn2" id="plshowm" style="margin-top:8px">الإجابة النموذجية</button>':'')+(s.a?'<div id="plhw" style="margin:10px 0;padding:8px 12px;border-radius:12px;background:#eef6fb;color:#35566b;font-weight:700;font-size:15px;text-align:center">✍️ اكتب إجابتك، وبعدين اضغط «الإجابة النموذجية» تقارن — زر «التالي» بيظهر بعدها</div>':'')+'<div class="pl-nav" id="plnavw">'+(idx>0?'<button class="pl-back" aria-label="رجوع">→</button>':'')+'<button class="pl-next" id="plnext">التالي</button></div>'+(s.a?'<div class="pl-hint" id="plnexthint" style="color:#888;font-size:13px;margin-top:8px;text-align:center">«التالي» شغال في أي وقت — مش لازم تسلّم</div>':''); }
+  else if(s.t==='recall'){ h+='<div class="pl-q">'+s.q+'</div><div class="pl-hint" style="color:#666;margin-bottom:10px">اكتب إجابتك بإيدك الأول، وبعدين اضغط.</div><textarea class="pl-write" id="plrw" placeholder="اكتب إجابتك هنا… بتتحفظ عندك"></textarea><button class="pl-next" id="plshow" style="background:#0088D0;box-shadow:0 6px 0 #0069A8">الإجابة النموذجية</button><button class="pl-btn2" id="plskip" style="margin-top:8px">تخطي السؤال</button><div id="plfb" aria-live="polite"></div>'; }
+  else if(s.t==='write'){ h+='<div class="pl-q">'+s.q+'</div>'+(s.a?'<div id="plmodel"></div>':'')+'<textarea class="pl-write" id="plw" placeholder="اكتب إجابتك هنا… بتتحفظ عندك"></textarea>'+MICBAR+(s.a?'<button class="pl-next" id="plsub" style="background:#0088D0;box-shadow:0 6px 0 #0069A8">سلّم إجابتي وقارنها</button><button class="pl-btn2" id="plshowm" style="margin-top:8px">الإجابة النموذجية</button><button class="pl-btn2" id="plskip" style="margin-top:8px">تخطي السؤال</button>':'')+(s.a?'<div id="plhw" style="margin:10px 0;padding:8px 12px;border-radius:12px;background:#eef6fb;color:#35566b;font-weight:700;font-size:15px;text-align:center">✍️ اكتب إجابتك، وبعدين اضغط «الإجابة النموذجية» تقارن — زر «التالي» بيظهر بعدها</div>':'')+'<div class="pl-nav" id="plnavw">'+(idx>0?'<button class="pl-back" aria-label="رجوع">→</button>':'')+'<button class="pl-next" id="plnext">التالي</button></div>'+(s.a?'<div class="pl-hint" id="plnexthint" style="color:#888;font-size:13px;margin-top:8px;text-align:center">«التالي» شغال في أي وقت — مش لازم تسلّم</div>':''); }
   else if(s.t==='end'){
     const pdf=M.pdf&&M.pdf[LID];
     h+='<div class="big">🏆</div><h2>برافو! خلصت الدرس</h2><div class="xps">'+(gained>0?'⭐ كسبت '+AR(gained)+' نقطة في الدرس ده':'⭐ خلّصت الدرس — كل خطوة عدّت، واللي غلطت فيه مستني في المراجعة')+'</div>';
@@ -503,7 +503,8 @@ function render0(){
   }
   h+='</div>';
   root.innerHTML=h; back=false;
-  try{ const _w=document.getElementById('plw')||document.getElementById('plrw'); const _b=document.getElementById('plshowm')||document.getElementById('plshow'); if(_w&&_b){ _b.style.display='none'; const _u=()=>{ _b.style.display=_w.value.trim()?'':'none'; }; _w.addEventListener('input',_u); setTimeout(_u,0); } }catch(e){}
+  try{ const _b=document.getElementById('plshowm')||document.getElementById('plshow'); if(_b){ _b.style.display=''; } }catch(e){}
+  const _sk=document.getElementById('plskip'); if(_sk) _sk.onclick=()=>{ unlocked=true; sfx('click'); go(1); };
   const card=document.getElementById('plc'); try{ setupTabs(card); }catch(e){} wireAudio(card,(s.t==='learn')?s.a:(s.au||null));
   try{ const hb=document.getElementById('plhint'); if(hb){ hb.onclick=()=>{ const b=document.getElementById('plhintbody'); if(!b) return; b.hidden=!b.hidden; hb.classList.toggle('open',!b.hidden); sfx('click'); }; } }catch(e){}
   document.getElementById('plmute').onclick=()=>{ const q=st(); q.mute=soundOn(); save(q); if(q.mute) stopAudio(); else { ac(); sfx('click'); } document.getElementById('plmute').innerHTML=soundOn()?IC.vol:IC.mute; };

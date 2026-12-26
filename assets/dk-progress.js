@@ -63,27 +63,33 @@
       var m2=/u=(\d+)/.exec(a.getAttribute('href')); if(!m2) return;
       var st=unitState(+m2[1]); if(!st) return;
       var t2=document.createElement('span'); t2.className=(st==='done'?'dk-done':'dk-here');
-      t2.textContent=(st==='done'?'✓ خلصت':'· إنت هنا');
+      t2.textContent=(st==='done'?' ✓ خلصت':' · إنت هنا');
       t2.style.cssText='margin-inline-start:8px;font-size:.82em;font-weight:800;color:'+(st==='done'?'var(--dk-ok,#009880)':'var(--dk-blue-d,#0069A8)');
-      a.appendChild(t2);
+      (a.querySelector('h3')||a).appendChild(t2);
     });
     host.querySelectorAll('a[href*="lesson.html?id="]').forEach(function(a){
       var m=/id=([^&]+)/.exec(a.getAttribute('href')); if(!m) return;
       var id=decodeURIComponent(m[1]);
       if(a.querySelector('.dk-done')) return;
       if(done[id]){
-        var t=document.createElement('span'); t.className='dk-done'; t.textContent='✓ خلصت';
+        var t=document.createElement('span'); t.className='dk-done'; t.textContent=' ✓ خلصت';
         t.style.cssText='margin-inline-start:8px;font-size:.82em;font-weight:800;color:var(--dk-ok,#009880)';
         a.appendChild(t); a.style.opacity='.85';
       }
       if(id===lastId){
-        var b=document.createElement('span'); b.textContent='· إنت هنا';
+        var b=document.createElement('span'); b.textContent=' · إنت هنا';
         b.style.cssText='margin-inline-start:6px;font-size:.82em;font-weight:800;color:var(--dk-blue-d,#0069A8)';
         a.appendChild(b);
       }
     });
   }
-  function go(){ try{ home(); units(); }catch(e){} }
+  function stretch(){
+    if(document.getElementById('dk-ustretch')) return;
+    var st=document.createElement('style'); st.id='dk-ustretch';
+    st.textContent='#dk-units .dk-grid{align-items:stretch}#dk-units a.dk-card{height:100%}#dk-units a.dk-card h3 .dk-done,#dk-units a.dk-card h3 .dk-here{white-space:nowrap}';
+    document.head.appendChild(st);
+  }
+  function go(){ stretch(); try{ home(); units(); }catch(e){} }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(go,400); });
   else setTimeout(go,400);
   setTimeout(go,1200);
