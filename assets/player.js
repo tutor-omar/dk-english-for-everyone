@@ -456,7 +456,14 @@ if(!window.__ansWired){ window.__ansWired=1; document.addEventListener('click',e
 let PERM={};
 function permOf(s){ if(s.t!=='mc'||s.ns||!s.opts||s.opts.length<2) return null; const k=S.indexOf(s); if(!PERM[k]){ const a=s.opts.map((_,i)=>i); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } PERM[k]=a; } return PERM[k]; }
 function hoistNav(){ const gh=document.getElementById('plghost'); const real=document.querySelector('#plc .pl-nav, main .pl-nav');
-  if(real){ if(real.id==='plnavw'&&real.style.display==='none'){ real.style.setProperty('display','none','important'); if(gh) gh.remove(); return; } if(gh) gh.remove(); if(real.parentElement!==document.body){ document.body.appendChild(real); } return; }
+  const tag=String(idx);
+  if(real){ if(real.id==='plnavw'&&real.style.display==='none'){ real.style.setProperty('display','none','important'); if(gh) gh.remove(); return; } if(gh) gh.remove();
+    /* شريط الكارت هو الصالح — أي شريط قديم متسيّب من كارت سابق بيتشال */
+    document.querySelectorAll('body > .pl-nav:not(#plghost)').forEach(e=>{ if(e!==real) e.remove(); });
+    real.setAttribute('data-nav-card',tag);
+    if(real.parentElement!==document.body){ document.body.appendChild(real); } return; }
+  /* الكارت مالوش شريط (أسئلة/كتابة): شيل أي شريط قديم قبل ما نعمل واحد جديد */
+  document.querySelectorAll('body > .pl-nav[data-nav-card]').forEach(e=>{ if(e.getAttribute('data-nav-card')!==tag) e.remove(); });
   const bn=document.querySelector('body > .pl-nav:not(#plghost)'); if(bn) return;
   const cur=S[idx]; if(!cur||cur.t==='end'||!document.getElementById('plc')){ if(gh) gh.remove(); return; }
   if(gh){ const cb=document.querySelector('#plc #plfb button'); const gn=gh.querySelector('.pl-next');

@@ -551,3 +551,6 @@ html body .pl-cropfig figcaption{display:flex;gap:10px;flex-wrap:wrap}
 .dkzfs-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0 8px 12px;touch-action:none}
 .dkzfs-stage img{max-width:100%;max-height:100%;width:auto;height:auto;transform-origin:center center;will-change:transform;user-select:none;-webkit-user-drag:none}
 body.dkz-on .pl-nav,body.dkz-on .dk-top{visibility:hidden}
+
+/* «التالي» لازم يفضل قابل للضغط والبانل مفتوح (موبايل): الشريط فوق السكريم والبانل */
+html body.bk-open > .pl-nav, html body.bk-open #plghost{z-index:70!important}

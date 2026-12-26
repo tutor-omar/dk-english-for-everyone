@@ -355,8 +355,8 @@ if(document.readyState!=='loading')go();else document.addEventListener('DOMConte
       var scrim=document.createElement('div'); scrim.className='dk-bk-scrim'; document.body.appendChild(scrim);
       scrim.onclick=function(){ open(false); };
 
+      /* البانل ما يفتحش لوحده أبدًا — يفتح بس لما الطالب يدوس «صفحة الدرس» أو ?bk=1 */
       var want=/[?&]bk=1/.test(location.search);
-      if(!want){ try{ want=localStorage.getItem('dk_bk')==='1'; }catch(e){} }
       open(want);
       if(/[?&]fs=1/.test(location.search)) fsOpen(true);
     }catch(e){ window.__dkbook=String(e); }
@@ -551,7 +551,20 @@ function dkStopAudio(){ try{ if(window.__dkStopAudio) window.__dkStopAudio(); }c
     /* مصدر واحد: اللاعب بيكتب dk.last — لو dk_last فاضي نقرا منه عشان الشاشتين ما يتناقضوش */
     if((!last||!last.id)){ try{ var _lid=localStorage.getItem('dk.last'); if(_lid){ var _u=null,_t='',_n=0; ((window.DK||{}).units||[]).forEach(function(u){ (u.lessons||[]).forEach(function(l){ if(l.id===_lid){ _u=u; _t=l.title||l.id; _n=u.n; } }); }); if(_lid) last={id:_lid,unit:_n,title:_t}; } }catch(e){} }
     var live=(D.units||[]).filter(function(u){return !u.soon;});
-    var total=live.length, started=Object.keys(units).length;
+    var total=live.length;
+    /* عدد الوحدات اللي فيها أي كارت متشاهد — من نفس المفاتيح اللي المشغّل بيكتبها: dk_seen_<lesson> + dk.last */
+    var seenUnits={};
+    try{
+      var uOf={}; ((window.DK||{}).units||[]).forEach(function(u){ (u.lessons||[]).forEach(function(l){ if(l&&l.id) uOf[l.id]=u.n; }); });
+      for(var _i=0;_i<localStorage.length;_i++){
+        var _k=localStorage.key(_i); if(!_k||_k.indexOf('dk_seen_')!==0) continue;
+        var _lid=_k.slice(8), _o=null; try{ _o=JSON.parse(localStorage.getItem(_k)||'{}'); }catch(e){ _o=null; }
+        if(_o&&Object.keys(_o).length&&uOf[_lid]!=null) seenUnits[uOf[_lid]]=1;
+      }
+      if(last&&last.unit!=null) seenUnits[last.unit]=1;
+      Object.keys(units||{}).forEach(function(k){ seenUnits[k]=1; });
+    }catch(e){}
+    var started=Object.keys(seenUnits).length;
     var prog=document.querySelector('.dk-prog i');
     if(prog){ prog.style.width=Math.min(100,Math.round(started/Math.max(1,total)*100))+'%'; }
     var bar=document.querySelector('.dk-prog');
