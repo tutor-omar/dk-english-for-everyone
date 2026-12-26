@@ -209,173 +209,6 @@ if(document.readyState!=='loading')go();else document.addEventListener('DOMConte
   };
 })();
 
-/* DK: «صفحة الدرس» — book page in a LEFT PANEL (was a tab) + full-screen reader */
-(function(){
-  function pagesFor(id){ var out=null; ((window.DK||{}).units||[]).forEach(function(u){(u.lessons||[]).forEach(function(l){ if(l.id===id&&l.pages&&l.pages.length) out=l.pages; });}); return out; }
-  function num(n){ return (typeof dkNum==='function')?dkNum(n):String(n); }
-  function pad(n){ return ('000'+n).slice(-3); }
-  function init(){
-    try{
-      var id=(location.search.match(/[?&]id=([^&]+)/)||[])[1]; id=id?decodeURIComponent(id):'';
-      var pages=pagesFor(id); if(!pages) return;
-      var head=document.getElementById('lhead'), player=document.getElementById('player');
-      if(!head||!player||document.getElementById('dk-book')) return;
-
-      var tabs=null;
-
-      var pane=document.createElement('aside'); pane.className='dk-bk-pane'; pane.id='dk-book';
-      pane.innerHTML='<div class="dk-bk-head"><b>صفحة الدرس</b>'+
-        '<button type="button" class="dk-ico" id="dkb-zout" aria-label="تصغير">−</button>'+
-        '<button type="button" class="dk-ico" id="dkb-zin" aria-label="تكبير">+</button>'+
-        '<button type="button" class="dk-ico" id="dkb-openfs" aria-label="ملء الشاشة">⤢</button>'+
-        '<a class="dk-ico" id="dkb-dl" href="#" download aria-label="تنزيل الصفحة">⤓</a>'+
-        '<button type="button" class="dk-bk-x" id="dkb-x" aria-label="إغلاق">✕</button></div>'+
-        '<div class="dk-book-bar"><button type="button" id="dkb-prev" aria-label="الصفحة السابقة">‹ السابقة</button>'+
-        '<span class="dk-book-lbl" id="dkb-lbl"></span>'+
-        '<button type="button" id="dkb-next" aria-label="الصفحة اللي بعدها">التالية ›</button></div>'+
-        '<div class="dk-book-stage" id="dkb-stage"><img id="dkb-img" alt="صفحة من الدرس" decoding="async"></div>';
-      document.body.appendChild(pane);
-
-      var rail=document.createElement('button'); rail.type='button'; rail.className='dk-bk-rail';
-      rail.innerHTML='صفحة الدرس'; rail.setAttribute('aria-label','افتح صفحة الدرس');
-      document.body.appendChild(rail); document.body.classList.add('has-rail');
-      /* حماية ٢٧٢: لو الدرس مفيهوش صفحة متاحة فعلاً، تاب صفحة الدرس كله يتشال */
-      (function(){
-        var probe=new Image();
-        probe.onerror=function(){
-          try{ if(pane.parentNode) pane.parentNode.removeChild(pane); }catch(e){}
-          try{ if(rail.parentNode) rail.parentNode.removeChild(rail); }catch(e){}
-          document.body.classList.remove('has-rail');
-          var c=document.getElementById('dk-bk-chip'); if(c&&c.parentNode) c.parentNode.removeChild(c);
-          window.__dkNoPages=id;
-        };
-        probe.src=src(pages[0]);
-      })();
-
-      /* ---- full-screen reader ---- */
-      var fs=document.createElement('div'); fs.className='dk-bk-fs'; fs.id='dkb-fs'; fs.hidden=true;
-      fs.innerHTML='<div class="dk-fs-top"><span class="dk-fs-lbl" id="dkfs-lbl"></span>'+
-        '<button type="button" class="dk-fs-x" id="dkfs-x" aria-label="إغلاق ملء الشاشة">✕</button></div>'+
-        '<button type="button" class="dk-fs-nav dk-fs-prev" id="dkfs-prev" aria-label="الصفحة السابقة">‹</button>'+
-        '<button type="button" class="dk-fs-nav dk-fs-next" id="dkfs-next" aria-label="الصفحة اللي بعدها">›</button>'+
-        '<div class="dk-fs-stage" id="dkfs-stage"><img id="dkfs-img" alt="صفحة من الدرس" decoding="async"></div>'+
-        '<div class="dk-fs-tip">اسحب بإصبعين للتكبير · دوس مرتين للتكبير</div>';
-      document.body.appendChild(fs);
-
-      var i=0, zoom=100;
-      var img=pane.querySelector('#dkb-img'), lbl=pane.querySelector('#dkb-lbl'), st=pane.querySelector('#dkb-stage'),
-          dl=pane.querySelector('#dkb-dl'), pv=pane.querySelector('#dkb-prev'), nx=pane.querySelector('#dkb-next');
-      var fsi=fs.querySelector('#dkfs-img'), fsl=fs.querySelector('#dkfs-lbl'),
-          fst=fs.querySelector('#dkfs-stage'), fpv=fs.querySelector('#dkfs-prev'), fnx=fs.querySelector('#dkfs-next');
-      function src(n){ return 'assets/pages/page-'+pad(n)+'.jpg?v=101'; }
-      function paint(){
-        img.style.maxWidth=zoom+'%';
-        lbl.textContent='صفحة '+num(pages[i]);
-        dl.setAttribute('href',src(pages[i])); dl.setAttribute('download','page-'+pad(pages[i])+'.jpg');
-        pv.disabled=(i===0); nx.disabled=(i===pages.length-1);
-        fsl.textContent='صفحة '+num(pages[i])+' · '+num(i+1)+' من '+num(pages.length);
-        fpv.disabled=(i===0); fnx.disabled=(i===pages.length-1);
-      }
-      function show(n){ if(n<0||n>=pages.length) return; i=n; img.src=src(pages[i]); fsi.src=src(pages[i]); reset(); paint(); st.scrollTop=0; }
-      function open(on){
-        document.body.classList.toggle('bk-open',on);
-        if(tabs) tabs.querySelectorAll('.dk-tab').forEach(function(b){ b.classList.toggle('on', on?b.dataset.t==='book':b.dataset.t==='content'); });
-        if(on && !img.getAttribute('src')) show(0);
-        try{ localStorage.setItem('dk_bk', on?'1':'0'); }catch(e){}
-      }
-      rail.onclick=function(){ open(true); };
-      window.__dkOpenBook=function(page){ open(true); var k=pages.indexOf(+page); if(k>=0) show(k); };
-      pane.querySelector('#dkb-x').onclick=function(){ open(false); dkStopAudio(); };
-      pv.onclick=function(){ show(i-1); }; nx.onclick=function(){ show(i+1); };
-      pane.querySelector('#dkb-zin').onclick=function(){ zoom=Math.min(400,zoom+25); paint(); };
-      pane.querySelector('#dkb-zout').onclick=function(){ zoom=Math.max(50,zoom-25); paint(); };
-
-      /* ---- pan / pinch / double-tap in full screen ---- */
-      var z=1, tx=0, ty=0;
-      function apply(){ fsi.style.transform='translate('+tx+'px,'+ty+'px) scale('+z+')'; }
-      function clampPan(){
-        if(z<=1){ z=1; tx=0; ty=0; return; }
-        var r=fst.getBoundingClientRect();
-        var mx=Math.max(0,(fsi.clientWidth*z-r.width)/2), my=Math.max(0,(fsi.clientHeight*z-r.height)/2);
-        tx=Math.max(-mx,Math.min(mx,tx)); ty=Math.max(-my,Math.min(my,ty));
-      }
-      function reset(){ z=1; tx=0; ty=0; apply(); }
-      function zoomAt(f, cx, cy){
-        var nz=Math.max(1,Math.min(6,z*f));
-        if(nz===z) return;
-        var r=fst.getBoundingClientRect();
-        var ox=cx-(r.left+r.width/2), oy=cy-(r.top+r.height/2);
-        tx=tx-(ox*(nz/z-1)); ty=ty-(oy*(nz/z-1)); z=nz;
-        clampPan(); apply();
-      }
-      var pts={}, n=0, d0=0, z0=1, sx=0, sy=0, tx0=0, ty0=0, lastTap=0, lastX=0, lastY=0;
-      function ptCount(){ return Object.keys(pts).length; }
-      function dist(){ var k=Object.keys(pts); if(k.length<2) return 0;
-        var a=pts[k[0]], b=pts[k[1]]; return Math.hypot(a.x-b.x,a.y-b.y); }
-      fst.addEventListener('pointerdown',function(e){
-        if(e.pointerType==='mouse'&&e.button!==0) return;
-        try{ fst.setPointerCapture(e.pointerId); }catch(err){}
-        pts[e.pointerId]={x:e.clientX,y:e.clientY}; n=ptCount();
-        if(n===1){ sx=e.clientX; sy=e.clientY; tx0=tx; ty0=ty; }
-        if(n===2){ d0=dist(); z0=z; }
-      });
-      fst.addEventListener('pointermove',function(e){
-        if(!pts[e.pointerId]) return;
-        pts[e.pointerId]={x:e.clientX,y:e.clientY};
-        if(ptCount()>=2){
-          if(!d0){ d0=dist(); z0=z; return; }
-          var d=dist(); if(d0>0){ var f=d/d0; var k=Object.keys(pts);
-            zoomAt(z0*f/z, (pts[k[0]].x+pts[k[1]].x)/2, (pts[k[0]].y+pts[k[1]].y)/2); }
-          e.preventDefault(); return;
-        }
-        if(z>1){ tx=tx0+(e.clientX-sx); ty=ty0+(e.clientY-sy); clampPan(); apply(); e.preventDefault(); }
-      });
-      function up(e){
-        var had=pts[e.pointerId]; if(!had) return;
-        var dx=e.clientX-sx, dy=e.clientY-sy;
-        delete pts[e.pointerId];
-        if(ptCount()<2) d0=0;
-        if(ptCount()===0){
-          if(z<=1.02){
-            reset();
-            if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4){ show(i+(dx<0?1:-1)); return; }
-            var now=Date.now();
-            if(now-lastTap<320&&Math.abs(e.clientX-lastX)<26&&Math.abs(e.clientY-lastY)<26){ zoomAt(2.4,e.clientX,e.clientY); lastTap=0; return; }
-            lastTap=now; lastX=e.clientX; lastY=e.clientY;
-          }
-        }
-      }
-      fs.addEventListener('keydown',function(e){ if(e.key==='Escape') dkStopAudio(); });
-      fst.addEventListener('pointerup',up); fst.addEventListener('pointercancel',up);
-      fst.addEventListener('wheel',function(e){ if(!fs.hidden){ e.preventDefault(); zoomAt(e.deltaY<0?1.12:0.89, e.clientX, e.clientY); } },{passive:false});
-      fst.addEventListener('dblclick',function(e){ e.preventDefault(); if(z>1.02) reset(); else zoomAt(2.4,e.clientX,e.clientY); });
-
-      function fsOpen(on){
-        fs.hidden=!on; document.body.classList.toggle('bk-fs-on',on);
-        if(on){ if(!fsi.getAttribute('src')) fsi.src=src(pages[i]); reset(); paint(); }
-      }
-      pane.querySelector('#dkb-openfs').onclick=function(){ fsOpen(true); };
-      fs.querySelector('#dkfs-x').onclick=function(){ fsOpen(false); dkStopAudio(); };
-      fpv.onclick=function(){ show(i-1); }; fnx.onclick=function(){ show(i+1); };
-      document.addEventListener('keydown',function(e){
-        if(fs.hidden) return;
-        if(e.key==='Escape') fsOpen(false);
-        else if(e.key==='ArrowLeft') show(i+1);
-        else if(e.key==='ArrowRight') show(i-1);
-      });
-
-      var scrim=document.createElement('div'); scrim.className='dk-bk-scrim'; document.body.appendChild(scrim);
-      scrim.onclick=function(){ open(false); };
-
-      var want=/[?&]bk=1/.test(location.search);
-      if(!want){ try{ want=localStorage.getItem('dk_bk')==='1'; }catch(e){} }
-      open(want);
-      if(/[?&]fs=1/.test(location.search)) fsOpen(true);
-    }catch(e){ window.__dkbook=String(e); }
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
-})();
-
 /* DK: lesson parts bar — sticky chips, one chip per real lesson section */
 (function(){
   function txt(html){ var d=document.createElement('div'); d.innerHTML=html||''; return (d.textContent||'').replace(/\s+/g,' ').trim(); }
@@ -419,9 +252,6 @@ if(document.readyState!=='loading')go();else document.addEventListener('DOMConte
       var row=''; /* شريحة صفحة الدرس بتتحط الأول في آخر الدالة */
       for(var q=0;q<parts.length;q++) row+='<button type="button" class="dk-pc" data-k="'+parts[q].k+'">'+parts[q].label+'</button>';
       /* لعبة الكلمات بقت كارت حقيقي جوه كارت النهاية — مفيش شريحة هنا */
-      var lid=(location.search.match(/[?&]id=([^&]+)/)||[])[1]||''; lid=lid?decodeURIComponent(lid):'';
-      var hasPg=false; ((window.DK||{}).units||[]).forEach(function(u){(u.lessons||[]).forEach(function(l){ if(l.id===lid&&l.pages&&l.pages.length) hasPg=true; });});
-      if(hasPg) row='<button type="button" class="dk-pc dk-bk-chip" id="dk-bk-chip">صفحة الدرس</button>'+row;
       host.innerHTML='<div class="dk-prow" id="dk-prow">'+row+'</div>';
       player.parentNode.insertBefore(host,player);
 
@@ -447,8 +277,6 @@ if(document.readyState!=='loading')go();else document.addEventListener('DOMConte
       chips.forEach(function(b){
         b.onclick=function(){ var k=+b.dataset.k, cur=window.__plIdx?window.__plIdx():0; if(k!==cur) window.__plJump(k-cur); paint(); };
       });
-      var bkc=host.querySelector('#dk-bk-chip');
-      if(bkc) bkc.onclick=function(){ var r=document.querySelector('.dk-bk-rail'); if(r) r.click(); };
       paint(); setInterval(paint,300);
     }catch(e){ window.__dkparts=String(e); }
   }
