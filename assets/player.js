@@ -69,7 +69,48 @@ function partsUI(){ if(NP<2) return; let bar=document.getElementById('plparts');
   try{ const u=new URL(location.href); if(u.searchParams.get('part')!==String(cp+1)){ u.searchParams.set('part',cp+1); history.replaceState(null,'',u.pathname+u.search+u.hash); } }catch(e){ window.__e=String(e) } }
 function pendCard(){ stopAudio(); const k=partOf(idx), nx=PARTS[k+1]; const pd0=st(); pd0.pd=pd0.pd||{}; pd0.pd[LID]=pd0.pd[LID]||[]; if(pd0.pd[LID].indexOf(k)<0) pd0.pd[LID].push(k); if(!PEEK) pd0.steps[LID]=nx[0]; save(pd0);
   let h='<div class="pl-top"><div class="pl-bar"><i style="width:100%"></i></div><div class="pl-count" dir="ltr">'+(PARTS[k][1]-PARTS[k][0])+' / '+(PARTS[k][1]-PARTS[k][0])+'</div></div><div class="pl-card pl-end" id="plc"><div class="big">🎉</div><h2>خلصت الجزء '+(k+1)+' من '+NP+'</h2><div class="pl-sec-sub">الجزء الجاي فيه '+(nx[1]-nx[0])+' خطوة (شرح وأسئلة)</div><button class="pl-next" id="plnp">ابدأ الجزء '+(k+2)+'</button><a class="pl-btn2" id="plbk" href="'+((document.querySelector('a[href*="track-"]')||{}).getAttribute?document.querySelector('a[href*="track-"]').getAttribute('href'):SITE_ROOT+'index.html')+'" style="display:block;text-align:center">رجوع للكورس</a></div>';
-  root.innerHTML=h; document.getElementById('plnp').onclick=()=>{ unlocked=true; sfx('jump'); pend=false; idx=nx[0]; render(); scrollTo(0,0); }; partsUI(); refreshHeader(); }
+  root.innerHTML=h; document.getElementById('plnp').onclick=()=>{ unlocked=true; sfx('jump'); pend=false; idx=nx[0]; render(); scrollTo(0,0); };
+  /* شريط سفلي ثابت بكارت نهاية الجزء: الزرار الأساسي «كمّل الجزء» لازم يبان دايمًا،
+     مش يبقى تحت الطية ولا تحت شريط «التالي» القديم اللي كان بيلفّ ويرجع لنفس الكارت */
+  try{
+    document.querySelectorAll('body > .pl-nav').forEach(function(e){ e.remove(); });
+    var _bar=document.createElement('div'); _bar.className='pl-nav'; _bar.id='plnpbar';
+    var _done=S.slice(0,idx+1).filter(function(x){return x.t!=='end'}).length;
+    var _tot=S.filter(function(x){return x.t!=='end'}).length;
+    _bar.innerHTML='<button class="pl-back" type="button" aria-label="رجوع">→ السابق</button>'+
+      '<span class="dk-nc">كارت '+AR(_done)+' من '+AR(_tot)+'</span>'+
+      '<button class="pl-next" type="button" id="plnpgo">كمّل الجزء '+AR(k+2)+' ←</button>';
+    _bar.querySelector('.pl-back').onclick=function(){ unlocked=true; sfx('click'); pend=false; idx=Math.max(0,idx-1); render(); scrollTo(0,0); };
+    _bar.querySelector('#plnpgo').onclick=function(){ var b=document.getElementById('plnp'); if(b) b.click(); };
+    document.body.appendChild(_bar);
+    /* على كارت نهاية الجزء مش محتاجين شريط الأقسام ولا أدوات الدرس — نشيلهم ونظبّط الكارت في الشاشة */
+    document.body.classList.add('dk-pend');
+    setTimeout(function(){
+      try{
+        var _c=document.getElementById('plc'), _b=document.getElementById('plnpbar'), _h=document.querySelector('.dk-top');
+        if(!_c) return;
+        var cr=_c.getBoundingClientRect(), bh=_b?_b.offsetHeight:0;
+        var hb=_h?Math.max(0,_h.getBoundingClientRect().bottom):0;
+        var over=cr.bottom-(window.innerHeight-bh-12);
+        if(over>0){
+          /* لو الهيدر مش لازق (اتسكرول بعيد) نستخدم طول الشاشة كله، وإلا نوقف عند حد الهيدر */
+          var room=hb>0?Math.max(0,cr.top-hb-8):(over+18);
+          window.scrollBy(0, Math.min(over+18, room));
+          /* ضبط تاني بعد ما المتصفح يثبت السكرول */
+          setTimeout(function(){
+            try{
+              var c2=document.getElementById('plc'), b2=document.getElementById('plnpbar');
+              if(!c2||!b2) return;
+              var r2=c2.getBoundingClientRect(), bh2=b2.offsetHeight;
+              var o2=r2.bottom-(window.innerHeight-bh2-10);
+              if(o2>0) window.scrollBy(0, o2);
+            }catch(e){}
+          },90);
+        }
+      }catch(e){}
+    },80);
+  }catch(e){ window.__pendBarErr=String(e); }
+  partsUI(); refreshHeader(); }
 let gained=0, back=false, missed=[], reviewed=false;
 const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function burst(el){ if(RM||!el) return; const r=el.getBoundingClientRect(); const cols=['#009880','#0088D0','#ffc800','#D9534F','#40A8E0']; for(let i=0;i<16;i++){ const p=document.createElement('i'); p.className='pl-cf'; p.style.left=(r.left+r.width/2)+'px'; p.style.top=(r.top+r.height/2+scrollY)+'px'; p.style.background=cols[i%5]; const a=Math.random()*Math.PI*2, d=50+Math.random()*70; p.style.setProperty('--dx',Math.cos(a)*d+'px'); p.style.setProperty('--dy',(Math.sin(a)*d-30)+'px'); document.body.appendChild(p); setTimeout(()=>p.remove(),1000); } }
@@ -513,7 +554,7 @@ function bandUI(){ try{ const h=document.getElementById('lhead'); if(!h) return;
   const pr=Math.round((idx+1)/S.length*100); ring.style.setProperty('--p',pr+'%'); ring.querySelector('b').textContent=AR(pr)+'\u066a';
   const d=document.querySelector('details.accx'); let ch=h.querySelector('.lh-att');
   if(!ch){ if(!d){ if(!window.__bt){ window.__bt=1; setTimeout(()=>{ window.__bt=0; try{ bandUI(); }catch(e){} },700); } return; } ch=document.createElement('button'); ch.type='button'; ch.className='lh-att'; ch.innerHTML='<span class="lh-ic">☰</span> <span>ملحقات الدرس</span>'; ch.setAttribute('aria-label','ملحقات الدرس'); ch.title='ملحقات الدرس'; h.appendChild(ch); d.open=true; ch.onclick=(ev)=>{ ev.stopPropagation(); const dd=document.querySelector('details.accx'); dd.open=true; dd.style.top=(h.getBoundingClientRect().bottom+8)+'px'; dd.classList.toggle('sheet'); ch.setAttribute('aria-expanded',dd.classList.contains('sheet')?'true':'false'); }; document.addEventListener('click',e=>{ const dd=document.querySelector('details.accx'); if(dd&&dd.classList.contains('sheet')&&!dd.contains(e.target)&&!ch.contains(e.target)) dd.classList.remove('sheet'); }); } }catch(e){ window.__e=String(e) } }
-function render(){ try{ document.querySelectorAll('body>.pl-nav').forEach(e=>e.remove()); }catch(e){} if(pend){ pendCard(); try{ bandUI(); }catch(e){ window.__e2=String(e) } return; } render0(); try{ bandUI(); }catch(e){ window.__e=String(e) } try{ partsUI(); }catch(e){} try{ lcAward(); }catch(e){} try{ addRev(); }catch(e){} try{ wireBar(); }catch(e){} try{ document.querySelectorAll('.pl-stepper').forEach(e=>e.style.setProperty('display','none','important')); }catch(e){} restoreAns(); }
+function render(){ try{ document.body.classList.remove('dk-pend'); document.querySelectorAll('body>.pl-nav').forEach(e=>e.remove()); }catch(e){} if(pend){ pendCard(); try{ bandUI(); }catch(e){ window.__e2=String(e) } return; } render0(); try{ bandUI(); }catch(e){ window.__e=String(e) } try{ partsUI(); }catch(e){} try{ lcAward(); }catch(e){} try{ addRev(); }catch(e){} try{ wireBar(); }catch(e){} try{ document.querySelectorAll('.pl-stepper').forEach(e=>e.style.setProperty('display','none','important')); }catch(e){} restoreAns(); }
 function addRev(){ const cur=S[idx]; if(cur&&cur.t==='learn'){ return; } if(false){ const r=document.createElement('button'); r.className='pl-btn2'; r.type='button'; r.id='plrestart'; r.style.cssText='margin:10px auto 0;display:block'; r.textContent='🔁 أعيد الدرس من الأول'; r.onclick=()=>{ idx=0; back=false; render(); window.scrollTo(0,0); }; document.getElementById('plc').appendChild(r); return; } if(!cur||['mc','tf','recall','write'].indexOf(cur.t)<0||!document.getElementById('plc')) return;
   const b=document.createElement('button'); b.className='pl-btn2'; b.id='plrev'; b.type='button'; b.style.cssText='margin:10px auto 0;display:block'; b.textContent='📖 ارجع لنص الدرس';
   const host=document.getElementById('plc'); host.appendChild(b);

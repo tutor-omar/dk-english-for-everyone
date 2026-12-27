@@ -654,3 +654,21 @@ body[data-page="unit"] .dk-urow .dk-btn{flex:none}
   .dk-ubadge{width:48px;height:48px;border-radius:15px;font-size:20px}
   body[data-page="unit"] .dk-urow{padding:14px}
 }
+
+/* ===== كارت نهاية الجزء (٢٨ ديسمبر): يبان كامل + فعل «كمّل الجزء» دايمًا في الشريط السفلي ===== */
+html body #plnpbar{display:flex!important;gap:10px!important;align-items:center!important}
+html body #plnpbar .pl-next{flex:1 1 auto!important;min-height:50px!important;font-size:17px!important}
+html body #plnpbar .pl-back{flex:0 0 auto!important;min-height:50px!important}
+@media (max-height:780px){
+  .pl-card.pl-end{padding:14px 16px 16px!important}
+  .pl-end .big{font-size:44px!important;max-height:50px!important;line-height:1!important;margin-bottom:2px!important}
+  .pl-end h2{font-size:21px!important;margin:2px 0 4px!important}
+  .pl-end .pl-sec-sub{font-size:14px!important;margin:2px 0 10px!important}
+  .pl-end .pl-next{min-height:48px!important}
+}
+/* كارت نهاية الجزء: من غير شريط الأقسام ولا أدوات الدرس، عشان الكارت يبان كامل */
+body.dk-pend .dk-tools,
+body.dk-pend #plparts,
+body.dk-pend .dk-parts,
+body.dk-pend .pl-offrow,
+body.dk-pend #lhlisten{display:none!important}
