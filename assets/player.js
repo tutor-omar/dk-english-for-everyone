@@ -237,7 +237,15 @@ function playClip(id,card){
   A.onwaiting=()=>{ if(card) card.classList.add('loading'); };
   A.onplaying=()=>{ if(card){ card.classList.remove('loading'); card.classList.add('playing'); } setPlayUI(btn,true); uiTime(card); };
   A.onpause=()=>{ if(card){ card.classList.remove('playing'); card.classList.remove('loading'); } setPlayUI(btn,false); };
-  A.onended=()=>{ if(card) card.classList.remove('playing'); setPlayUI(btn,false); listenAdv(); };
+  A.onended=()=>{ if(card) card.classList.remove('playing'); setPlayUI(btn,false); listenAdv();
+    /* سلسلة: بدأ بصوت الكتاب → الشرح بيكمّل بعده لوحده (مرة واحدة بس) */
+    try{
+      if(window.__dkArm==='clip'&&!listen&&soundOn()&&card){
+        var _nb=card.querySelector('.pl-narrplay');
+        if(_nb){ window.__dkArm=''; setTimeout(function(){ if(document.contains(_nb)) playNarr(_nb); },220); }
+      }
+    }catch(e){}
+  };
   A.ontimeupdate=()=>{ uiTime(card); autoTab(card); }; A.onloadedmetadata=()=>uiTime(card); A.ondurationchange=()=>uiTime(card);
   A.onerror=()=>{ if(failed) return; failed=true; playWA(id,card); };
   const pr=A.play();
@@ -289,6 +297,7 @@ function narrUI(btn,state){
   if(t) t.textContent = (state==='playing')?'وقف الشرح':'اسمع الشرح';
   if(i) i.textContent = (state==='playing')?'⏸':'🎧';
 }
+window.__plNarr=function(){ return NARR_A; }; /* مقبض للاختبار الآلي بس */
 function narrBar(btn,p){ try{ var b=btn&&btn.parentNode&&btn.parentNode.querySelector('.pl-nbar i'); if(b) b.style.width=Math.max(0,Math.min(1,p))*100+'%'; }catch(e){} }
 function playNarr(btn){
   var v=btn.getAttribute('data-narr')||''; if(!v) return;
@@ -300,7 +309,16 @@ function playNarr(btn){
   try{ if(!src) src=clipUrl(v); }catch(e){ src=v; }
   NARR_A=NARR_A||new Audio();
   NARR_BTN=btn;
-  NARR_A.onended=function(){ narrUI(btn,'idle'); narrBar(btn,1); };
+  NARR_A.onended=function(){ narrUI(btn,'idle'); narrBar(btn,1);
+    /* سلسلة: بدأ بالشرح → صوت الكتاب بيكمّل بعده لوحده (مرة واحدة بس) */
+    try{
+      if(window.__dkArm==='narr'&&!listen&&soundOn()){
+        window.__dkArm='';
+        var _c=document.getElementById('plc');
+        if(_c&&_c._aid&&hasClip(_c._aid)){ setTimeout(function(){ if(document.contains(_c)) playClip(_c._aid,_c); },220); }
+      }
+    }catch(e){}
+  };
   NARR_A.ontimeupdate=function(){ if(NARR_A.duration) narrBar(btn, NARR_A.currentTime/NARR_A.duration); };
   NARR_A.src=src; NARR_A.playbackRate=speed;
   narrUI(btn,'playing'); narrBar(btn,0);
@@ -310,17 +328,21 @@ function playNarr(btn){
 /* الصوت مقفول لحد أول لمسة حقيقية في الصفحة — بعدها كل كارت بيشتغل لوحده */
 var __auOk=false;
 function __auUnlock(ev){
+  /* مفيش تشغيل تلقائي: أول لمسة بتفتح الصوت للمتصفح بس، ومش بتشغّل أي حاجة لوحدها */
   if(__auOk) return; __auOk=true;
-  setTimeout(function(){
-    try{ var tgt=ev&&ev.target&&ev.target.closest?ev.target:null; if(tgt&&tgt.closest('.pl-narrplay')) return;
-      var b=document.querySelector('.pl-narrplay'); if(b) playNarr(b); }catch(e){}
-  },0);
 }
 ['pointerdown','touchstart','keydown'].forEach(function(ev){ document.addEventListener(ev,__auUnlock,{once:true,capture:true,passive:true}); });
 document.addEventListener('click', function(e){
   var b=e.target && e.target.closest ? e.target.closest('.pl-narrplay') : null;
   if(!b) return; e.preventDefault(); playNarr(b);
 });
+/* السلسلة بتتسلّح بضغطة من الطالب على زرار واحد بس، وبتنطفّي بعد أول قفلة */
+document.addEventListener('click', function(e){
+  var t=e.target && e.target.closest ? e.target : null; if(!t) return;
+  if(t.closest('.pl-narrplay')){ window.__dkArm='narr'; return; }
+  if(t.closest('.pl-play')&&!t.closest('.pl-all')){ window.__dkArm='clip'; return; }
+  if(t.closest('.pl-all')||t.closest('.pl-skip')||t.closest('.pl-spd')){ window.__dkArm=''; }
+}, true);
 function fmtT(t){ if(!isFinite(t)||t<0) return '--:--'; t=Math.floor(t); return Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); }
 function uiTime(card){ if(!card) return; const id=card._aid; const live=A._id===id&&A.duration&&isFinite(A.duration); const d=live?A.duration:(card._dur||0); const c=live?A.currentTime:0;
   const bar=card.querySelector('.pl-wave i'), kn=card.querySelector('.pl-knob'), ce=card.querySelector('.pl-cur'), de=card.querySelector('.pl-dur'); const p=d?Math.min(100,c/d*100):0;
@@ -362,8 +384,7 @@ function wireAudio(card,id){
     if((!A.paused&&!A.ended&&A._id===id)||cur){ stopWA(); try{A.pause()}catch(e){} if(card0) card0.classList.remove('playing'); setPlayUI(b,false);
       const s1=st(); s1.mute=true; save(s1); try{ const mm=document.getElementById('plmute'); if(mm) mm.innerHTML=IC.mute; }catch(e){} }
     else { const s0=st(); if(s0.mute){ s0.mute=false; save(s0); try{ const mm=document.getElementById('plmute'); if(mm) mm.innerHTML=IC.vol; }catch(e){} } playClip(id,card); } };
-  /* autoplay: الصوت بيدأ لوحده مع كل كارت مفتوح، إلا لو المستخدم وقّفه */
-  setTimeout(function(){ try{ if(card.isConnected&&card._aid===id&&soundOn()&&!card.querySelector('.pl-narrplay')) playClip(id,card); }catch(e){} },60);
+  /* مفيش autoplay لصوت الكتاب: بيتشغّل بالضغط بس (ووضع «الدرس كله» ليه مساره لوحده) */
 
 }
 /* بركة إنجليزي: pool بيتاخد منه عشوائي، بيشتغل فوق صوت المكافأة، وعمره ما بيغطي سؤال بيتقري */
@@ -589,13 +610,11 @@ function render0(){ try{ stopNarr(); }catch(e){} try{ stopAudio(); }catch(e){}
   try{ const _b=document.getElementById('plshowm')||document.getElementById('plshow'); if(_b){ _b.style.display=''; } }catch(e){}
   const _sk=document.getElementById('plskip'); if(_sk) _sk.onclick=()=>{ unlocked=true; sfx('click'); go(1); };
   const card=document.getElementById('plc'); try{ setupTabs(card); }catch(e){} wireAudio(card,(s.t==='learn')?s.a:(s.au||null));
-  try{ if(card&&s.t!=='end'){ var _nb=card.querySelector('.pl-narrplay');
-      if(_nb&&__auOk){ setTimeout(function(){ if(document.contains(_nb)) playNarr(_nb); },140); }
-      else if(_nb&&!window.__narrTried){ window.__narrTried=true; setTimeout(function(){ if(document.contains(_nb)) playNarr(_nb); },160); } } }catch(e){}
+  /* مفيش تشغيل تلقائي للشرح: الطالب هو اللي بيضغط */
   try{ const hb=document.getElementById('plhint'); if(hb){ hb.onclick=()=>{ const b=document.getElementById('plhintbody'); if(!b) return; b.hidden=!b.hidden; hb.classList.toggle('open',!b.hidden); sfx('click'); }; } }catch(e){}
   document.getElementById('plmute').onclick=()=>{ const q=st(); q.mute=soundOn(); save(q); if(q.mute){ stopNarr(); stopAudio(); } else { ac(); sfx('click'); } document.getElementById('plmute').innerHTML=soundOn()?IC.vol:IC.mute; };
   if(s.t==='section'&&!back&&idx>0) sfx('power');
-  if(s.t==='learn'&&unlocked) playClip(s.a,card);
+  if(s.t==='learn'&&unlocked&&listen) playClip(s.a,card);
   if(s.t==='learn'&&listen&&!hasClip(s.a)){ const i0=idx; setTimeout(()=>{ if(listen&&idx===i0) listenNext(); },3500); }
   if((s.t==='learn'||s.t==='section')&&(idx===0||s.t==='section')&&S.some(x=>x.t==='learn'&&hasClip(x.a))){ const lb=document.createElement('button'); lb.className='pl-listen'; lb.innerHTML=listen?'⏹ إيقاف وضع الاستماع':IC.head+' استمع للدرس كله من غير أسئلة'; lb.onclick=()=>{ if(listen){ listen=false; stopAudio(); lb.innerHTML=IC.head+' استمع للدرس كله من غير أسئلة'; return; } listen=true; unlocked=true; ac(); const s0=st(); if(s0.mute){ s0.mute=false; save(s0); } render(); }; card.insertBefore(lb,card.firstChild); }
   if(s.t==='learn'&&!unlocked&&hasClip(s.a)){ const bb=card.querySelector('.pl-play'); if(bb) bb.classList.add('pulse'); const hint=document.createElement('div'); hint.className='pl-tap'; hint.innerHTML=IC.head+' اضغط ▶ مرة واحدة وبعدها الصوت هيشتغل لوحده'; card.insertBefore(hint,card.firstChild); }

@@ -63,9 +63,11 @@
       var m2=/u=(\d+)/.exec(a.getAttribute('href')); if(!m2) return;
       var st=unitState(+m2[1]); if(!st) return;
       var t2=document.createElement('span'); t2.className=(st==='done'?'dk-done':'dk-here');
-      t2.textContent=(st==='done'?' ✓ خلصت':' · إنت هنا');
-      t2.style.cssText='margin-inline-start:8px;font-size:.82em;font-weight:800;color:'+(st==='done'?'var(--dk-ok,#009880)':'var(--dk-blue-d,#0069A8)');
-      (a.querySelector('h3')||a).appendChild(t2);
+      t2.textContent=(st==='done'?'✓ خلصت':'إنت هنا');
+      t2.style.cssText='margin-inline-start:8px;font-size:12px;font-weight:800;color:'+(st==='done'?'var(--dk-ok,#009880)':'var(--dk-blue-d,#0069A8)');
+      /* الحالة بتتحط تحت العنوان مش جواه — عشان عنوان الوحدة ما يتقسمش على سطرين */
+      var host2=a.querySelector('.dk-cardsub')||a.querySelector('p')||a.querySelector('h3')||a;
+      host2.appendChild(t2);
     });
     host.querySelectorAll('a[href*="lesson.html?id="]').forEach(function(a){
       var m=/id=([^&]+)/.exec(a.getAttribute('href')); if(!m) return;

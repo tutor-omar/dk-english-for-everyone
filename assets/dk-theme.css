@@ -556,3 +556,101 @@ body.dkz-on .pl-nav,body.dkz-on .dk-top{visibility:hidden}
 
 /* «التالي» لازم يفضل قابل للضغط والبانل مفتوح (موبايل): الشريط فوق السكريم والبانل */
 html body.bk-open > .pl-nav, html body.bk-open #plghost{z-index:70!important}
+
+/* ===== UX pass (٢٧ ديسمبر): الرئيسية — فعل واحد فوق الطية + كروت بتقول حاجة ===== */
+.dk-hero .dk-hero-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;min-height:48px;padding:0 26px;
+  border-radius:999px;background:#fff;color:var(--dk-blue-d);font-weight:900;font-size:17px;text-decoration:none;
+  box-shadow:0 6px 18px -8px rgba(0,20,40,.6)}
+.dk-hero .dk-hero-cta:hover{background:#F2FAFF}
+.dk-hero .dk-hero-cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.dk-card .dk-cardlearn{margin:2px 0 6px;font-size:14px;line-height:1.65;color:var(--dk-ink-2);font-weight:600}
+.dk-card .dk-cardsub{margin:0;font-size:13px;color:#6E8496;font-weight:700}
+#dk-prog-sec .dk-prog{height:12px;margin:12px 0 6px}
+#dk-prog-sec .dk-prog i{transition:width .4s ease}
+#dk-prog-sec .sub{margin:6px 0 0;font-size:14px;color:var(--dk-ink-2)}
+@media(max-width:520px){
+  .dk-hero{padding:22px 18px}
+  .dk-hero .dk-hero-cta{width:100%;margin-top:16px}
+}
+
+/* ===== UX pass (٢٧ ديسمبر): شاشة الدرس — صف تحكم واحد والأقسام مقفولة ===== */
+body.dk-tools-on #plmeta,
+body.dk-tools-on .pl-offrow{display:none!important}
+body.dk-tools-on #dk-parts{display:none}
+body.dk-tools-on #dk-parts.open{display:block}
+.dk-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.dk-tb{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border-radius:999px;
+  border:1.5px solid #B8D8F0;background:#fff;color:#0A4F7A;font:800 14px/1 var(--font,inherit);cursor:pointer;white-space:nowrap}
+.dk-tb:hover{background:#F0F8FF}
+.dk-tb:focus-visible{outline:3px solid var(--dk-blue,#0088D0);outline-offset:2px}
+.dk-tb-secs{flex:1 1 auto;min-width:0;justify-content:flex-start;gap:8px}
+.dk-tb-secs .dk-tb-l{font-weight:900}
+.dk-tb-secs .dk-tb-cur{font-weight:800;color:var(--dk-blue-d,#0069A8);background:var(--dk-blue-l,#EAF5FD);
+  border-radius:999px;padding:3px 10px;max-width:11em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dk-tb-secs[aria-expanded="true"] .dk-tb-car{transform:rotate(180deg)}
+.dk-tb-car{transition:transform .18s ease;margin-inline-start:auto;flex:none}
+.dk-tb-listen{background:var(--dk-blue,#0088D0);border-color:var(--dk-blue,#0088D0);color:#fff}
+.dk-tb-listen:hover{filter:brightness(1.06);background:var(--dk-blue,#0088D0)}
+.dk-tb-restart,.dk-tb-off{padding:0 12px}
+.dk-tb-off{font-size:18px;line-height:1;padding:0 14px}
+body.dk-tools-on .dk-parts{position:static;border:0;padding:6px 0 2px;margin:0 0 8px;box-shadow:none;background:transparent}
+body.dk-tools-on .dk-parts .dk-prow{gap:7px;max-height:190px;overflow:auto}
+/* زرار «شغّل الدرس كله» جوه غلاف، عشان اللاعب بيعيد كتابة كلاس الزرار */
+.dk-tbwrap{display:inline-flex}
+.dk-tbwrap>button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 14px;
+  border-radius:999px;border:1.5px solid var(--dk-blue,#0088D0);background:var(--dk-blue,#0088D0);color:#fff;
+  font:800 14px/1 var(--font,inherit);cursor:pointer;white-space:nowrap}
+.dk-tbwrap>button:hover{filter:brightness(1.06)}
+.dk-tbwrap>button.on{background:#0A4F7A;border-color:#0A4F7A}
+
+/* الموبايل: صفين بس — «الأقسام» فوق، وأزرار الدرس تحتها */
+@media(max-width:560px){
+  body.dk-tools-on #plparts{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px!important;margin:6px 0 4px!important}
+  body.dk-tools-on #plparts a,body.dk-tools-on #plparts .pp-soon{justify-content:center;text-align:center;font-size:0!important;padding:11px 4px!important;white-space:nowrap;line-height:1.2}
+  body.dk-tools-on #plparts .pc{display:none}
+  /* على الموبايل أسماء الأجزاء بتتقصر عشان التلاتة يقعدوا في سطر واحد */
+  body.dk-tools-on #plparts a::before,body.dk-tools-on #plparts .pp-soon::before{font-size:13px;font-weight:800}
+  body.dk-tools-on #plparts a[data-p="0"]::before{content:'١ شرح'}
+  body.dk-tools-on #plparts a[data-p="1"]::before{content:'٢ تمارين'}
+  body.dk-tools-on #plparts .pp-soon::before{content:'٣ واجب (قريب)'}
+  body.dk-tools-on #plparts .pp-soon b{display:none!important}
+  html body #lhlisten>*{display:none!important}
+  .dk-tools{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+  .dk-tb-secs{flex:1 1 100%}
+  .dk-tb{min-height:44px;font-size:13.5px;padding:0 12px;justify-content:center;flex:0 0 auto}
+  .dk-tb-secs{justify-content:flex-start;flex:1 1 100%}
+  .dk-tbwrap{flex:0 0 auto}
+  html body #lhlisten{min-height:44px;font-size:0!important;padding:0 16px;margin:0!important;white-space:nowrap}
+  html body #lhlisten::before{content:'\25B8 الدرس كله';font-size:13.5px}
+  html body #lhlisten.on::before{content:'\23F9 إيقاف'}
+  body.dk-tools-on .lesson-head{margin:8px 0 8px!important}
+}
+
+/* ===== UX pass (٢٧ ديسمبر): صفحة الوحدة — مسار + مكان الوحدة + كارت درس فيه فعل ===== */
+.dk-crumb{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:14px 0 4px;font-size:13.5px;color:#6E8496;font-weight:700}
+.dk-crumb a{color:#4A6B80;text-decoration:none}
+.dk-crumb a:hover{text-decoration:underline}
+.dk-crumb b{color:var(--dk-blue-d,#0069A8)}
+.dk-uhead{display:flex;align-items:center;gap:14px;margin:2px 0 12px}
+.dk-ubadge{flex:none;display:inline-grid;place-items:center;width:56px;height:56px;border-radius:18px;
+  background:var(--dk-blue,#0088D0);color:#fff;font:900 24px/1 var(--font,inherit);box-shadow:0 8px 18px -10px rgba(0,80,140,.9)}
+.dk-uhead .dk-ut{min-width:0}
+.dk-uhead h2{margin:0;font-size:clamp(21px,3.6vw,28px);line-height:1.3}
+.dk-umeta{margin:4px 0 0;font-size:14px;color:var(--dk-ink-2,#44586B);font-weight:700}
+.dk-upos{display:flex;align-items:center;gap:10px;margin:0 0 16px}
+.dk-upos .dk-prog{flex:1 1 auto;height:8px;margin:0}
+.dk-upos-t{flex:none;font-size:12.5px;font-weight:800;color:#6E8496}
+body[data-page="unit"] .dk-urow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px}
+body[data-page="unit"] .dk-urow h3{margin:0}
+body[data-page="unit"] .dk-urow-t{display:flex;flex-direction:column;gap:4px;min-width:0}
+body[data-page="unit"] .dk-urow .dk-btn{flex:none}
+.dk-urow-s{font-size:12.5px;font-weight:800;color:#6E8496}
+.dk-urow-s.on{color:var(--dk-ok,#009880)}
+.dk-urow-s.here{color:var(--dk-blue-d,#0069A8)}
+.dk-uback{margin:16px 0 0;text-align:center}
+.dk-uback a{color:var(--dk-blue-d,#0069A8);font-weight:800;text-decoration:none;font-size:14px}
+.dk-uback a:hover{text-decoration:underline}
+@media(max-width:520px){
+  .dk-ubadge{width:48px;height:48px;border-radius:15px;font-size:20px}
+  body[data-page="unit"] .dk-urow{padding:14px}
+}

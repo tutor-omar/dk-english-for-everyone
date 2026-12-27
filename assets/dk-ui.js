@@ -14,8 +14,17 @@
     }
     var a=el("a","dk-card"+(u.placeholder?" is-soon":""));
     a.href="unit.html?u="+u.n;
+    var ls=u.lessons||[];
+    var sub=(ls.length?(ls.length===1?'درس واحد':num(ls.length)+' دروس'):'لسه من غير دروس')+(u.placeholder?' · الشكل جاهز، المحتوى لسه':'');
+    /* على الرئيسية بس: سطر «هتتعلم إيه» من نفس نص صفحة الوحدة، عشان الكارت يقول حاجة مفيدة */
+    var learn='';
+    if(document.body&&document.body.getAttribute('data-page')==='home'){
+      learn=String(((window.DK_UNIT_LEARN||{})[u.n])||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+      if(learn.length>92) learn=learn.slice(0,90).replace(/\s+\S*$/,'')+'…';
+    }
     a.innerHTML='<h3><span class="num">'+num(u.n)+'</span>'+(u.title||"الوحدة "+num(u.n))+'</h3>'+
-      '<p>'+(u.lessons&&u.lessons.length?(u.lessons.length===1?'درس واحد':num(u.lessons.length)+' دروس'):'لسه من غير دروس')+(u.placeholder?' · الشكل جاهز، المحتوى لسه':'')+'</p>';
+      (learn?'<p class="dk-cardlearn">'+learn+'</p>':'')+
+      '<p class="dk-cardsub">'+sub+'</p>';
     return a;
   };
   window.dkRenderUnits=function(host,limit){
@@ -547,29 +556,38 @@ function dkStopAudio(){ try{ if(window.__dkStopAudio) window.__dkStopAudio(); }c
   function home(){
     if(document.body.getAttribute('data-page')!=='home') return;
     var D=window.DK||{units:[]};
-    var last=rd('dk_last'), units=rd('dk_units')||{};
-    /* مصدر واحد: اللاعب بيكتب dk.last — لو dk_last فاضي نقرا منه عشان الشاشتين ما يتناقضوش */
-    if((!last||!last.id)){ try{ var _lid=localStorage.getItem('dk.last'); if(_lid){ var _u=null,_t='',_n=0; ((window.DK||{}).units||[]).forEach(function(u){ (u.lessons||[]).forEach(function(l){ if(l.id===_lid){ _u=u; _t=l.title||l.id; _n=u.n; } }); }); if(_lid) last={id:_lid,unit:_n,title:_t}; } }catch(e){} }
     var live=(D.units||[]).filter(function(u){return !u.soon;});
-    var total=live.length;
-    /* عدد الوحدات اللي فيها أي كارت متشاهد — من نفس المفاتيح اللي المشغّل بيكتبها: dk_seen_<lesson> + dk.last */
-    var seenUnits={};
+    var allL=[]; live.forEach(function(u){ (u.lessons||[]).forEach(function(l){ allL.push({u:u,l:l}); }); });
+    var total=allL.length||live.length;
+    /* آخر درس فتحه الطالب: dk_last (من هنا) أو dk.last (من اللاعب) */
+    var last=rd('dk_last');
+    if(!last||!last.id){ try{ var _lid=localStorage.getItem('dk.last'); if(_lid){ allL.forEach(function(x){ if(x.l.id===_lid) last={id:_lid,unit:x.u.n,title:x.l.title||_lid}; }); } }catch(e){} }
+    /* الدروس اللي اتفتحت: نفس المفاتيح اللي شريط الأقسام بيكتبها — dk_seen_<lesson> */
+    var seen={};
     try{
-      var uOf={}; ((window.DK||{}).units||[]).forEach(function(u){ (u.lessons||[]).forEach(function(l){ if(l&&l.id) uOf[l.id]=u.n; }); });
       for(var _i=0;_i<localStorage.length;_i++){
-        var _k=localStorage.key(_i); if(!_k||_k.indexOf('dk_seen_')!==0) continue;
-        var _lid=_k.slice(8), _o=null; try{ _o=JSON.parse(localStorage.getItem(_k)||'{}'); }catch(e){ _o=null; }
-        if(_o&&Object.keys(_o).length&&uOf[_lid]!=null) seenUnits[uOf[_lid]]=1;
+        var _k=localStorage.key(_i)||''; if(_k.indexOf('dk_seen_')!==0) continue;
+        var _o=null; try{ _o=JSON.parse(localStorage.getItem(_k)||'{}'); }catch(e){ _o=null; }
+        if(_o&&Object.keys(_o).length) seen[_k.slice(8)]=1;
       }
-      if(last&&last.unit!=null) seenUnits[last.unit]=1;
-      Object.keys(units||{}).forEach(function(k){ seenUnits[k]=1; });
     }catch(e){}
-    var started=Object.keys(seenUnits).length;
-    var prog=document.querySelector('.dk-prog i');
-    if(prog){ prog.style.width=Math.min(100,Math.round(started/Math.max(1,total)*100))+'%'; }
-    var bar=document.querySelector('.dk-prog');
-    if(bar&&bar.nextElementSibling){ bar.nextElementSibling.textContent='بدأت '+dkNum(started)+' من '+dkNum(total)+' وحدة'; }
+    if(last&&last.id) seen[last.id]=1;
+    var done=Object.keys(seen).length;
+    var pct=total?Math.min(100,Math.round(done/total*100)):0;
+    var prog=document.querySelector('.dk-prog i'); if(prog) prog.style.width=pct+'%';
+    var sub=document.getElementById('dk-prog-sub')||document.querySelector('.dk-prog + .sub');
+    if(sub){
+      if(!done) sub.innerHTML='<b>'+dkNum(total)+'</b> درس مستنيينك — ابدأ من الدرس الأول وامشي واحد واحد.';
+      else sub.innerHTML='فتحت <b>'+dkNum(done)+'</b> من <b>'+dkNum(total)+'</b> درس · <b>'+dkNum(pct)+'٪</b>'+(last&&last.title?' · آخر درس: <b>'+last.title+'</b>':'');
+    }
     var hero=document.querySelector('.dk-hero'); if(!hero) return;
+    /* فعل واحد فوق الطية: كمّل من آخر درس، أو ابدأ الأول */
+    var cta=document.getElementById('dk-hero-cta');
+    var first=(live[0]&&(live[0].lessons||[])[0])||null;
+    if(cta){
+      if(last&&last.id){ cta.href='lesson.html?id='+encodeURIComponent(last.id)+(last.card?('&card='+Math.max(0,(last.card||1)-1)):''); cta.textContent='كمّل من حيث وقفت'; }
+      else if(first){ cta.href='lesson.html?id='+encodeURIComponent(first.id); cta.textContent='ابدأ الدرس الأول'; }
+    }
     var sec=document.createElement('section'); sec.className='dk-sec dk-cont-sec';
     var href,t1,t2;
     if(last&&last.id){
@@ -582,8 +600,11 @@ function dkStopAudio(){ try{ if(window.__dkStopAudio) window.__dkStopAudio(); }c
       t1='الوحدة '+dkNum(u0.n||1)+(u0.title?' · <span dir="ltr" style="unicode-bidi:isolate;display:inline-block">'+u0.title+'</span>':'');
       t2='لسه ما بدأتش — ابدأ من أول وحدة.';
     }
-    sec.innerHTML='<h2>كمّل من هنا</h2><a class="dk-card dk-cont" href="'+href+'"><span class="dk-cont-t">'+t1+'<small>'+t2+'</small></span><span class="dk-btn">كمّل الدرس</span></a>';
-    hero.insertAdjacentElement('afterend',sec);
+    /* كارت «كمّل من هنا» بيظهر بس لو الطالب بدأ فعلاً — الزائر الجديد عنده فعل واحد في الهيرو */
+    if(last&&last.id&&!document.getElementById('dk-cont-card')){
+      sec.innerHTML='<h2>كمّل من هنا</h2><a class="dk-card dk-cont" id="dk-cont-card" href="'+href+'"><span class="dk-cont-t">'+t1+'<small>'+t2+'</small></span><span class="dk-btn">كمّل الدرس</span></a>';
+      hero.insertAdjacentElement('afterend',sec);
+    }
   }
   if(document.readyState!=='loading') home(); else document.addEventListener('DOMContentLoaded',home);
 })();

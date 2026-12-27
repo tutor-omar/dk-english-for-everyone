@@ -4,26 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>وحدة | DK English for Everyone · Level 1</title>
-<link rel="stylesheet" href="assets/dk-theme.css?v=313">
+<link rel="stylesheet" href="assets/dk-theme.css?v=314">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="stylesheet" href="assets/dk-skins.css?v=313">
+<link rel="stylesheet" href="assets/dk-skins.css?v=314">
 </head>
 <body data-page="unit">
 <header class="dk-top" id="dk-top"></header>
 <main class="wrap">
+  <nav class="dk-crumb" aria-label="المسار">
+    <a href="index.html">الرئيسية</a><span>›</span><a href="units.html">الوحدات</a><span>›</span><b id="u-crumb-here">الوحدة</b>
+  </nav>
   <section class="dk-sec">
-    <h2 id="u-title">الوحدة</h2>
-    <p class="sub" id="u-sub"></p>
+    <div class="dk-uhead">
+      <span class="dk-ubadge" id="u-badge">١</span>
+      <div class="dk-ut">
+        <h2 id="u-title">الوحدة</h2>
+        <p class="dk-umeta" id="u-sub"></p>
+      </div>
+    </div>
+    <div class="dk-upos">
+      <div class="dk-prog"><i id="u-bar"></i></div>
+      <span class="dk-upos-t" id="u-pos"></span>
+    </div>
     <div class="dk-learn" id="u-learn" style="display:none"></div>
     <div id="u-list" class="dk-grid"></div>
     <div class="dk-pn" id="u-pn"></div>
+    <p class="dk-uback"><a href="units.html">كل الوحدات</a></p>
   </section>
 </main>
 <footer class="dk-foot">DK English for Everyone · Level 1</footer>
-<script src="assets/dk-data.js?v=313"></script>
-<script src="assets/dk-unit-learn.js?v=313"></script>
-<script src="assets/dk-ui.js?v=313"></script>
+<script src="assets/dk-data.js?v=314"></script>
+<script src="assets/dk-unit-learn.js?v=314"></script>
+<script src="assets/dk-ui.js?v=314"></script>
 <script>
 dkNav("units");
 var n=parseInt((location.search.match(/[?&]u=(\d+)/)||[])[1]||"1",10);
@@ -32,20 +45,39 @@ var u=units.filter(function(x){return x.n===n;})[0];
 function strip(h){var d=document.createElement("div");d.innerHTML=String(h||"");return (d.textContent||"").replace(/\s+/g," ").trim();}
 if(!u){document.getElementById("u-title").textContent="الوحدة مش موجودة";}
 else{
+  var liveAll=units.filter(function(x){return !x.soon;});
   document.title="الوحدة "+dkNum(u.n)+(u.title?" · "+u.title:"")+" | DK English for Everyone";
-  document.getElementById("u-title").textContent="الوحدة "+dkNum(u.n)+(u.title?" · "+u.title:"");
-  document.getElementById("u-sub").textContent="";
+  document.getElementById("u-title").textContent=(u.title||("الوحدة "+dkNum(u.n)));
+  document.getElementById("u-badge").textContent=dkNum(u.n);
+  var crumb=document.getElementById("u-crumb-here"); if(crumb) crumb.textContent="الوحدة "+dkNum(u.n);
+  var nL=(u.lessons||[]).length;
+  document.getElementById("u-sub").textContent=nL?(nL===1?"درس واحد":dkNum(nL)+" دروس"):"لسه من غير دروس";
+  /* مكان الوحدة في الكورس — شريط صغير بدل الفراغ */
+  var pos=liveAll.map(function(x){return x.n;}).indexOf(u.n);
+  if(pos<0) pos=0;
+  var posT=document.getElementById("u-pos");
+  if(posT) posT.textContent="الوحدة "+dkNum(u.n)+" من "+dkNum(liveAll.length||units.length);
+  var barEl=document.getElementById("u-bar");
+  if(barEl) barEl.style.width=Math.round((pos+1)/Math.max(1,liveAll.length||units.length)*100)+"%";
   var learn=(window.DK_UNIT_LEARN||{})[u.n]||"";
   if(!learn && u.placeholder) learn="الشكل جاهز — العنوان والدروس بييجوا من وكيل المحتوى.";
   var lh=document.getElementById("u-learn");
   if(lh){ if(learn){ lh.style.display=""; lh.innerHTML='<b>هتتعلم إيه</b>'+learn; } else { lh.style.display="none"; } }
   var host=document.getElementById("u-list");
   (u.lessons||[]).forEach(function(l,i){
-    var a=document.createElement("a");a.className="dk-card"+(l.title?"":" is-soon");
+    var a=document.createElement("a");a.className="dk-card dk-urow"+(l.title?"":" is-soon");
     a.href="lesson.html?id="+encodeURIComponent(l.id);
-    var pg=""; /* أرقام الصفحات اتشالت من واجهة الدرس */
-    a.innerHTML='<h3><span class="num">'+dkNum(i+1)+'</span>'+(l.title||"درس "+dkNum(i+1))+'</h3><p>'+(l.title?"افتح الدرس":"المحتوى لسه")+(pg?" · "+pg:"")+'</p>';
+    a.innerHTML='<span class="dk-urow-t"><h3><span class="num">'+dkNum(i+1)+'</span>'+(l.title||"درس "+dkNum(i+1))+'</h3><span class="dk-urow-s" data-l="'+l.id+'"></span></span>'+
+      '<span class="dk-btn">'+(l.title?"افتح الدرس":"المحتوى لسه")+'</span>';
     host.appendChild(a);
+  });
+  /* حالة الدرس من نفس مفاتيح اللاعب — من غير أي تخزين جديد */
+  var lastId=""; try{ lastId=localStorage.getItem("dk.last")||""; }catch(e){}
+  [].forEach.call(host.querySelectorAll(".dk-urow-s"),function(sp){
+    var id=sp.getAttribute("data-l"), seen=false;
+    try{ var o=JSON.parse(localStorage.getItem("dk_seen_"+id)||"{}"); seen=!!(o&&Object.keys(o).length); }catch(e){}
+    if(seen){ sp.textContent="فتحت الدرس"; sp.className="dk-urow-s on"; }
+    if(id===lastId){ sp.textContent="إنت هنا"; sp.className="dk-urow-s here"; }
   });
   var live=units.filter(function(x){return !x.soon;}).map(function(x){return x.n;});
   var i=live.indexOf(u.n), pv=live[i-1], nx=live[i+1];
@@ -55,7 +87,7 @@ else{
     (nx?'<a href="unit.html?u='+nx+'">الوحدة '+dkNum(nx)+' ←</a>':'<a class="off">بعدها ←</a>'); }
 }
 </script>
-<script src="assets/dk-progress.js?v=313"></script>
+<script src="assets/dk-progress.js?v=314"></script>
 <script>
 /* زرار «امتحن الوحدة» — مطفّي افتراضيًا، بيظهر بس مع ?examcta=1 لحد ما عمر يوافق */
 (function(){
@@ -71,6 +103,6 @@ else{
   sub.parentNode.insertBefore(a, sub.nextSibling);
 })();
 </script>
-<script src="assets/dk-skins.js?v=313" defer></script>
+<script src="assets/dk-skins.js?v=314" defer></script>
 </body>
 </html>

@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DK English for Everyone — كورس إنجليزي من الصفر</title>
 <meta name="description" content="كورس إنجليزي كامل بالمصري، من الحروف لحد المحادثة، بشرح وصوت وتمارين لكل درس.">
-<link rel="stylesheet" href="assets/dk-theme.css?v=313">
+<link rel="stylesheet" href="assets/dk-theme.css?v=314">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="stylesheet" href="assets/player.css?v=313">
-<link rel="stylesheet" href="assets/dk-skins.css?v=313">
+<link rel="stylesheet" href="assets/player.css?v=314">
+<link rel="stylesheet" href="assets/dk-skins.css?v=314">
 </head>
 <body data-page="home">
 <header class="dk-top" id="dk-top"></header>
@@ -18,12 +18,13 @@
     <h1>DK English for Everyone<br>Level 1 · Beginner</h1>
     <p>الكورس كوحدة واحدة: كل وحدة بتتفتح لدروس، وكل درس بنفس اللاعب والكروت والامتحانات اللي اتعملوا في عدب.</p>
     <span class="book" id="dk-book">DK English for Everyone · Level 1</span>
+    <a class="dk-hero-cta" id="dk-hero-cta" href="lesson.html?id=dk-01">ابدأ الدرس الأول</a>
   </section>
 
-  <section class="dk-sec">
+  <section class="dk-sec" id="dk-prog-sec">
     <h2>تقدمك في الكورس</h2>
     <div class="dk-prog"><i></i></div>
-    <p class="sub">العداد بيشتغل لما الدروس تتضاف.</p>
+    <p class="sub" id="dk-prog-sub">لسه ما بدأتش.</p>
   </section>
 
   <section class="dk-sec">
@@ -42,11 +43,12 @@
   </section>
 </main>
 <footer class="dk-foot">DK English for Everyone · Level 1 · نظام عدب</footer>
-<script src="assets/dk-data.js?v=313"></script>
-<script src="assets/dk-ui.js?v=313"></script>
+<script src="assets/dk-data.js?v=314"></script>
+<script src="assets/dk-unit-learn.js?v=314"></script>
+<script src="assets/dk-ui.js?v=314"></script>
 <script>dkNav("index");dkRenderUnits(document.getElementById("dk-units"),4);
 if(DK.book)document.getElementById("dk-book").textContent=DK.book.short;</script>
-<script src="assets/dk-progress.js?v=313"></script>
-<script src="assets/dk-skins.js?v=313" defer></script>
+<script src="assets/dk-progress.js?v=314"></script>
+<script src="assets/dk-skins.js?v=314" defer></script>
 </body>
 </html>
